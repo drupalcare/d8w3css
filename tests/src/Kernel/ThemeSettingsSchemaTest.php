@@ -95,6 +95,19 @@ class ThemeSettingsSchemaTest extends KernelTestBase {
   }
 
   /**
+   * The Font Awesome 4 compatibility key is a boolean, cast from form values.
+   */
+  public function testFontAwesomeV4KeyIsBoolean(): void {
+    $this->container->get('theme_installer')->install(['drupal8_w3css_theme']);
+    $this->assertTrue($this->schemaHasPath('libraries.font_awesome_v4'));
+    $this->config('drupal8_w3css_theme.settings')
+      ->set('libraries.font_awesome_v4', 1)
+      ->save();
+    $this->assertTrue($this->config('drupal8_w3css_theme.settings')->get('libraries.font_awesome_v4'));
+    $this->assertSame([], $this->validationErrors('drupal8_w3css_theme.settings'));
+  }
+
+  /**
    * Every setting path the settings form reads is described by the schema.
    */
   public function testEveryFormKeyHasSchema(): void {

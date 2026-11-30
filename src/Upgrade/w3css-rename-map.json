@@ -65,7 +65,7 @@
    "source": "rename-map",
    "public": "no",
    "handling": "report",
-   "note": "8 lines, no template; needs checking whether it can merge into w3css-form-element.css"
+   "note": "Kept as its own file with its own library (component-contact-form, drupal8_w3css_theme.libraries.yml:221). The centred form actions stay in css/components/w3css-contact-form.css; the button padding now sits in css/base/w3css-host-overrides.css:675. Override the file under its new name, and put the padding rule in the host overrides if you changed it."
   },
   {
    "kind": "css_file",
@@ -85,7 +85,7 @@
    "source": "rename-map",
    "public": "no",
    "handling": "report",
-   "note": "views/views-view.html.twig; needs checking whether to SPLIT per views-view-* template (table, grid, list, summary)"
+   "note": "Kept as ONE file, css/components/w3css-views-view.css, with one library (component-views-view, drupal8_w3css_theme.libraries.yml:195). It is not split per views-view-* template. Rules that must stay unlayered are in css/base/w3css-host-overrides.css:1952. Override the one file under its new name."
   },
   {
    "kind": "css_file",
@@ -111,11 +111,11 @@
    "kind": "css_file",
    "old": "css/components/forms.css",
    "new": "css/components/w3css-form-element.css",
-   "action": "split",
+   "action": "rename",
    "source": "rename-map",
    "public": "no",
    "handling": "report",
-   "note": "97 lines across form/*.html.twig (form-element, fieldset, details, checkboxes, radios, input, select, textarea): needs checking which selectors belong to which template; proposed pieces w3css-form-element, w3css-fieldset, w3css-details, w3css-input"
+   "note": "Kept as ONE file, css/components/w3css-form-element.css, with one library (component-form-element, drupal8_w3css_theme.libraries.yml:103); there are no separate fieldset, details or input files. Selectors inside use the new w3css-form-element__*, w3css-fieldset__wrapper and w3css-container names. Unlayered rules are in css/base/w3css-host-overrides.css:722. Override the one file under its new name."
   },
   {
    "kind": "css_file",
@@ -131,11 +131,11 @@
    "kind": "css_file",
    "old": "css/components/layout-builder.css",
    "new": "css/components/w3css-layout-builder.css",
-   "action": "split",
+   "action": "rename",
    "source": "rename-map",
    "public": "no",
    "handling": "report",
-   "note": "no template; module-override rules move to the unlayered css/components/w3css-module-overrides.css (plan themes-layers-plan-w3css section 2)"
+   "note": "Renamed. Rules that must stay unlayered are in css/base/w3css-host-overrides.css. Override the file under its new name."
   },
   {
    "kind": "css_file",
@@ -195,7 +195,7 @@
    "source": "rename-map",
    "public": "no",
    "handling": "report",
-   "note": "content/search-result.html.twig; needs checking (selectors may target the search page form)"
+   "note": "Renamed, not split: css/components/w3css-search-result.css. It styles the search page form as well as the results (selectors start with .path-search form.search-form). Unlayered rules are in css/base/w3css-host-overrides.css:1453. Override the file under its new name."
   },
   {
    "kind": "css_file",
@@ -221,11 +221,11 @@
    "kind": "css_file",
    "old": "css/components/system-admin.css",
    "new": "css/components/w3css-system-admin.css",
-   "action": "split",
+   "action": "rename",
    "source": "rename-map",
    "public": "no",
    "handling": "report",
-   "note": "271 lines; the status report part belongs to admin/status-report-*.html.twig: proposed w3css-status-report.css (needs checking)"
+   "note": "Kept as ONE file, css/components/w3css-system-admin.css. The status report rules stay in it (.w3css-page--admin .w3css-status-report__*, from line 77); there is no separate status-report file. Unlayered rules are in css/base/w3css-host-overrides.css:1758. Override the one file under its new name."
   },
   {
    "kind": "css_file",
@@ -305,7 +305,7 @@
    "source": "rename-map",
    "public": "no",
    "handling": "report",
-   "note": "contrib module styling, no template; its module-override rules go to w3css-module-overrides.css"
+   "note": "Styling for the Webform module, no template. Rules that must stay unlayered are in css/base/w3css-host-overrides.css. Override the file under its new name."
   },
   {
    "kind": "css_file",
@@ -950,52 +950,52 @@
   {
    "kind": "css_file",
    "old": "css/theme/max-min-width-992-601.css",
-   "new": "(split into component files)",
-   "action": "split",
+   "new": "css/theme/max-min-width-992-601.css",
+   "action": "keep",
    "source": "rename-map",
    "public": "no",
-   "handling": "report",
-   "note": "as above"
+   "handling": "none",
+   "note": "Still in 3.0 under the same name. Keep your override as it is, and check its selectors against the class list."
   },
   {
    "kind": "css_file",
    "old": "css/theme/max-width-600.css",
-   "new": "(split into component files)",
-   "action": "split",
+   "new": "css/theme/max-width-600.css",
+   "action": "keep",
    "source": "rename-map",
    "public": "no",
-   "handling": "report",
-   "note": "as above"
+   "handling": "none",
+   "note": "Still in 3.0 under the same name. Keep your override as it is, and check its selectors against the class list."
   },
   {
    "kind": "css_file",
    "old": "css/theme/max-width-767.css",
-   "new": "(split into component files)",
-   "action": "split",
+   "new": "css/theme/max-width-767.css",
+   "action": "keep",
    "source": "rename-map",
    "public": "no",
-   "handling": "report",
-   "note": "as above"
+   "handling": "none",
+   "note": "Still in 3.0 under the same name. Keep your override as it is, and check its selectors against the class list."
   },
   {
    "kind": "css_file",
    "old": "css/theme/max-width-992.css",
-   "new": "(split into component files)",
-   "action": "split",
+   "new": "css/theme/max-width-992.css",
+   "action": "keep",
    "source": "rename-map",
    "public": "no",
-   "handling": "report",
-   "note": "as above"
+   "handling": "none",
+   "note": "Still in 3.0 under the same name. Keep your override as it is, and check its selectors against the class list."
   },
   {
    "kind": "css_file",
    "old": "css/theme/min-width-993.css",
-   "new": "(split into component files)",
-   "action": "split",
+   "new": "css/theme/min-width-993.css",
+   "action": "keep",
    "source": "rename-map",
    "public": "no",
-   "handling": "report",
-   "note": "breakpoint file: its rules belong to the components they style, each inside an @media block; owner decision O3"
+   "handling": "none",
+   "note": "Still in 3.0 under the same name. Keep your override as it is, and check its selectors against the class list."
   },
   {
    "kind": "css_file",
@@ -1290,12 +1290,12 @@
   {
    "kind": "js_file",
    "old": "js/custom.js",
-   "new": "js/components/w3css-menu.js + js/base/w3css-page.js + js/components/w3css-search.js",
-   "action": "split",
+   "new": "js/custom.js",
+   "action": "keep",
    "source": "rename-map",
    "public": "no",
-   "handling": "report",
-   "note": "1,215 lines, 5 behaviors. Menu behaviors (w3cssMenuDepth, w3cssResponsiveMenu, w3cssMainNav, w3cssMenuState, lines 903-1100) and their helpers (lines 8-900) are one menu component; w3cssTheme (lines 1106-1215) mixes page, search, settings-page and image code: needs checking before the split, boundaries not measured"
+   "handling": "none",
+   "note": "In 3.0 the script is still the single file js/custom.js, loaded by the library base-custom-js (drupal8_w3css_theme.libraries.yml:277). The behaviors keep their names. Keep overriding js/custom.js as before."
   },
   {
    "kind": "js_file",
@@ -4073,7 +4073,7 @@
    "source": "rename-map",
    "public": "unknown",
    "handling": "none",
-   "note": "CSS only (css/theme/w3-css-theme-shared-custom.css:42), no template or script prints it; needs checking whether it styles a Paragraphs Bundles or W3CSS Paragraphs accordion"
+   "note": "The theme only styles it (css/predefined/w3css-scheme-custom.css:42). W3CSS Paragraphs prints it (w3css_paragraphs_accordion templates/paragraph--w3css-accordion.html.twig:87, js/w3css-paragraphs-accordion.js:23). Keep the name; no change needed."
   },
   {
    "kind": "class",
@@ -4143,11 +4143,11 @@
   {
    "kind": "class",
    "old": "w3css-bottom-region__inner",
-   "new": "w3css-page__bottom-inner",
-   "action": "rename",
+   "new": "w3css-bottom-region__inner",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
@@ -4528,11 +4528,11 @@
   {
    "kind": "class",
    "old": "w3css-footer-menu__inner",
-   "new": "w3css-page__footer-menu-inner",
-   "action": "rename",
+   "new": "w3css-footer-menu__inner",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "id",
@@ -4557,11 +4557,11 @@
   {
    "kind": "class",
    "old": "w3css-footer-region__inner",
-   "new": "w3css-page__footer-inner",
-   "action": "rename",
+   "new": "w3css-footer-region__inner",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
@@ -4575,20 +4575,20 @@
   {
    "kind": "class",
    "old": "w3css-form-item",
-   "new": "w3css-form-element",
-   "action": "rename",
+   "new": "w3css-form-item",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
    "old": "w3css-form-item--error-message",
-   "new": "w3css-form-element--error",
-   "action": "rename",
+   "new": "w3css-form-item--error-message",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
@@ -4616,7 +4616,7 @@
    "source": "rename-map",
    "public": "yes",
    "handling": "unreleased",
-   "note": "printed by container.html.twig AND fieldset.html.twig: a shared class; proposal names the container block, fieldset keeps w3css-fieldset__wrapper; needs checking in form/*.html.twig"
+   "note": "Never shipped. In 3.0 the container (templates/form/container.html.twig:26, when it has a parent) and the fieldset (templates/form/fieldset.html.twig:33) both print the shared class w3css-container beside core's form-wrapper; the fieldset's inner box is w3css-fieldset__wrapper. Select w3css-container."
   },
   {
    "kind": "class",
@@ -4650,11 +4650,11 @@
   {
    "kind": "class",
    "old": "w3css-header__inner",
-   "new": "w3css-page__header-inner",
-   "action": "rename",
+   "new": "w3css-header__inner",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "id",
@@ -4669,12 +4669,12 @@
   {
    "kind": "class",
    "old": "w3css-highlighted-inner",
-   "new": "(id dropped)",
-   "action": "drop",
+   "new": "w3css-highlighted-inner",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
    "handling": "unreleased",
-   "note": "an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id."
+   "note": "Only on the 3.0 development branch. The element still has this id (templates/layout/page.html.twig:144) and carries the class w3css-highlighted__inner; no 3.0 CSS or script selects the id. Select the class in your sub-theme."
   },
   {
    "kind": "class",
@@ -4917,29 +4917,29 @@
   {
    "kind": "class",
    "old": "w3css-main-nav",
-   "new": "w3css-page__nav",
-   "action": "rename",
+   "new": "w3css-main-nav",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
    "old": "w3css-main-nav--horizontal",
-   "new": "w3css-page__nav--horizontal",
-   "action": "rename",
+   "new": "w3css-main-nav--horizontal",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
    "old": "w3css-main-nav--vertical",
-   "new": "w3css-page__nav--vertical",
-   "action": "rename",
+   "new": "w3css-main-nav--vertical",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "id",
@@ -4964,22 +4964,22 @@
   {
    "kind": "class",
    "old": "w3css-main-nav-inner-horizontal",
-   "new": "(id dropped)",
-   "action": "drop",
+   "new": "w3css-main-nav-inner-horizontal",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
    "handling": "unreleased",
-   "note": "an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id."
+   "note": "Only on the 3.0 development branch. The element still has this id (templates/layout/page.html.twig:116) and carries the class w3css-main-nav__inner--horizontal; no 3.0 CSS or script selects the id. Select the class in your sub-theme."
   },
   {
    "kind": "class",
    "old": "w3css-main-nav-inner-vertical",
-   "new": "(id dropped)",
-   "action": "drop",
+   "new": "w3css-main-nav-inner-vertical",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
    "handling": "unreleased",
-   "note": "an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id."
+   "note": "Only on the 3.0 development branch. The element still has this id (templates/layout/page.html.twig:79) and carries the class w3css-main-nav__inner--vertical; no 3.0 CSS or script selects the id. Select the class in your sub-theme."
   },
   {
    "kind": "id",
@@ -5004,38 +5004,38 @@
   {
    "kind": "class",
    "old": "w3css-main-nav__close",
-   "new": "w3css-page__nav-close",
-   "action": "rename",
+   "new": "w3css-main-nav__close",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
    "old": "w3css-main-nav__inner--horizontal",
-   "new": "w3css-page__nav-inner--horizontal",
-   "action": "rename",
+   "new": "w3css-main-nav__inner--horizontal",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
    "old": "w3css-main-nav__inner--vertical",
-   "new": "w3css-page__nav-inner--vertical",
-   "action": "rename",
+   "new": "w3css-main-nav__inner--vertical",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
    "old": "w3css-main-nav__open",
-   "new": "w3css-page__nav-open",
-   "action": "rename",
+   "new": "w3css-main-nav__open",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "id",
@@ -5253,7 +5253,7 @@
    "source": "rename-map",
    "public": "yes",
    "handling": "none",
-   "note": "already template-named block; one template"
+   "note": "A 3.0 name used only in CSS (css/components/w3css-menu.css:73, css/components/w3css-menu-responsive-v.css:43); no template or script prints it. No 2.0.18 name maps to it."
   },
   {
    "kind": "class",
@@ -5325,11 +5325,11 @@
   {
    "kind": "class",
    "old": "w3css-mobile-nav__toggle",
-   "new": "w3css-page__nav-toggle",
-   "action": "rename",
+   "new": "w3css-mobile-nav__toggle",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
@@ -5594,11 +5594,11 @@
   {
    "kind": "class",
    "old": "w3css-page-footer",
-   "new": "w3css-page__footer-block",
-   "action": "rename",
+   "new": "w3css-page-footer",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
@@ -5613,12 +5613,12 @@
   {
    "kind": "class",
    "old": "w3css-page-title-inner",
-   "new": "(id dropped)",
-   "action": "drop",
+   "new": "w3css-page-title-inner",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
    "handling": "unreleased",
-   "note": "an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id."
+   "note": "Only on the 3.0 development branch. The element still has this id (templates/layout/page.html.twig:196) and carries the class w3css-page-title__inner; no 3.0 CSS or script selects the id. Select the class in your sub-theme."
   },
   {
    "kind": "class",
@@ -5633,11 +5633,11 @@
   {
    "kind": "class",
    "old": "w3css-page-wrapper",
-   "new": "w3css-page",
-   "action": "rename",
+   "new": "w3css-page-wrapper",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
@@ -5881,38 +5881,38 @@
   {
    "kind": "class",
    "old": "w3css-site-name",
-   "new": "w3css-site-branding__name",
-   "action": "rename",
+   "new": "w3css-site-name",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
    "old": "w3css-site-name-slogan",
-   "new": "w3css-site-branding__name-slogan",
-   "action": "rename",
+   "new": "w3css-site-name-slogan",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
    "old": "w3css-site-name__link",
-   "new": "w3css-site-branding__name-link",
-   "action": "rename",
+   "new": "w3css-site-name__link",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
    "old": "w3css-site-slogan",
-   "new": "w3css-site-branding__slogan",
-   "action": "rename",
+   "new": "w3css-site-slogan",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
@@ -6113,11 +6113,11 @@
   {
    "kind": "class",
    "old": "w3css-top-region__inner",
-   "new": "w3css-page__top-inner",
-   "action": "rename",
+   "new": "w3css-top-region__inner",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
-   "handling": "unreleased"
+   "handling": "none"
   },
   {
    "kind": "class",
@@ -6186,12 +6186,12 @@
   {
    "kind": "class",
    "old": "w3css-welcome-text-inner",
-   "new": "(id dropped)",
-   "action": "drop",
+   "new": "w3css-welcome-text-inner",
+   "action": "keep",
    "source": "rename-map",
    "public": "yes",
    "handling": "unreleased",
-   "note": "an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id."
+   "note": "Only on the 3.0 development branch. The element still has this id (templates/layout/page.html.twig:132) and carries the class w3css-welcome-text__inner; no 3.0 CSS or script selects the id. Select the class in your sub-theme."
   },
   {
    "kind": "class",
@@ -6770,7 +6770,7 @@
    "source": "rename-map",
    "public": "unknown",
    "handling": "none",
-   "note": "attributes that Drupal core or other modules read; not the theme prefix; needs checking before any change"
+   "note": "Names that Drupal core or another module reads, not the theme prefix, so they stay as they are. The theme prints data-comment-timestamp (templates/content/comment.html.twig:84) and does not print data-admin-compact-collapsible."
   },
   {
    "kind": "css_variable",
@@ -6797,7 +6797,7 @@
      "new": ""
     }
    ],
-   "note": "names like --w3css-custom-bottom-region-bottom-box-and-12-more-border-color are generator output: they list selectors, not meaning. Owner decision D7 (2026-11-10) says region colors are --r-<role>. Needs checking: a one-to-one table of the 122 names to the 15 roles; only the generator knows which selectors each covers."
+   "note": "Compare your override with the 3.0 file: css/predefined/w3css-scheme-custom.css and the scheme file you changed. Region colors are --r-<role> (owner decision D7, 2026-11-10); the other names are --w3css-scheme-<part>."
   },
   {
    "kind": "css_variable",

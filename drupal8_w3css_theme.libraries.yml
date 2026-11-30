@@ -336,6 +336,29 @@ font-awesome-7-cdn:
     base:
       https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css: { type: external, minified: true, attributes: { integrity: sha384-rWj9FmWWt3OMqd9vBkWRhFavvVUYalYqGPoMdL1brs/qvvqz88gvLShYa4hKNyqb, crossorigin: anonymous } }
 
+# Font Awesome 4 class names on Font Awesome 7, loaded after it. The CDN
+# integrity is pinned to the bundled file by FontAwesomeShimDriftTest.
+font-awesome-7-v4-shims-local:
+  version: 7.0.1
+  css:
+    base:
+      fonts/w3css-font-awesome-7-v4-shims.css: { }
+  dependencies:
+    - drupal8_w3css_theme/font-awesome-7-local
+
+font-awesome-7-v4-shims-cdn:
+  remote: https://github.com/FortAwesome/Font-Awesome
+  license:
+    name: CC BY 4.0
+    url: https://fontawesome.com/license/free
+    gpl-compatible: true
+  version: 7.0.1
+  css:
+    base:
+      https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/v4-shims.min.css: { type: external, minified: true, attributes: { integrity: sha384-cCODJHSivNBsaHei/8LC0HUD58kToSbDU+xT7Rs51BO1v/IvgT/uM0W6xMoUqKfn, crossorigin: anonymous } }
+  dependencies:
+    - drupal8_w3css_theme/font-awesome-7-cdn
+
 # Google Fonts - Global.
 
 font-alegreya-sans-google:

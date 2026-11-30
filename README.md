@@ -8,6 +8,12 @@ unlimited page designs.
   [drupal.org/project/d8w3css](https://www.drupal.org/project/d8w3css)
 - Issue queue:
   [drupal.org/project/issues/d8w3css](https://www.drupal.org/project/issues/d8w3css)
+- Documentation:
+  [docs.flashwebcenter.com/w3css-theme](https://docs.flashwebcenter.com/w3css-theme)
+- Demo:
+  [w3css.flashwebcenter.com](https://w3css.flashwebcenter.com)
+- Upgrading from W3CSS Theme 2:
+  [docs.flashwebcenter.com/w3css-theme/upgrading-from-w3css-theme-2](https://docs.flashwebcenter.com/w3css-theme/upgrading-from-w3css-theme-2)
 
 W3.CSS:
 
@@ -103,7 +109,7 @@ W3.CSS:
   docs/CLASS-MIGRATION.md, or docs/class-migration.html for a page you can open
   in a browser. They list the old and new names side by side. A Drush script
   does the renaming for you. Dry run first, with a report outside the web root:
-  `drush php:script themes/contrib/drupal8_w3css_theme/scripts/migrate-classes.php -- mytheme --stored --content --report=w3css-report.md`.
+  `drush php:script web/themes/contrib/d8w3css/scripts/migrate-classes.php -- mytheme --stored --content --report=w3css-report.md`.
   Then add `--apply` to write, and `--yml` to also rewrite library ids in your
   `*.info.yml` and `*.libraries.yml`.
 

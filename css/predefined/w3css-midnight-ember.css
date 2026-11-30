@@ -166,7 +166,6 @@
     color: var(--w3css-custom-header-text);
   }
 
-  .close-nav,
   .w3css-main-nav,
   .w3css-main-nav__close,
   .w3css-mobile-nav__toggle {
@@ -267,7 +266,7 @@
     color: var(--w3css-custom-copyright-footer-menu-and-3-more-text);
   }
 
-  .close-nav,
+  .w3css-main-nav__close,
   .w3css-mobile-nav__toggle {
     color: var(--w3css-custom-close-nav-mobile-nav-toggle-text);
   }

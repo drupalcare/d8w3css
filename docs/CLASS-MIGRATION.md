@@ -11,12 +11,12 @@ W3CSS Theme 3 renames its own classes, ids, CSS variables, JavaScript names, lib
 3. Dry run, with a report written outside the web root (run from the project folder):
 
    ```
-   drush php:script themes/contrib/drupal8_w3css_theme/scripts/migrate-classes.php -- mytheme --stored --content --report=w3css-report.md
+   drush php:script web/themes/contrib/d8w3css/scripts/migrate-classes.php -- mytheme --stored --content --report=w3css-report.md
    ```
 
    Nothing is written. The target is a theme machine name or a folder inside the Drupal root (`web/themes/custom/mytheme`, `web/modules/custom/my_module`). Drupal core, the W3CSS Theme itself and the public files folder are refused, and symbolic links are never followed.
 4. Read the report. Configuration and content come first, then each file and its changed lines, then the items to check by hand.
-5. Apply: `drush php:script themes/contrib/drupal8_w3css_theme/scripts/migrate-classes.php -- mytheme --apply`. Add `--stored` to save the configuration changes, `--content` to save id changes in content (see how `--content` saves, below), and `--yml` to rewrite library ids in `*.info.yml` and `*.libraries.yml`.
+5. Apply: `drush php:script web/themes/contrib/d8w3css/scripts/migrate-classes.php -- mytheme --apply`. Add `--stored` to save the configuration changes, `--content` to save id changes in content (see how `--content` saves, below), and `--yml` to rewrite library ids in `*.info.yml` and `*.libraries.yml`.
 6. Clear the caches: `drush cr`, then check your pages.
 
 What the script changes: `.css .scss .sass .less .twig .js` files are rewritten; `.theme .php .module .inc` files are only reported (change the PHP by hand). `--ext=css,js` narrows the file types. `*.min.*` files, `node_modules`, `vendor`, `dist` and `.git` are never read.
@@ -38,14 +38,14 @@ Report-only rules: a name that is one plain word, or is both a class and an id, 
 | `admin-context` | `w3css-page--admin` |
 | `animate-border` | `w3css-animate-border` |
 | `bottom-box` | `w3css-page__bottom` |
-| `bottom-container-inner` | `w3css-page__bottom-inner` |
+| `bottom-container-inner` | `w3css-bottom-region__inner` |
 | `breadcrumb-found` | `w3css-page__main--breadcrumb-found` |
-| `close-nav` | `w3css-page__nav-close` |
+| `close-nav` | `w3css-main-nav__close` |
 | `clickable-dropdown-menu-fa-down` | `w3css-menu__arrow-toggle` |
 | `clickable-dropdown-menu-fa-down-h` | `w3css-menu__arrow-toggle` |
 | `clickable-dropdown-menu-fa-down-v` | `w3css-menu__arrow-toggle` |
-| `clickable-dropdown-menu-fa-right` | `w3css-menu__right-arrow` |
-| `clickable-dropdown-menu-fa-right-h` | `w3css-menu__right-arrow` |
+| `clickable-dropdown-menu-fa-right` | `w3css-menu__arrow` |
+| `clickable-dropdown-menu-fa-right-h` | `w3css-menu__arrow` |
 | `clickable-dropdown-menu-link` | `w3css-menu__link--enabled` |
 | `clickable-dropdown-menu-link-h` | `w3css-menu__link--enabled` |
 | `clickable-dropdown-menu-link-v` | `w3css-menu__link--enabled` |
@@ -61,10 +61,10 @@ Report-only rules: a name that is one plain word, or is both a class and an id, 
 | `first-sidebar` | `w3css-page__sidebar-first` |
 | `first-top` | `w3css-page__top-first` |
 | `footer-box` | `w3css-page__footer` |
-| `footer-container-inner` | `w3css-page__footer-inner` |
-| `footer-menu-inner` | `w3css-page__footer-menu-inner` |
+| `footer-container-inner` | `w3css-footer-region__inner` |
+| `footer-menu-inner` | `w3css-footer-menu__inner` |
 | `forth-bottom` | `w3css-page__bottom-fourth` |
-| `header-inner` | `w3css-page__header-inner` |
+| `header-inner` | `w3css-header__inner` |
 | `highlighted-inner` | `w3css-highlighted__inner` |
 | `layout-region-node-footer__content` | `w3css-node-edit-form__footer-content` |
 | `li-expanded` | `w3css-menu__item--expanded` |
@@ -78,22 +78,22 @@ Report-only rules: a name that is one plain word, or is both a class and an id, 
 | `link-enabled` | `w3css-menu__link--enabled` |
 | `main-box` | `w3css-page__main` |
 | `main-container-inner` | `w3css-main-region__inner` |
-| `main-navigation-inner-h` | `w3css-page__nav-inner--horizontal` |
-| `main-navigation-inner-v` | `w3css-page__nav-inner--vertical` |
-| `main-navigation-wrapper` | `w3css-page__nav` |
-| `mobile-nav` | `w3css-page__nav-toggle` |
+| `main-navigation-inner-h` | `w3css-main-nav__inner--horizontal` |
+| `main-navigation-inner-v` | `w3css-main-nav__inner--vertical` |
+| `main-navigation-wrapper` | `w3css-main-nav` |
+| `mobile-nav` | `w3css-mobile-nav__toggle` |
 | `mobile-nav-responsive` | `w3css-menu__responsive-toggle` |
 | `node__author-info` | `w3css-node__author-info` |
 | `page-title-inner` | `w3css-page-title__inner` |
-| `page-wrapper` | `w3css-page` |
-| `right-arrow` | `w3css-menu__right-arrow` |
+| `page-wrapper` | `w3css-page-wrapper` |
+| `right-arrow` | `w3css-menu__arrow` |
 | `search-button-block` | `w3css-search-block-form__button` |
 | `second-bottom` | `w3css-page__bottom-second` |
 | `second-footer` | `w3css-page__footer-second` |
 | `second-sidebar` | `w3css-page__sidebar-second` |
 | `second-top` | `w3css-page__top-second` |
-| `site-name-link` | `w3css-site-branding__name-link` |
-| `site-name-slogan` | `w3css-site-branding__name-slogan` |
+| `site-name-link` | `w3css-site-name__link` |
+| `site-name-slogan` | `w3css-site-name-slogan` |
 | `social-media` | `w3css-social-media` |
 | `tMenu` | `w3css-menu__link-toggle` |
 | `tMenu-v` | `w3css-menu__link-toggle--vertical` |
@@ -103,7 +103,7 @@ Report-only rules: a name that is one plain word, or is both a class and an id, 
 | `toggle-child` | `w3css-menu__toggle-child` |
 | `toggle-parent` | `w3css-menu__toggle-parent` |
 | `top-box` | `w3css-page__top` |
-| `top-container-inner` | `w3css-page__top-inner` |
+| `top-container-inner` | `w3css-top-region__inner` |
 | `ul-child` | `w3css-menu__submenu` |
 | `ul-child-{menu}` | `w3css-menu__submenu--menu-{menu}` |
 | `ul-parent` | `w3css-menu__list` |
@@ -111,7 +111,7 @@ Report-only rules: a name that is one plain word, or is both a class and an id, 
 | `ul-responsive-h` | `w3css-menu--responsive-h` |
 | `ul-responsive-v` | `w3css-menu--responsive-v` |
 | `ul-{n}` | `w3css-list-depth-{n}` |
-| `open-nav-inner` | `w3css-page__nav-open` |
+| `open-nav-inner` | `w3css-main-nav__open` |
 | `w3css-content` | `w3css-page__content` |
 | `welcome-text-inner` | `w3css-welcome-text__inner` |
 
@@ -169,9 +169,9 @@ Report-only rules: a name that is one plain word, or is both a class and an id, 
 | 2.x | Why |
 |---|---|
 | `visually_hidden` | Core label_display setting value compared in Twig, not a class; rewriting it would break the comparison. |
-| `#open-search` | Id selected in CSS on released branches; no template prints it (needs checking in W2). |
-| `search-slide-inner` | Selected in CSS on released branches; no template prints it (needs checking in W2). |
-| `search-slide-wrapper` | Selected in CSS on released branches; no template prints it (needs checking in W2). |
+| `#open-search` | Id of the search open button. The Amun, Amunet and Anhur page.html.twig templates print it for their search bar in 2.0.12 and in 3.0.x, and their scripts still use it, so a sub-theme site keeps it. The W3CSS Theme itself prints none; its 2.0.18 CSS only styles it. Nothing to change unless a custom template or stylesheet of your own uses it. |
+| `search-slide-inner` | Class of the inner row of the search bar. The Amun, Amunet and Anhur page.html.twig templates print it for their search bar in 2.0.12 and in 3.0.x, and their scripts still use it, so a sub-theme site keeps it. The W3CSS Theme itself prints none; its 2.0.18 CSS only styles it. Nothing to change unless a custom template or stylesheet of your own uses it. |
+| `search-slide-wrapper` | Class of the outer panel of the search bar. The Amun, Amunet and Anhur page.html.twig templates print it for their search bar in 2.0.12 and in 3.0.x, and their scripts still use it, so a sub-theme site keeps it. The W3CSS Theme itself prints none; its 2.0.18 CSS only styles it. Nothing to change unless a custom template or stylesheet of your own uses it. |
 
 ## Core names kept (73)
 
@@ -189,7 +189,7 @@ Each table lists the rows that change. The last columns say what the script does
 
 | Old | New | Action | What the script does | Note |
 |---|---|---|---|---|
-| --w3css-custom-* (122 names, set by the 31 custom schemes) | --r-<role> for the 15 region roles + --w3css-scheme-<part> for the rest | rename | Reported, change by hand | names like --w3css-custom-bottom-region-bottom-box-and-12-more-border-color are generator output: they list selectors, not meaning. Owner decision D7 (2026-11-10) says region colors are --r-<role>. Needs checking: a one-to-one table of the 122 names to the 15 roles; only the generator knows which selectors each covers. |
+| --w3css-custom-* (122 names, set by the 31 custom schemes) | --r-<role> for the 15 region roles + --w3css-scheme-<part> for the rest | rename | Reported, change by hand | Compare your override with the 3.0 file: css/predefined/w3css-scheme-custom.css and the scheme file you changed. Region colors are --r-<role> (owner decision D7, 2026-11-10); the other names are --w3css-scheme-<part>. |
 | --w3css-theme-* (38 names, set by the 22 W3 schemes) | --w3css-scheme-* (shade ladder: l5..d5, light, dark, base, accent, hover; each -text / -background) | rename | Rewritten | one family prefix --w3css-scheme- for both scheme kinds avoids the two-names-for-one-job split (theme vs custom) |
 | --d8s-* (15 names, settings form) | --w3css-settings-*  | rename | Rewritten | d8s is a third abbreviation of the old product name |
 | --w3css-submenu-max, --w3css-submenu-shift, --w3css-arrow-open | --w3css-menu-submenu-max, --w3css-menu-submenu-shift, --w3css-menu-arrow-open | rename | Rewritten | component-private values: --w3css-<component>-<prop> |
@@ -568,23 +568,23 @@ Each table lists the rows that change. The last columns say what the script does
 | `css/components/breadcrumb.css` | `css/components/w3css-breadcrumb.css` | rename | Reported, change by hand | navigation/breadcrumb.html.twig |
 | `css/components/ckeditor.css` | `css/components/w3css-ckeditor.css` | rename | Reported, change by hand | no template (rich text on the front end); component name |
 | `css/components/comments.css` | `css/components/w3css-comment.css` | rename | Reported, change by hand | content/comment.html.twig |
-| `css/components/contact-form.css` | `css/components/w3css-contact-form.css` | rename | Reported, change by hand | 8 lines, no template; needs checking whether it can merge into w3css-form-element.css |
+| `css/components/contact-form.css` | `css/components/w3css-contact-form.css` | rename | Reported, change by hand | Kept as its own file with its own library (component-contact-form, drupal8_w3css_theme.libraries.yml:221). The centred form actions stay in css/components/w3css-contact-form.css; the button padding now sits in css/base/w3css-host-overrides.css:675. Override the file under its new name, and put the padding rule in the host overrides if you changed it. |
 | `css/components/default-node.css` | `css/components/w3css-node.css` | merge | Reported, change by hand | content/node.html.twig; merge teaser-mode.css (26 lines, node--view-mode-teaser) into it |
-| `css/components/default-views.css` | `css/components/w3css-views-view.css` | rename | Reported, change by hand | views/views-view.html.twig; needs checking whether to SPLIT per views-view-* template (table, grid, list, summary) |
+| `css/components/default-views.css` | `css/components/w3css-views-view.css` | rename | Reported, change by hand | Kept as ONE file, css/components/w3css-views-view.css, with one library (component-views-view, drupal8_w3css_theme.libraries.yml:195). It is not split per views-view-* template. Rules that must stay unlayered are in css/base/w3css-host-overrides.css:1952. Override the one file under its new name. |
 | `css/components/embedded-media.css` | `css/components/w3css-media.css` | rename | Reported, change by hand | content/media.html.twig |
 | `css/components/footer-menu.css` | `css/components/w3css-footer-menu.css` | rename | Reported, change by hand | footer menu region of page.html.twig |
-| `css/components/forms.css` | `css/components/w3css-form-element.css` | split | Reported, change by hand | 97 lines across form/*.html.twig (form-element, fieldset, details, checkboxes, radios, input, select, textarea): needs checking which selectors belong to which template; proposed pieces w3css-form-element, w3css-fieldset, w3css-details, w3css-input |
+| `css/components/forms.css` | `css/components/w3css-form-element.css` | rename | Reported, change by hand | Kept as ONE file, css/components/w3css-form-element.css, with one library (component-form-element, drupal8_w3css_theme.libraries.yml:103); there are no separate fieldset, details or input files. Selectors inside use the new w3css-form-element__*, w3css-fieldset__wrapper and w3css-container names. Unlayered rules are in css/base/w3css-host-overrides.css:722. Override the one file under its new name. |
 | `css/components/global-menu.css` | `css/components/w3css-menu.css` | rename | Reported, change by hand | navigation/menu.html.twig and menu--responsive-h (shared w3css-menu__*) |
-| `css/components/layout-builder.css` | `css/components/w3css-layout-builder.css` | split | Reported, change by hand | no template; module-override rules move to the unlayered css/components/w3css-module-overrides.css (plan themes-layers-plan-w3css section 2) |
+| `css/components/layout-builder.css` | `css/components/w3css-layout-builder.css` | rename | Reported, change by hand | Renamed. Rules that must stay unlayered are in css/base/w3css-host-overrides.css. Override the file under its new name. |
 | `css/components/maintenance-page.css` | `css/components/w3css-maintenance-page.css` | rename | Reported, change by hand | layout/maintenance-page.html.twig |
 | `css/components/node-form.css` | `css/layout/w3css-node-edit-form.css` | merge | Reported, change by hand | see layout-node-edit.css |
 | `css/components/page-title.css` | `css/components/w3css-page-title.css` | rename | Reported, change by hand | content/page-title.html.twig |
 | `css/components/pager.css` | `css/components/w3css-pager.css` | rename | Reported, change by hand | navigation/pager.html.twig and views-mini-pager |
 | `css/components/search-block.css` | `css/components/w3css-search-block-form.css` | rename | Reported, change by hand | form/form--search-block-form.html.twig |
-| `css/components/search-page.css` | `css/components/w3css-search-result.css` | rename | Reported, change by hand | content/search-result.html.twig; needs checking (selectors may target the search page form) |
+| `css/components/search-page.css` | `css/components/w3css-search-result.css` | rename | Reported, change by hand | Renamed, not split: css/components/w3css-search-result.css. It styles the search page form as well as the results (selectors start with .path-search form.search-form). Unlayered rules are in css/base/w3css-host-overrides.css:1453. Override the file under its new name. |
 | `css/components/site-branding.css` | `css/components/w3css-site-branding.css` | rename | Reported, change by hand | block/block--system-branding-block.html.twig |
 | `css/components/sitemap.css` | `css/components/w3css-menu-sitemap.css` | rename | Reported, change by hand | navigation/menu--sitemap.html.twig; 3 lines |
-| `css/components/system-admin.css` | `css/components/w3css-system-admin.css` | split | Reported, change by hand | 271 lines; the status report part belongs to admin/status-report-*.html.twig: proposed w3css-status-report.css (needs checking) |
+| `css/components/system-admin.css` | `css/components/w3css-system-admin.css` | rename | Reported, change by hand | Kept as ONE file, css/components/w3css-system-admin.css. The status report rules stay in it (.w3css-page--admin .w3css-status-report__*, from line 77); there is no separate status-report file. Unlayered rules are in css/base/w3css-host-overrides.css:1758. Override the one file under its new name. |
 | `css/components/system-messages.css` | `css/components/w3css-status-messages.css` | rename | Reported, change by hand | misc/status-messages.html.twig |
 | `css/components/system-tabs.css` | `css/components/w3css-local-tasks.css` | rename | Reported, change by hand | navigation/menu-local-tasks.html.twig |
 | `css/components/teaser-mode.css` | `css/components/w3css-node.css` | merge | Reported, change by hand | teaser is a node view mode |
@@ -592,7 +592,7 @@ Each table lists the rows that change. The last columns say what the script does
 | `css/components/user-menu.css` | `css/components/w3css-menu.css` | merge | Reported, change by hand | 26 lines for the account menu, a menu.html.twig variant (w3css-menu__list--menu-account) |
 | `css/components/v-menu.css` | `css/components/w3css-menu-responsive-v.css` | rename | Reported, change by hand | navigation/menu--responsive-v.html.twig |
 | `css/components/w3css-tables.css` | `css/components/w3css-table.css` | rename | Reported, change by hand | dataset/table.html.twig |
-| `css/components/webform.css` | `css/components/w3css-webform.css` | rename | Reported, change by hand | contrib module styling, no template; its module-override rules go to w3css-module-overrides.css |
+| `css/components/webform.css` | `css/components/w3css-webform.css` | rename | Reported, change by hand | Styling for the Webform module, no template. Rules that must stay unlayered are in css/base/w3css-host-overrides.css. Override the file under its new name. |
 | `css/layout/layout-node-edit.css` | `css/layout/w3css-node-edit-form.css` | merge | Reported, change by hand | merge with components/node-form.css (297 lines): both style templates/admin/node-edit-form.html.twig; 534 lines together, owner may prefer to keep two |
 | `css/layout/layout-regions.css` | `css/layout/w3css-page.css` | rename | Reported, change by hand | regions are printed by page.html.twig |
 | `css/layout/layout-user-login.css` | `css/layout/w3css-user-login.css` | merge | Reported, change by hand | merge with components/user-login.css (12 lines): one page, one file |
@@ -604,11 +604,6 @@ Each table lists the rows that change. The last columns say what the script does
 | `css/theme/d8w3css-settings-search.css` | `css/admin/w3css-settings-search.css` | rename | Reported, change by hand | admin |
 | `css/theme/d8w3css-settings-swatches.css` | `css/admin/w3css-settings-swatches.css` | rename | Reported, change by hand | admin |
 | `css/theme/default-color-theme.css` | `css/predefined/w3css-pure-monochrome.css` | rename | Reported, change by hand | the scheme labeled Pure Monochrome (option value none) |
-| `css/theme/max-min-width-992-601.css` | (split into component files) | split | Reported, change by hand | as above |
-| `css/theme/max-width-600.css` | (split into component files) | split | Reported, change by hand | as above |
-| `css/theme/max-width-767.css` | (split into component files) | split | Reported, change by hand | as above |
-| `css/theme/max-width-992.css` | (split into component files) | split | Reported, change by hand | as above |
-| `css/theme/min-width-993.css` | (split into component files) | split | Reported, change by hand | breakpoint file: its rules belong to the components they style, each inside an @media block; owner decision O3 |
 | `css/theme/sitename-animation.css` | `css/components/w3css-site-branding-animation.css` | rename | Reported, change by hand | site name animation of block--system-branding-block (323 lines, 241 gradient colors become tokens) |
 | `css/theme/social-media-icon-size-l.css` | `css/components/w3css-social-media-size-l.css` | rename | Reported, change by hand | social media size variant |
 | `css/theme/social-media-icon-size-m.css` | `css/components/w3css-social-media-size-m.css` | rename | Reported, change by hand | social media size variant |
@@ -870,18 +865,19 @@ Each table lists the rows that change. The last columns say what the script does
 | `css/w3-css-theme-custom/w3-theme-00028.css` | `css/predefined/w3css-teal-coral.css` | rename | Reported, change by hand | 2.0.18 library w3-css-theme-00028 is now scheme-teal-coral |
 | `css/w3-css-theme-custom/w3-theme-00029.css` | `css/predefined/w3css-photo-backdrop.css` | rename | Reported, change by hand | 2.0.18 library w3-css-theme-00029 is now scheme-photo-backdrop |
 
-54 more row(s) keep their name.
+59 more row(s) keep their name.
 
 ### JavaScript files (6)
 
 | Old | New | Action | What the script does | Note |
 |---|---|---|---|---|
-| `js/custom.js` | js/components/w3css-menu.js + js/base/w3css-page.js + js/components/w3css-search.js | split | Reported, change by hand | 1,215 lines, 5 behaviors. Menu behaviors (w3cssMenuDepth, w3cssResponsiveMenu, w3cssMainNav, w3cssMenuState, lines 903-1100) and their helpers (lines 8-900) are one menu component; w3cssTheme (lines 1106-1215) mixes page, search, settings-page and image code: needs checking before the split, boundaries not measured |
 | `js/full.opacity.on.scroll.js` | `js/utilities/w3css-fade.js` | rename | Reported, change by hand | behavior w3cssFullOpacity, class w3css-fade |
 | `js/d8w3css-settings-form.js` | `js/admin/w3css-settings-form.js` | rename | Reported, change by hand | admin |
 | `js/d8w3css-settings-schemes.js` | `js/admin/w3css-settings-schemes.js` | rename | Reported, change by hand | admin |
 | `js/d8w3css-settings-search.js` | `js/admin/w3css-settings-search.js` | rename | Reported, change by hand | admin |
 | `drupal8_w3css_subtheme/js/d8w3css-subtheme-script.js` | `drupal8_w3css_subtheme/js/w3css-subtheme-script.js` | rename | Reported, change by hand | starter kit: sites copy it and rename it; the prefix d8w3css is the old product name |
+
+1 more row(s) keep their name.
 
 ### Stored values (6)
 
@@ -900,7 +896,6 @@ Each table lists the rows that change. The last columns say what the script does
 | `w3css-admin-context` | `w3css-page--admin` | rename | Not needed: this name never shipped |  |
 | `w3css-admin-list` | `w3css-admin-block-content__list` | rename | Not needed: this name never shipped |  |
 | `w3css-bottom-box` | `w3css-page__bottom` | rename | Not needed: this name never shipped |  |
-| `w3css-bottom-region__inner` | `w3css-page__bottom-inner` | rename | Not needed: this name never shipped |  |
 | `w3css-comment-form__title` | `w3css-field-comment__title` | rename | Not needed: this name never shipped |  |
 | `w3css-comment-wrapper` | `w3css-field-comment` | rename | Not needed: this name never shipped |  |
 | `w3css-content-region` | `w3css-page__content` | rename | Not needed: this name never shipped |  |
@@ -917,17 +912,11 @@ Each table lists the rows that change. The last columns say what the script does
 | `w3css-first-sidebar` | `w3css-page__sidebar-first` | rename | Not needed: this name never shipped |  |
 | `w3css-first-top` | `w3css-page__top-first` | rename | Not needed: this name never shipped |  |
 | `w3css-footer-box` | `w3css-page__footer` | rename | Not needed: this name never shipped |  |
-| `w3css-footer-menu__inner` | `w3css-page__footer-menu-inner` | rename | Not needed: this name never shipped |  |
-| `w3css-footer-region__inner` | `w3css-page__footer-inner` | rename | Not needed: this name never shipped |  |
 | `w3css-form-checkboxes` | `w3css-checkboxes` | rename | Not needed: this name never shipped |  |
-| `w3css-form-item` | `w3css-form-element` | rename | Not needed: this name never shipped |  |
-| `w3css-form-item--error-message` | `w3css-form-element--error` | rename | Not needed: this name never shipped |  |
 | `w3css-form-radios` | `w3css-radios` | rename | Not needed: this name never shipped |  |
 | `w3css-form-required` | `w3css-form-element__required` | rename | Not needed: this name never shipped |  |
-| `w3css-form-wrapper` | `w3css-container` | rename | Not needed: this name never shipped | printed by container.html.twig AND fieldset.html.twig: a shared class; proposal names the container block, fieldset keeps w3css-fieldset__wrapper; needs checking in form/*.html.twig |
+| `w3css-form-wrapper` | `w3css-container` | rename | Not needed: this name never shipped | Never shipped. In 3.0 the container (templates/form/container.html.twig:26, when it has a parent) and the fieldset (templates/form/fieldset.html.twig:33) both print the shared class w3css-container beside core's form-wrapper; the fieldset's inner box is w3css-fieldset__wrapper. Select w3css-container. |
 | `w3css-forth-bottom` | `w3css-page__bottom-fourth` | rename | Not needed: this name never shipped |  |
-| `w3css-header__inner` | `w3css-page__header-inner` | rename | Not needed: this name never shipped |  |
-| `w3css-highlighted-inner` | (id dropped) | drop | Not needed: this name never shipped | an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id. |
 | `w3css-icon` | `w3css-settings-nav__icon` | rename | Not needed: this name never shipped |  |
 | `w3css-image-link` | `w3css-image__link` | rename | Not needed: this name never shipped |  |
 | `w3css-item-depth-1` | `w3css-menu__item--depth-1` | rename | Not needed: this name never shipped |  |
@@ -939,21 +928,11 @@ Each table lists the rows that change. The last columns say what the script does
 | `w3css-layout-region-node-secondary` | `w3css-node-edit-form__secondary` | rename | Not needed: this name never shipped |  |
 | `w3css-main-box` | `w3css-page__main` | rename | Not needed: this name never shipped |  |
 | `w3css-main-box--breadcrumb-found` | `w3css-page__main--breadcrumb-found` | rename | Not needed: this name never shipped |  |
-| `w3css-main-nav` | `w3css-page__nav` | rename | Not needed: this name never shipped |  |
-| `w3css-main-nav--horizontal` | `w3css-page__nav--horizontal` | rename | Not needed: this name never shipped |  |
-| `w3css-main-nav--vertical` | `w3css-page__nav--vertical` | rename | Not needed: this name never shipped |  |
-| `w3css-main-nav-inner-horizontal` | (id dropped) | drop | Not needed: this name never shipped | an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id. |
-| `w3css-main-nav-inner-vertical` | (id dropped) | drop | Not needed: this name never shipped | an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id. |
-| `w3css-main-nav__close` | `w3css-page__nav-close` | rename | Not needed: this name never shipped |  |
-| `w3css-main-nav__inner--horizontal` | `w3css-page__nav-inner--horizontal` | rename | Not needed: this name never shipped |  |
-| `w3css-main-nav__inner--vertical` | `w3css-page__nav-inner--vertical` | rename | Not needed: this name never shipped |  |
-| `w3css-main-nav__open` | `w3css-page__nav-open` | rename | Not needed: this name never shipped |  |
 | `w3css-marker` | `w3css-mark` | rename | Not needed: this name never shipped | Drupal mark.html.twig prints a marker; "mark" is the template name |
 | `w3css-menu__link-toggle-vertical` | `w3css-menu__link-toggle--vertical` | rename | Not needed: this name never shipped |  |
 | `w3css-messages` | `w3css-status-messages` | rename | Not needed: this name never shipped |  |
 | `w3css-messages__item` | `w3css-status-messages__item` | rename | Not needed: this name never shipped |  |
 | `w3css-messages__list` | `w3css-status-messages__list` | rename | Not needed: this name never shipped |  |
-| `w3css-mobile-nav__toggle` | `w3css-page__nav-toggle` | rename | Not needed: this name never shipped |  |
 | `w3css-nav` | `w3css-settings-nav` | rename | Not needed: this name never shipped | admin settings left navigation; the name collides in meaning with page navigation |
 | `w3css-nav__count` | `w3css-settings-nav__count` | rename | Not needed: this name never shipped | admin settings left navigation; the name collides in meaning with page navigation |
 | `w3css-nav__current` | `w3css-settings-nav__current` | rename | Not needed: this name never shipped | admin settings left navigation; the name collides in meaning with page navigation |
@@ -969,9 +948,6 @@ Each table lists the rows that change. The last columns say what the script does
 | `w3css-nav__search` | `w3css-settings-nav__search` | rename | Not needed: this name never shipped | admin settings left navigation; the name collides in meaning with page navigation |
 | `w3css-nav__searchbox` | `w3css-settings-nav__searchbox` | rename | Not needed: this name never shipped | admin settings left navigation; the name collides in meaning with page navigation |
 | `w3css-nav__toggle` | `w3css-settings-nav__toggle` | rename | Not needed: this name never shipped | admin settings left navigation; the name collides in meaning with page navigation |
-| `w3css-page-footer` | `w3css-page__footer-block` | rename | Not needed: this name never shipped |  |
-| `w3css-page-title-inner` | (id dropped) | drop | Not needed: this name never shipped | an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id. |
-| `w3css-page-wrapper` | `w3css-page` | rename | Not needed: this name never shipped |  |
 | `w3css-requirements` | `w3css-status-report__requirements` | rename | Not needed: this name never shipped |  |
 | `w3css-responsive-nav` | `w3css-menu--responsive-h` | rename | Not needed: this name never shipped |  |
 | `w3css-responsive-nav__toggle` | `w3css-menu__responsive-toggle` | rename | Not needed: this name never shipped |  |
@@ -995,10 +971,6 @@ Each table lists the rows that change. The last columns say what the script does
 | `w3css-section-title` | `w3css-settings__section-title` | rename | Not needed: this name never shipped |  |
 | `w3css-sections` | `w3css-settings__sections` | rename | Not needed: this name never shipped |  |
 | `w3css-site-logo` | `w3css-site-branding__logo` | rename | Not needed: this name never shipped |  |
-| `w3css-site-name` | `w3css-site-branding__name` | rename | Not needed: this name never shipped |  |
-| `w3css-site-name-slogan` | `w3css-site-branding__name-slogan` | rename | Not needed: this name never shipped |  |
-| `w3css-site-name__link` | `w3css-site-branding__name-link` | rename | Not needed: this name never shipped |  |
-| `w3css-site-slogan` | `w3css-site-branding__slogan` | rename | Not needed: this name never shipped |  |
 | `w3css-system-status-general-info__item` | `w3css-status-report-general-info__item` | rename | Not needed: this name never shipped |  |
 | `w3css-system-status-general-info__items` | `w3css-status-report-general-info__items` | rename | Not needed: this name never shipped |  |
 | `w3css-system-status-general-info__run-cron` | `w3css-status-report-general-info__run-cron` | rename | Not needed: this name never shipped |  |
@@ -1010,16 +982,14 @@ Each table lists the rows that change. The last columns say what the script does
 | `w3css-third-footer` | `w3css-page__footer-third` | rename | Not needed: this name never shipped |  |
 | `w3css-third-top` | `w3css-page__top-third` | rename | Not needed: this name never shipped |  |
 | `w3css-top-box` | `w3css-page__top` | rename | Not needed: this name never shipped |  |
-| `w3css-top-region__inner` | `w3css-page__top-inner` | rename | Not needed: this name never shipped |  |
 | `w3css-unpublished` | `w3css-node--unpublished` | rename | Not needed: this name never shipped |  |
 | `w3css-vertical-nav` | `w3css-menu--responsive-v` | rename | Not needed: this name never shipped |  |
 | `w3css-view` | `w3css-views-view` | rename | Not needed: this name never shipped |  |
 | `w3css-view-filters` | `w3css-views-view__filters` | rename | Not needed: this name never shipped |  |
 | `w3css-view-header` | `w3css-views-view__header` | rename | Not needed: this name never shipped |  |
 | `w3css-views-ui-view-displays` | `w3css-views-ui-views-listing-table__displays` | rename | Not needed: this name never shipped |  |
-| `w3css-welcome-text-inner` | (id dropped) | drop | Not needed: this name never shipped | an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id. |
 
-96 more row(s) keep their name.
+122 more row(s) keep their name.
 
 ### Ids of the 3.0 development branch (20)
 

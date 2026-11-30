@@ -196,7 +196,6 @@
     background-color: var(--w3css-custom-main-background);
   }
 
-  .close-nav,
   .w3css-main-nav,
   .w3css-main-nav__close,
   .w3css-mobile-nav__toggle {
@@ -228,7 +227,6 @@
   #w3css-footer-menu h3,
   #w3css-footer-menu h4,
   #w3css-footer-menu h5,
-  .close-nav,
   .w3css-main-nav,
   .w3css-main-nav__close,
   .w3css-mobile-nav__toggle {

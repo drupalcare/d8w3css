@@ -54,14 +54,22 @@ final class AttachmentHooks {
         $attachments['#attached']['library'][] = 'drupal8_w3css_theme/' . $scheme_library;
       }
     }
-    // Load font awesome.
+    // Load font awesome. The version 4 shim depends on its Font Awesome 7
+    // library, so it always loads after it.
+    $font_awesome_v4 = (bool) $this->settings->get('libraries.font_awesome_v4');
     switch ((int) $this->settings->get('libraries.font_awesome')) {
       case 1:
         $attachments['#attached']['library'][] = 'drupal8_w3css_theme/font-awesome-7-local';
+        if ($font_awesome_v4) {
+          $attachments['#attached']['library'][] = 'drupal8_w3css_theme/font-awesome-7-v4-shims-local';
+        }
         break;
 
       case 2:
         $attachments['#attached']['library'][] = 'drupal8_w3css_theme/font-awesome-7-cdn';
+        if ($font_awesome_v4) {
+          $attachments['#attached']['library'][] = 'drupal8_w3css_theme/font-awesome-7-v4-shims-cdn';
+        }
         break;
     }
     // The size styles only matter when the social icons are shown.

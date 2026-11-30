@@ -176,7 +176,6 @@
     color: var(--w3css-custom-menu-list-menu-footer-text);
   }
 
-  .close-nav,
   .w3css-main-nav,
   .w3css-main-nav__close,
   .w3css-mobile-nav__toggle {
@@ -239,7 +238,6 @@
     color: var(--w3css-custom-menu-list-menu-account-footer-menu-headings-text);
   }
 
-  .close-nav,
   .w3css-main-nav,
   .w3css-main-nav__close,
   .w3css-mobile-nav__toggle {

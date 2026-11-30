@@ -198,7 +198,6 @@
     background-color: var(--w3css-custom-main-background);
   }
 
-  .close-nav,
   .w3css-main-nav,
   .w3css-main-nav__close,
   .w3css-mobile-nav__toggle {
@@ -299,7 +298,7 @@
     color: var(--w3css-custom-main-nav-main-nav-close-mobile-nav-toggle-text);
   }
 
-  .close-nav,
+  .w3css-main-nav__close,
   .w3css-mobile-nav__toggle {
     color: var(--w3css-custom-close-nav-mobile-nav-toggle-text);
   }

@@ -32,7 +32,7 @@ final class PredefinedThemes extends SettingsSection {
     $form['drupal8_w3css_theme_settings']['w3_theme_current'] = [
       '#type' => 'details',
       '#title' => $this->t('Predefined color themes - W3CSS Theme'),
-      '#description'   => $this->t('<p>Pick a color theme by its picture. <strong><a href=":demo" target="_blank" rel="noopener noreferrer">View an example of every color theme on the demo site (opens in a new tab)</a>.</strong></p>', [':demo' => 'https://w3css.flashwebcenter.com/w3css-predefined-color-themes']),
+      '#description'   => $this->t('<p>Pick a color theme by its picture. <strong><a href=":demo" target="_blank" rel="noopener noreferrer">View an example of every color theme on the demo site (opens in a new tab)</a>.</strong></p>', [':demo' => 'https://w3css.flashwebcenter.com/w3css-theme/color-themes']),
     ];
     // Server-rendered radios: selection needs no script, and arrow keys, screen
     // readers and forced colors come with the native input. The script only adds

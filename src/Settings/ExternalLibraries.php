@@ -60,10 +60,27 @@ final class ExternalLibraries extends SettingsSection {
       ],
     ];
 
+    // Shown for choices 1 and 2 only; AttachmentHooks ignores it for 0.
+    $form['drupal8_w3css_theme_settings']['w3_fontawesome_libraries']['libraries_font_awesome_v4'] = [
+      '#parents' => ['libraries', 'font_awesome_v4'],
+      '#type' => 'checkbox',
+      '#title' => $this->t('Keep Font Awesome 4 icon names working'),
+      '#description' => $this->t('Loads the version 4 compatibility file from Font Awesome, so older icon classes such as fa fa-twitter still show. Sites updated from W3CSS Theme 2.x have this turned on. You can turn it off once your content uses Font Awesome 7 icon names. <a href=":docs" target="_blank" rel="noopener noreferrer">Read the icon library documentation (opens in a new tab)</a>.', [':docs' => 'https://docs.flashwebcenter.com/w3css-theme/fonts-and-icon-libraries']),
+      '#default_value' => $this->settings->get('libraries.font_awesome_v4') ?? FALSE,
+      '#states' => [
+        'visible' => [
+          ':input[name="libraries[font_awesome]"]' => [
+            ['value' => '1'],
+            ['value' => '2'],
+          ],
+        ],
+      ],
+    ];
+
     $form['drupal8_w3css_theme_settings']['w3_external_libraries'] = [
       '#type' => 'details',
       '#title' => $this->t('Google Fonts - W3CSS Theme'),
-      '#description'   => $this->t('<p>Any font you choose for the site, heading or special will have a CSS class that you can apply to any html tag. <a href=":docs" target="_blank" rel="noopener noreferrer">Read the font documentation on drupal.org (opens in a new tab)</a>.</p>', [':docs' => 'https://www.drupal.org/node/2866181#change-font']),
+      '#description'   => $this->t('<p>Any font you choose for the site, heading or special will have a CSS class that you can apply to any html tag. <a href=":docs" target="_blank" rel="noopener noreferrer">Read the font documentation (opens in a new tab)</a>.</p>', [':docs' => 'https://docs.flashwebcenter.com/w3css-theme/fonts-and-icon-libraries']),
     ];
 
     $form['drupal8_w3css_theme_settings']['w3_external_libraries']['typography_load_fonts_locally'] = [
@@ -78,7 +95,7 @@ final class ExternalLibraries extends SettingsSection {
       '#type' => 'select',
       '#title' => $this->t('50 global site fonts: choose the site font - the font will be applied to the whole website'),
       '#description'   => $this->t('<p><a href=":demo" target="_blank" rel="noopener noreferrer">View a live demo of all global site fonts (opens in a new tab)</a>.</p><p>Global Site Font CSS Classes: open-sans, abel, alegreya-sans, alegreya-sans-sc, amita, archivo-narrow, arimo, arvo, barlow, barlow-semi-condensed
-, bitter, cairo, comfortaa, courgette, domine, dosis, exo-2, fira-sans, glegoo, hind-siliguri, ibm-plex-sans, inconsolata, josefin-sans, kanit, kavivanar, lato, libre-baskerville, lora, merienda, merriweather, montserrat, mukta, nunito, oranienbaum, oswald, oxygen, playfair-display, poppins, prompt, pt-serif, quicksand, raleway, roboto, roboto-condensed, roboto-mono, spline-sans, source-sans-3, titillium-web, ubuntu, work-sans. </p>', [':demo' => 'https://w3css.flashwebcenter.com/node/105']),
+, bitter, cairo, comfortaa, courgette, domine, dosis, exo-2, fira-sans, glegoo, hind-siliguri, ibm-plex-sans, inconsolata, josefin-sans, kanit, kavivanar, lato, libre-baskerville, lora, merienda, merriweather, montserrat, mukta, nunito, oranienbaum, oswald, oxygen, playfair-display, poppins, prompt, pt-serif, quicksand, raleway, roboto, roboto-condensed, roboto-mono, spline-sans, source-sans-3, titillium-web, ubuntu, work-sans. </p>', [':demo' => 'https://w3css.flashwebcenter.com/w3css-theme/fonts/site-fonts']),
       '#options' => [
         'none' => $this->t('None'),
         'w3css-font-abel' => $this->t('Abel - sans-serif'),
@@ -140,7 +157,7 @@ final class ExternalLibraries extends SettingsSection {
       '#parents' => ['typography', 'heading_font'],
       '#type' => 'select',
       '#title' => $this->t('26 heading fonts: choose the heading font - the font will be applied to h1, h2 and h3 only'),
-      '#description'   => $this->t('<p><a href=":demo" target="_blank" rel="noopener noreferrer">View a live demo of all heading fonts (opens in a new tab)</a>.</p><p>Heading Font CSS Classes: abril-fatface, aladin, anton, archivo-black, bebas-neue, big-shoulders-stencil-display, big-shoulders-stencil-text, black-ops-one, bree-serif, cinzel, dancing-script, dm-serif-display, doppio-one, fjalla-one, francois-one, fredericka-the-great, fredoka, hammersmith-one, indie-flower, kalam, lobster-two, patrick-hand, prosto-one, righteous, staatliches, yanone-kaffeesatz.</p>', [':demo' => 'https://w3css.flashwebcenter.com/node/104']),
+      '#description'   => $this->t('<p><a href=":demo" target="_blank" rel="noopener noreferrer">View a live demo of all heading fonts (opens in a new tab)</a>.</p><p>Heading Font CSS Classes: abril-fatface, aladin, anton, archivo-black, bebas-neue, big-shoulders-stencil-display, big-shoulders-stencil-text, black-ops-one, bree-serif, cinzel, dancing-script, dm-serif-display, doppio-one, fjalla-one, francois-one, fredericka-the-great, fredoka, hammersmith-one, indie-flower, kalam, lobster-two, patrick-hand, prosto-one, righteous, staatliches, yanone-kaffeesatz.</p>', [':demo' => 'https://w3css.flashwebcenter.com/w3css-theme/fonts/heading-fonts']),
       '#options' => [
         'none' => $this->t('None'),
         'w3css-font-abril-fatface' => $this->t('Abril Fatface  - cursive'),
@@ -178,7 +195,7 @@ final class ExternalLibraries extends SettingsSection {
       '#parents' => ['typography', 'special_font'],
       '#type' => 'select',
       '#title' => $this->t('25 special fonts: they are not applied to any HTML tags by default and they are only imported. Each font library has a CSS class that you can apply to any HTML tag'),
-      '#description'   => $this->t('<p>Special fonts always load from Google Fonts, even when local loading is checked above.</p><p><a href=":demo" target="_blank" rel="noopener noreferrer">View a live demo of all special fonts (opens in a new tab)</a>.</p><p>Special Font CSS Classes: akronim, barriecito, bungee-shade, ceviche-one, creepster, faster-one, finger-paint, frijole, irish-grover, kumar-one, londrina-outline, megrim, metal-mania, monoton, moo-lah-lah, new-rocker, nosifer, pirata-one, ruslan-display, rye, sancreek, slackey, trade-winds, train-one, unifrakturmaguntia.</p>', [':demo' => 'https://w3css.flashwebcenter.com/node/102']),
+      '#description'   => $this->t('<p>Special fonts always load from Google Fonts, even when local loading is checked above.</p><p><a href=":demo" target="_blank" rel="noopener noreferrer">View a live demo of all special fonts (opens in a new tab)</a>.</p><p>Special Font CSS Classes: akronim, barriecito, bungee-shade, ceviche-one, creepster, faster-one, finger-paint, frijole, irish-grover, kumar-one, londrina-outline, megrim, metal-mania, monoton, moo-lah-lah, new-rocker, nosifer, pirata-one, ruslan-display, rye, sancreek, slackey, trade-winds, train-one, unifrakturmaguntia.</p>', [':demo' => 'https://w3css.flashwebcenter.com/w3css-theme/fonts/special-fonts']),
       '#options' => [
         'none' => $this->t('None'),
         'w3css-font-akronim' => $this->t('akronim - cursive'),

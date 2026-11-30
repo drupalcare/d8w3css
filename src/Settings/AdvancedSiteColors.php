@@ -194,47 +194,47 @@ final class AdvancedSiteColors extends SettingsSection {
     'background' => [
       'prefix' => 'w3-',
       'colors' => 'base',
-      'demo' => 'https://w3css.flashwebcenter.com/node/169',
+      'demo' => 'https://w3css.flashwebcenter.com/w3css-theme/color-libraries/background-colors',
     ],
     'background_hover' => [
       'prefix' => 'w3-hover-',
       'colors' => 'base',
-      'demo' => 'https://w3css.flashwebcenter.com/node/168',
+      'demo' => 'https://w3css.flashwebcenter.com/w3css-theme/color-libraries/background-hover-colors',
     ],
     'text' => [
       'prefix' => 'w3-text-',
       'colors' => 'base',
-      'demo' => 'https://w3css.flashwebcenter.com/node/124',
+      'demo' => 'https://w3css.flashwebcenter.com/w3css-theme/color-libraries/text-colors',
     ],
     'text_hover' => [
       'prefix' => 'w3-hover-text-',
       'colors' => 'base',
-      'demo' => 'https://w3css.flashwebcenter.com/node/143',
+      'demo' => 'https://w3css.flashwebcenter.com/w3css-theme/color-libraries/text-hover-colors',
     ],
     'link_text' => [
       'prefix' => 'w3-link-',
       'colors' => 'base',
-      'demo' => 'https://w3css.flashwebcenter.com/node/135',
+      'demo' => 'https://w3css.flashwebcenter.com/w3css-theme/color-libraries/link-colors',
     ],
     'link_background' => [
       'prefix' => 'w3-link-bg-',
       'colors' => 'link',
-      'demo' => 'https://w3css.flashwebcenter.com/node/137',
+      'demo' => 'https://w3css.flashwebcenter.com/w3css-theme/color-libraries/link-background-colors',
     ],
     'link_background_hover' => [
       'prefix' => 'w3-link-hover-',
       'colors' => 'link',
-      'demo' => 'https://w3css.flashwebcenter.com/node/136',
+      'demo' => 'https://w3css.flashwebcenter.com/w3css-theme/color-libraries/link-hover-colors',
     ],
     'button' => [
       'prefix' => 'w3-button-',
       'colors' => 'button',
-      'demo' => 'https://w3css.flashwebcenter.com/node/162',
+      'demo' => 'https://w3css.flashwebcenter.com/w3css-theme/color-libraries/button-colors',
     ],
     'button_hover' => [
       'prefix' => 'w3-button-hover-',
       'colors' => 'button',
-      'demo' => 'https://w3css.flashwebcenter.com/node/161',
+      'demo' => 'https://w3css.flashwebcenter.com/w3css-theme/color-libraries/button-hover-colors',
     ],
   ];
 

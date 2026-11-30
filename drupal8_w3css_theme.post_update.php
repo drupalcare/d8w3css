@@ -84,13 +84,39 @@ function drupal8_w3css_theme_post_update_rename_settings(array &$sandbox): strin
 }
 
 /**
+ * Turns on Font Awesome 4 compatibility for themes that used Font Awesome 4.7.
+ */
+function drupal8_w3css_theme_post_update_set_font_awesome_v4_shims(): string {
+  // Post-updates run in name order. "set_..." sorts after "rename_settings",
+  // which creates libraries.font_awesome, and BEFORE "switch_font_awesome_7",
+  // which rewrites choices 3 and 4 to 2. Running first keeps the 2.0.18
+  // meaning: choices 1 and 2 loaded Font Awesome 4.7; 3 and 4 were 5.x and
+  // 6.x, which Font Awesome 7 covers without the shim. Only an unset key
+  // changes, so a second run, or an admin's own choice, is never overwritten.
+  $factory = \Drupal::configFactory();
+  $changed = [];
+  foreach (SettingsMigrator::create()->themes() as $theme) {
+    $config = $factory->getEditable($theme . '.settings');
+    if (in_array((int) $config->get('libraries.font_awesome'), [1, 2], TRUE) && $config->get('libraries.font_awesome_v4') === NULL) {
+      $config->set('libraries.font_awesome_v4', TRUE)->save();
+      $changed[] = $theme;
+    }
+  }
+  return $changed
+    ? (string) new TranslatableMarkup('Font Awesome 4 compatibility turned on for: @themes.', ['@themes' => implode(', ', $changed)])
+    : (string) new TranslatableMarkup('No theme needed Font Awesome 4 compatibility.');
+}
+
+/**
  * Moves the removed Font Awesome choices to Font Awesome 7 from the CDN.
  */
 function drupal8_w3css_theme_post_update_switch_font_awesome_7(): string {
   // Sorts after rename_settings on purpose: post-updates run by name, and the
   // key below only exists once the settings are renamed. Choices 3 and 4 were
-  // the removed 5.x and 6.x CDN options, and 2 is now the CDN. Choices 0 and 1
-  // keep their meaning.
+  // the removed 5.x and 6.x CDN options, and 2 is now the CDN. Choice 0 keeps
+  // its meaning. Choices 1 and 2 keep their number but load Font Awesome 7
+  // now; 2.0.18 loaded Font Awesome 4.7 for both. This update leaves them as
+  // they are.
   $factory = \Drupal::configFactory();
   $moved = [];
   foreach (SettingsMigrator::create()->themes() as $theme) {

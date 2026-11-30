@@ -14,7 +14,7 @@
     "support": {
         "issues": "https://drupal.org/project/issues/d8w3css",
         "source": "https://git.drupalcode.org/project/d8w3css",
-        "docs": "https://www.drupal.org/node/2866181"
+        "docs": "https://docs.flashwebcenter.com/w3css-theme"
     },
     "require": {
         "drupal/core": "^11.3 || ^12"

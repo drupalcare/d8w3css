@@ -62,6 +62,9 @@ drupal8_w3css_theme.settings:
         font_awesome:
           type: integer
           label: 'Font Awesome library'
+        font_awesome_v4:
+          type: boolean
+          label: 'Font Awesome version 4 compatibility'
     typography:
       type: mapping
       label: 'Typography'

@@ -18,7 +18,7 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <main>
 <h1>W3CSS Theme 3 rename list</h1>
 <p>Generated from <code>src/Upgrade/ClassMap.php</code> and <code>src/Upgrade/w3css-rename-map.json</code> by <code>scripts/class-list.py</code>. Do not edit by hand. The same list as a Markdown file is <code>docs/CLASS-MIGRATION.md</code>, with the command lines.</p>
-<p>Run the tool as a dry run first: <code>drush php:script themes/contrib/drupal8_w3css_theme/scripts/migrate-classes.php -- mytheme --stored --content --report=w3css-report.md</code>. Add <code>--apply</code> to write, and <code>--yml</code> to rewrite library ids in <code>*.info.yml</code> and <code>*.libraries.yml</code>.</p>
+<p>Run the tool as a dry run first: <code>drush php:script web/themes/contrib/d8w3css/scripts/migrate-classes.php -- mytheme --stored --content --report=w3css-report.md</code>. Add <code>--apply</code> to write, and <code>--yml</code> to rewrite library ids in <code>*.info.yml</code> and <code>*.libraries.yml</code>.</p>
 <h2 id="summary">Counts</h2>
 <table><caption>Names by kind</caption><thead><tr><th scope="col">Kind</th><th scope="col">Rows</th><th scope="col">Rewritten</th><th scope="col">Reported</th><th scope="col">Other</th></tr></thead><tbody>
 <tr><th scope="row"><a href="#classes-2x">Classes (2.x to 3.x)</a></th><td>79</td><td colspan="3">listed below</td></tr>
@@ -36,8 +36,8 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><th scope="row"><a href="#drupal_settings">drupalSettings keys</a></th><td>1</td><td>0</td><td>0</td><td>1</td></tr>
 <tr><th scope="row"><a href="#storage_key">Browser storage keys</a></th><td>1</td><td>0</td><td>0</td><td>1</td></tr>
 <tr><th scope="row"><a href="#library">Library ids</a></th><td>251</td><td>249</td><td>2</td><td>0</td></tr>
-<tr><th scope="row"><a href="#css_file">CSS files</a></th><td>359</td><td>0</td><td>305</td><td>54</td></tr>
-<tr><th scope="row"><a href="#js_file">JavaScript files</a></th><td>6</td><td>0</td><td>6</td><td>0</td></tr>
+<tr><th scope="row"><a href="#css_file">CSS files</a></th><td>359</td><td>0</td><td>300</td><td>59</td></tr>
+<tr><th scope="row"><a href="#js_file">JavaScript files</a></th><td>6</td><td>0</td><td>5</td><td>1</td></tr>
 <tr><th scope="row"><a href="#stored_value">Stored values</a></th><td>6</td><td>0</td><td>0</td><td>6</td></tr>
 <tr><th scope="row"><a href="#class">Classes of the 3.0 development branch</a></th><td>218</td><td>0</td><td>0</td><td>218</td></tr>
 <tr><th scope="row"><a href="#id">Ids of the 3.0 development branch</a></th><td>20</td><td>0</td><td>0</td><td>20</td></tr>
@@ -49,14 +49,14 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>admin-context</code></td><td><code>w3css-page--admin</code></td></tr>
 <tr><td><code>animate-border</code></td><td><code>w3css-animate-border</code></td></tr>
 <tr><td><code>bottom-box</code></td><td><code>w3css-page__bottom</code></td></tr>
-<tr><td><code>bottom-container-inner</code></td><td><code>w3css-page__bottom-inner</code></td></tr>
+<tr><td><code>bottom-container-inner</code></td><td><code>w3css-bottom-region__inner</code></td></tr>
 <tr><td><code>breadcrumb-found</code></td><td><code>w3css-page__main--breadcrumb-found</code></td></tr>
-<tr><td><code>close-nav</code></td><td><code>w3css-page__nav-close</code></td></tr>
+<tr><td><code>close-nav</code></td><td><code>w3css-main-nav__close</code></td></tr>
 <tr><td><code>clickable-dropdown-menu-fa-down</code></td><td><code>w3css-menu__arrow-toggle</code></td></tr>
 <tr><td><code>clickable-dropdown-menu-fa-down-h</code></td><td><code>w3css-menu__arrow-toggle</code></td></tr>
 <tr><td><code>clickable-dropdown-menu-fa-down-v</code></td><td><code>w3css-menu__arrow-toggle</code></td></tr>
-<tr><td><code>clickable-dropdown-menu-fa-right</code></td><td><code>w3css-menu__right-arrow</code></td></tr>
-<tr><td><code>clickable-dropdown-menu-fa-right-h</code></td><td><code>w3css-menu__right-arrow</code></td></tr>
+<tr><td><code>clickable-dropdown-menu-fa-right</code></td><td><code>w3css-menu__arrow</code></td></tr>
+<tr><td><code>clickable-dropdown-menu-fa-right-h</code></td><td><code>w3css-menu__arrow</code></td></tr>
 <tr><td><code>clickable-dropdown-menu-link</code></td><td><code>w3css-menu__link--enabled</code></td></tr>
 <tr><td><code>clickable-dropdown-menu-link-h</code></td><td><code>w3css-menu__link--enabled</code></td></tr>
 <tr><td><code>clickable-dropdown-menu-link-v</code></td><td><code>w3css-menu__link--enabled</code></td></tr>
@@ -72,10 +72,10 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>first-sidebar</code></td><td><code>w3css-page__sidebar-first</code></td></tr>
 <tr><td><code>first-top</code></td><td><code>w3css-page__top-first</code></td></tr>
 <tr><td><code>footer-box</code></td><td><code>w3css-page__footer</code></td></tr>
-<tr><td><code>footer-container-inner</code></td><td><code>w3css-page__footer-inner</code></td></tr>
-<tr><td><code>footer-menu-inner</code></td><td><code>w3css-page__footer-menu-inner</code></td></tr>
+<tr><td><code>footer-container-inner</code></td><td><code>w3css-footer-region__inner</code></td></tr>
+<tr><td><code>footer-menu-inner</code></td><td><code>w3css-footer-menu__inner</code></td></tr>
 <tr><td><code>forth-bottom</code></td><td><code>w3css-page__bottom-fourth</code></td></tr>
-<tr><td><code>header-inner</code></td><td><code>w3css-page__header-inner</code></td></tr>
+<tr><td><code>header-inner</code></td><td><code>w3css-header__inner</code></td></tr>
 <tr><td><code>highlighted-inner</code></td><td><code>w3css-highlighted__inner</code></td></tr>
 <tr><td><code>layout-region-node-footer__content</code></td><td><code>w3css-node-edit-form__footer-content</code></td></tr>
 <tr><td><code>li-expanded</code></td><td><code>w3css-menu__item--expanded</code></td></tr>
@@ -89,22 +89,22 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>link-enabled</code></td><td><code>w3css-menu__link--enabled</code></td></tr>
 <tr><td><code>main-box</code></td><td><code>w3css-page__main</code></td></tr>
 <tr><td><code>main-container-inner</code></td><td><code>w3css-main-region__inner</code></td></tr>
-<tr><td><code>main-navigation-inner-h</code></td><td><code>w3css-page__nav-inner--horizontal</code></td></tr>
-<tr><td><code>main-navigation-inner-v</code></td><td><code>w3css-page__nav-inner--vertical</code></td></tr>
-<tr><td><code>main-navigation-wrapper</code></td><td><code>w3css-page__nav</code></td></tr>
-<tr><td><code>mobile-nav</code></td><td><code>w3css-page__nav-toggle</code></td></tr>
+<tr><td><code>main-navigation-inner-h</code></td><td><code>w3css-main-nav__inner--horizontal</code></td></tr>
+<tr><td><code>main-navigation-inner-v</code></td><td><code>w3css-main-nav__inner--vertical</code></td></tr>
+<tr><td><code>main-navigation-wrapper</code></td><td><code>w3css-main-nav</code></td></tr>
+<tr><td><code>mobile-nav</code></td><td><code>w3css-mobile-nav__toggle</code></td></tr>
 <tr><td><code>mobile-nav-responsive</code></td><td><code>w3css-menu__responsive-toggle</code></td></tr>
 <tr><td><code>node__author-info</code></td><td><code>w3css-node__author-info</code></td></tr>
 <tr><td><code>page-title-inner</code></td><td><code>w3css-page-title__inner</code></td></tr>
-<tr><td><code>page-wrapper</code></td><td><code>w3css-page</code></td></tr>
-<tr><td><code>right-arrow</code></td><td><code>w3css-menu__right-arrow</code></td></tr>
+<tr><td><code>page-wrapper</code></td><td><code>w3css-page-wrapper</code></td></tr>
+<tr><td><code>right-arrow</code></td><td><code>w3css-menu__arrow</code></td></tr>
 <tr><td><code>search-button-block</code></td><td><code>w3css-search-block-form__button</code></td></tr>
 <tr><td><code>second-bottom</code></td><td><code>w3css-page__bottom-second</code></td></tr>
 <tr><td><code>second-footer</code></td><td><code>w3css-page__footer-second</code></td></tr>
 <tr><td><code>second-sidebar</code></td><td><code>w3css-page__sidebar-second</code></td></tr>
 <tr><td><code>second-top</code></td><td><code>w3css-page__top-second</code></td></tr>
-<tr><td><code>site-name-link</code></td><td><code>w3css-site-branding__name-link</code></td></tr>
-<tr><td><code>site-name-slogan</code></td><td><code>w3css-site-branding__name-slogan</code></td></tr>
+<tr><td><code>site-name-link</code></td><td><code>w3css-site-name__link</code></td></tr>
+<tr><td><code>site-name-slogan</code></td><td><code>w3css-site-name-slogan</code></td></tr>
 <tr><td><code>social-media</code></td><td><code>w3css-social-media</code></td></tr>
 <tr><td><code>tMenu</code></td><td><code>w3css-menu__link-toggle</code></td></tr>
 <tr><td><code>tMenu-v</code></td><td><code>w3css-menu__link-toggle--vertical</code></td></tr>
@@ -114,7 +114,7 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>toggle-child</code></td><td><code>w3css-menu__toggle-child</code></td></tr>
 <tr><td><code>toggle-parent</code></td><td><code>w3css-menu__toggle-parent</code></td></tr>
 <tr><td><code>top-box</code></td><td><code>w3css-page__top</code></td></tr>
-<tr><td><code>top-container-inner</code></td><td><code>w3css-page__top-inner</code></td></tr>
+<tr><td><code>top-container-inner</code></td><td><code>w3css-top-region__inner</code></td></tr>
 <tr><td><code>ul-child</code></td><td><code>w3css-menu__submenu</code></td></tr>
 <tr><td><code>ul-child-{menu}</code></td><td><code>w3css-menu__submenu--menu-{menu}</code></td></tr>
 <tr><td><code>ul-parent</code></td><td><code>w3css-menu__list</code></td></tr>
@@ -122,7 +122,7 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>ul-responsive-h</code></td><td><code>w3css-menu--responsive-h</code></td></tr>
 <tr><td><code>ul-responsive-v</code></td><td><code>w3css-menu--responsive-v</code></td></tr>
 <tr><td><code>ul-{n}</code></td><td><code>w3css-list-depth-{n}</code></td></tr>
-<tr><td><code>open-nav-inner</code></td><td><code>w3css-page__nav-open</code></td></tr>
+<tr><td><code>open-nav-inner</code></td><td><code>w3css-main-nav__open</code></td></tr>
 <tr><td><code>w3css-content</code></td><td><code>w3css-page__content</code></td></tr>
 <tr><td><code>welcome-text-inner</code></td><td><code>w3css-welcome-text__inner</code></td></tr>
 </tbody></table></details>
@@ -170,9 +170,9 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <details id="removed-2x" open><summary>Removed (no 3.x element) (4)</summary>
 <table><thead><tr><th scope="col">2.x</th><th scope="col">Why</th></tr></thead><tbody>
 <tr><td><code>visually_hidden</code></td><td>Core label_display setting value compared in Twig, not a class; rewriting it would break the comparison.</td></tr>
-<tr><td><code>#open-search</code></td><td>Id selected in CSS on released branches; no template prints it (needs checking in W2).</td></tr>
-<tr><td><code>search-slide-inner</code></td><td>Selected in CSS on released branches; no template prints it (needs checking in W2).</td></tr>
-<tr><td><code>search-slide-wrapper</code></td><td>Selected in CSS on released branches; no template prints it (needs checking in W2).</td></tr>
+<tr><td><code>#open-search</code></td><td>Id of the search open button. The Amun, Amunet and Anhur page.html.twig templates print it for their search bar in 2.0.12 and in 3.0.x, and their scripts still use it, so a sub-theme site keeps it. The W3CSS Theme itself prints none; its 2.0.18 CSS only styles it. Nothing to change unless a custom template or stylesheet of your own uses it.</td></tr>
+<tr><td><code>search-slide-inner</code></td><td>Class of the inner row of the search bar. The Amun, Amunet and Anhur page.html.twig templates print it for their search bar in 2.0.12 and in 3.0.x, and their scripts still use it, so a sub-theme site keeps it. The W3CSS Theme itself prints none; its 2.0.18 CSS only styles it. Nothing to change unless a custom template or stylesheet of your own uses it.</td></tr>
+<tr><td><code>search-slide-wrapper</code></td><td>Class of the outer panel of the search bar. The Amun, Amunet and Anhur page.html.twig templates print it for their search bar in 2.0.12 and in 3.0.x, and their scripts still use it, so a sub-theme site keeps it. The W3CSS Theme itself prints none; its 2.0.18 CSS only styles it. Nothing to change unless a custom template or stylesheet of your own uses it.</td></tr>
 </tbody></table></details>
 <details id="vocabulary-2x" open><summary>Core names kept (still printed beside the theme name) (73)</summary>
 <table><thead><tr><th scope="col">Core name</th><th scope="col">3.x twin</th></tr></thead><tbody>
@@ -199,8 +199,8 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>fieldset-wrapper</code></td><td>w3css-fieldset__wrapper</td></tr>
 <tr><td><code>filter-guidelines-item</code></td><td>w3css-filter-guidelines__item</td></tr>
 <tr><td><code>form-checkboxes</code></td><td>w3css-checkboxes</td></tr>
-<tr><td><code>form-item</code></td><td>w3css-form-element</td></tr>
-<tr><td><code>form-item--error-message</code></td><td>w3css-form-element--error</td></tr>
+<tr><td><code>form-item</code></td><td>w3css-form-item</td></tr>
+<tr><td><code>form-item--error-message</code></td><td>w3css-form-item--error-message</td></tr>
 <tr><td><code>form-radios</code></td><td>w3css-radios</td></tr>
 <tr><td><code>form-required</code></td><td>w3css-form-element__required</td></tr>
 <tr><td><code>form-wrapper</code></td><td>w3css-container</td></tr>
@@ -233,8 +233,8 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>requirements</code></td><td>w3css-status-report__requirements</td></tr>
 <tr><td><code>secondary</code></td><td>w3css-local-tasks--secondary</td></tr>
 <tr><td><code>site-logo</code></td><td>w3css-site-branding__logo</td></tr>
-<tr><td><code>site-name</code></td><td>w3css-site-branding__name</td></tr>
-<tr><td><code>site-slogan</code></td><td>w3css-site-branding__slogan</td></tr>
+<tr><td><code>site-name</code></td><td>w3css-site-name</td></tr>
+<tr><td><code>site-slogan</code></td><td>w3css-site-slogan</td></tr>
 <tr><td><code>system-status-general-info__item</code></td><td>w3css-status-report-general-info__item</td></tr>
 <tr><td><code>system-status-general-info__items</code></td><td>w3css-status-report-general-info__items</td></tr>
 <tr><td><code>system-status-general-info__run-cron</code></td><td>w3css-status-report-general-info__run-cron</td></tr>
@@ -255,7 +255,7 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <details id="css_variable"><summary>CSS variables (60)</summary>
 <table><thead><tr><th scope="col">Old</th><th scope="col">New</th><th scope="col">Action</th><th scope="col">What the script does</th><th scope="col">Note</th></tr></thead><tbody>
 <tr class="keep"><td><code>--w3-* (732 names)</code></td><td><code>--w3-* (keep)</code></td><td>keep</td><td>Nothing to do</td><td>library palette and colour-library tokens (--w3-food-*, --w3-vivid-*, ...): W3.CSS vocabulary, never renamed; the architect plan adds -on tokens for text color</td></tr>
-<tr><td><code>--w3css-custom-* (122 names, set by the 31 custom schemes)</code></td><td><code>--r-&lt;role&gt; for the 15 region roles + --w3css-scheme-&lt;part&gt; for the rest</code></td><td>rename</td><td>Reported, change by hand</td><td>names like --w3css-custom-bottom-region-bottom-box-and-12-more-border-color are generator output: they list selectors, not meaning. Owner decision D7 (2026-11-10) says region colors are --r-&lt;role&gt;. Needs checking: a one-to-one table of the 122 names to the 15 roles; only the generator knows which selectors each covers.</td></tr>
+<tr><td><code>--w3css-custom-* (122 names, set by the 31 custom schemes)</code></td><td><code>--r-&lt;role&gt; for the 15 region roles + --w3css-scheme-&lt;part&gt; for the rest</code></td><td>rename</td><td>Reported, change by hand</td><td>Compare your override with the 3.0 file: css/predefined/w3css-scheme-custom.css and the scheme file you changed. Region colors are --r-&lt;role&gt; (owner decision D7, 2026-11-10); the other names are --w3css-scheme-&lt;part&gt;.</td></tr>
 <tr><td><code>--w3css-theme-* (38 names, set by the 22 W3 schemes)</code></td><td><code>--w3css-scheme-* (shade ladder: l5..d5, light, dark, base, accent, hover; each -text / -background)</code></td><td>rename</td><td>Rewritten</td><td>one family prefix --w3css-scheme- for both scheme kinds avoids the two-names-for-one-job split (theme vs custom)</td></tr>
 <tr class="keep"><td><code>--r-text, --r-background, --r-border (3 names)</code></td><td><code>--r-text, --r-background, --r-border (keep)</code></td><td>keep</td><td>Nothing to do</td><td>owner D7: --r-&lt;role&gt;; 12 of the 15 roles are not defined yet</td></tr>
 <tr><td><code>--d8s-* (15 names, settings form)</code></td><td><code>--w3css-settings-* </code></td><td>rename</td><td>Rewritten</td><td>d8s is a third abbreviation of the old product name</td></tr>
@@ -369,7 +369,7 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <table><thead><tr><th scope="col">Old</th><th scope="col">New</th><th scope="col">Action</th><th scope="col">What the script does</th><th scope="col">Note</th></tr></thead><tbody>
 <tr><td><code>data-w3css-section</code></td><td><code>data-w3css-settings-section</code></td><td>rename</td><td>Rewritten</td><td>admin settings form</td></tr>
 <tr><td><code>data-w3css-icon</code></td><td><code>data-w3css-settings-icon</code></td><td>rename</td><td>Rewritten</td><td>admin settings form template element</td></tr>
-<tr class="keep"><td><code>data-admin-compact-collapsible, data-comment-timestamp (templates)</code></td><td><code>keep</code></td><td>keep</td><td>Nothing to do</td><td>attributes that Drupal core or other modules read; not the theme prefix; needs checking before any change</td></tr>
+<tr class="keep"><td><code>data-admin-compact-collapsible, data-comment-timestamp (templates)</code></td><td><code>keep</code></td><td>keep</td><td>Nothing to do</td><td>Names that Drupal core or another module reads, not the theme prefix, so they stay as they are. The theme prints data-comment-timestamp (templates/content/comment.html.twig:84) and does not print data-admin-compact-collapsible.</td></tr>
 </tbody></table></details>
 <details id="drupal_settings"><summary>drupalSettings keys (1)</summary>
 <table><thead><tr><th scope="col">Old</th><th scope="col">New</th><th scope="col">Action</th><th scope="col">What the script does</th><th scope="col">Note</th></tr></thead><tbody>
@@ -639,23 +639,23 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>css/components/breadcrumb.css</code></td><td><code>css/components/w3css-breadcrumb.css</code></td><td>rename</td><td>Reported, change by hand</td><td>navigation/breadcrumb.html.twig</td></tr>
 <tr><td><code>css/components/ckeditor.css</code></td><td><code>css/components/w3css-ckeditor.css</code></td><td>rename</td><td>Reported, change by hand</td><td>no template (rich text on the front end); component name</td></tr>
 <tr><td><code>css/components/comments.css</code></td><td><code>css/components/w3css-comment.css</code></td><td>rename</td><td>Reported, change by hand</td><td>content/comment.html.twig</td></tr>
-<tr><td><code>css/components/contact-form.css</code></td><td><code>css/components/w3css-contact-form.css</code></td><td>rename</td><td>Reported, change by hand</td><td>8 lines, no template; needs checking whether it can merge into w3css-form-element.css</td></tr>
+<tr><td><code>css/components/contact-form.css</code></td><td><code>css/components/w3css-contact-form.css</code></td><td>rename</td><td>Reported, change by hand</td><td>Kept as its own file with its own library (component-contact-form, drupal8_w3css_theme.libraries.yml:221). The centred form actions stay in css/components/w3css-contact-form.css; the button padding now sits in css/base/w3css-host-overrides.css:675. Override the file under its new name, and put the padding rule in the host overrides if you changed it.</td></tr>
 <tr><td><code>css/components/default-node.css</code></td><td><code>css/components/w3css-node.css</code></td><td>merge</td><td>Reported, change by hand</td><td>content/node.html.twig; merge teaser-mode.css (26 lines, node--view-mode-teaser) into it</td></tr>
-<tr><td><code>css/components/default-views.css</code></td><td><code>css/components/w3css-views-view.css</code></td><td>rename</td><td>Reported, change by hand</td><td>views/views-view.html.twig; needs checking whether to SPLIT per views-view-* template (table, grid, list, summary)</td></tr>
+<tr><td><code>css/components/default-views.css</code></td><td><code>css/components/w3css-views-view.css</code></td><td>rename</td><td>Reported, change by hand</td><td>Kept as ONE file, css/components/w3css-views-view.css, with one library (component-views-view, drupal8_w3css_theme.libraries.yml:195). It is not split per views-view-* template. Rules that must stay unlayered are in css/base/w3css-host-overrides.css:1952. Override the one file under its new name.</td></tr>
 <tr><td><code>css/components/embedded-media.css</code></td><td><code>css/components/w3css-media.css</code></td><td>rename</td><td>Reported, change by hand</td><td>content/media.html.twig</td></tr>
 <tr><td><code>css/components/footer-menu.css</code></td><td><code>css/components/w3css-footer-menu.css</code></td><td>rename</td><td>Reported, change by hand</td><td>footer menu region of page.html.twig</td></tr>
-<tr><td><code>css/components/forms.css</code></td><td><code>css/components/w3css-form-element.css</code></td><td>split</td><td>Reported, change by hand</td><td>97 lines across form/*.html.twig (form-element, fieldset, details, checkboxes, radios, input, select, textarea): needs checking which selectors belong to which template; proposed pieces w3css-form-element, w3css-fieldset, w3css-details, w3css-input</td></tr>
+<tr><td><code>css/components/forms.css</code></td><td><code>css/components/w3css-form-element.css</code></td><td>rename</td><td>Reported, change by hand</td><td>Kept as ONE file, css/components/w3css-form-element.css, with one library (component-form-element, drupal8_w3css_theme.libraries.yml:103); there are no separate fieldset, details or input files. Selectors inside use the new w3css-form-element__*, w3css-fieldset__wrapper and w3css-container names. Unlayered rules are in css/base/w3css-host-overrides.css:722. Override the one file under its new name.</td></tr>
 <tr><td><code>css/components/global-menu.css</code></td><td><code>css/components/w3css-menu.css</code></td><td>rename</td><td>Reported, change by hand</td><td>navigation/menu.html.twig and menu--responsive-h (shared w3css-menu__*)</td></tr>
-<tr><td><code>css/components/layout-builder.css</code></td><td><code>css/components/w3css-layout-builder.css</code></td><td>split</td><td>Reported, change by hand</td><td>no template; module-override rules move to the unlayered css/components/w3css-module-overrides.css (plan themes-layers-plan-w3css section 2)</td></tr>
+<tr><td><code>css/components/layout-builder.css</code></td><td><code>css/components/w3css-layout-builder.css</code></td><td>rename</td><td>Reported, change by hand</td><td>Renamed. Rules that must stay unlayered are in css/base/w3css-host-overrides.css. Override the file under its new name.</td></tr>
 <tr><td><code>css/components/maintenance-page.css</code></td><td><code>css/components/w3css-maintenance-page.css</code></td><td>rename</td><td>Reported, change by hand</td><td>layout/maintenance-page.html.twig</td></tr>
 <tr><td><code>css/components/node-form.css</code></td><td><code>css/layout/w3css-node-edit-form.css</code></td><td>merge</td><td>Reported, change by hand</td><td>see layout-node-edit.css</td></tr>
 <tr><td><code>css/components/page-title.css</code></td><td><code>css/components/w3css-page-title.css</code></td><td>rename</td><td>Reported, change by hand</td><td>content/page-title.html.twig</td></tr>
 <tr><td><code>css/components/pager.css</code></td><td><code>css/components/w3css-pager.css</code></td><td>rename</td><td>Reported, change by hand</td><td>navigation/pager.html.twig and views-mini-pager</td></tr>
 <tr><td><code>css/components/search-block.css</code></td><td><code>css/components/w3css-search-block-form.css</code></td><td>rename</td><td>Reported, change by hand</td><td>form/form--search-block-form.html.twig</td></tr>
-<tr><td><code>css/components/search-page.css</code></td><td><code>css/components/w3css-search-result.css</code></td><td>rename</td><td>Reported, change by hand</td><td>content/search-result.html.twig; needs checking (selectors may target the search page form)</td></tr>
+<tr><td><code>css/components/search-page.css</code></td><td><code>css/components/w3css-search-result.css</code></td><td>rename</td><td>Reported, change by hand</td><td>Renamed, not split: css/components/w3css-search-result.css. It styles the search page form as well as the results (selectors start with .path-search form.search-form). Unlayered rules are in css/base/w3css-host-overrides.css:1453. Override the file under its new name.</td></tr>
 <tr><td><code>css/components/site-branding.css</code></td><td><code>css/components/w3css-site-branding.css</code></td><td>rename</td><td>Reported, change by hand</td><td>block/block--system-branding-block.html.twig</td></tr>
 <tr><td><code>css/components/sitemap.css</code></td><td><code>css/components/w3css-menu-sitemap.css</code></td><td>rename</td><td>Reported, change by hand</td><td>navigation/menu--sitemap.html.twig; 3 lines</td></tr>
-<tr><td><code>css/components/system-admin.css</code></td><td><code>css/components/w3css-system-admin.css</code></td><td>split</td><td>Reported, change by hand</td><td>271 lines; the status report part belongs to admin/status-report-*.html.twig: proposed w3css-status-report.css (needs checking)</td></tr>
+<tr><td><code>css/components/system-admin.css</code></td><td><code>css/components/w3css-system-admin.css</code></td><td>rename</td><td>Reported, change by hand</td><td>Kept as ONE file, css/components/w3css-system-admin.css. The status report rules stay in it (.w3css-page--admin .w3css-status-report__*, from line 77); there is no separate status-report file. Unlayered rules are in css/base/w3css-host-overrides.css:1758. Override the one file under its new name.</td></tr>
 <tr><td><code>css/components/system-messages.css</code></td><td><code>css/components/w3css-status-messages.css</code></td><td>rename</td><td>Reported, change by hand</td><td>misc/status-messages.html.twig</td></tr>
 <tr><td><code>css/components/system-tabs.css</code></td><td><code>css/components/w3css-local-tasks.css</code></td><td>rename</td><td>Reported, change by hand</td><td>navigation/menu-local-tasks.html.twig</td></tr>
 <tr><td><code>css/components/teaser-mode.css</code></td><td><code>css/components/w3css-node.css</code></td><td>merge</td><td>Reported, change by hand</td><td>teaser is a node view mode</td></tr>
@@ -663,7 +663,7 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>css/components/user-menu.css</code></td><td><code>css/components/w3css-menu.css</code></td><td>merge</td><td>Reported, change by hand</td><td>26 lines for the account menu, a menu.html.twig variant (w3css-menu__list--menu-account)</td></tr>
 <tr><td><code>css/components/v-menu.css</code></td><td><code>css/components/w3css-menu-responsive-v.css</code></td><td>rename</td><td>Reported, change by hand</td><td>navigation/menu--responsive-v.html.twig</td></tr>
 <tr><td><code>css/components/w3css-tables.css</code></td><td><code>css/components/w3css-table.css</code></td><td>rename</td><td>Reported, change by hand</td><td>dataset/table.html.twig</td></tr>
-<tr><td><code>css/components/webform.css</code></td><td><code>css/components/w3css-webform.css</code></td><td>rename</td><td>Reported, change by hand</td><td>contrib module styling, no template; its module-override rules go to w3css-module-overrides.css</td></tr>
+<tr><td><code>css/components/webform.css</code></td><td><code>css/components/w3css-webform.css</code></td><td>rename</td><td>Reported, change by hand</td><td>Styling for the Webform module, no template. Rules that must stay unlayered are in css/base/w3css-host-overrides.css. Override the file under its new name.</td></tr>
 <tr><td><code>css/layout/layout-node-edit.css</code></td><td><code>css/layout/w3css-node-edit-form.css</code></td><td>merge</td><td>Reported, change by hand</td><td>merge with components/node-form.css (297 lines): both style templates/admin/node-edit-form.html.twig; 534 lines together, owner may prefer to keep two</td></tr>
 <tr><td><code>css/layout/layout-regions.css</code></td><td><code>css/layout/w3css-page.css</code></td><td>rename</td><td>Reported, change by hand</td><td>regions are printed by page.html.twig</td></tr>
 <tr><td><code>css/layout/layout-user-login.css</code></td><td><code>css/layout/w3css-user-login.css</code></td><td>merge</td><td>Reported, change by hand</td><td>merge with components/user-login.css (12 lines): one page, one file</td></tr>
@@ -728,11 +728,11 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>css/theme/d8w3css-settings-search.css</code></td><td><code>css/admin/w3css-settings-search.css</code></td><td>rename</td><td>Reported, change by hand</td><td>admin</td></tr>
 <tr><td><code>css/theme/d8w3css-settings-swatches.css</code></td><td><code>css/admin/w3css-settings-swatches.css</code></td><td>rename</td><td>Reported, change by hand</td><td>admin</td></tr>
 <tr><td><code>css/theme/default-color-theme.css</code></td><td><code>css/predefined/w3css-pure-monochrome.css</code></td><td>rename</td><td>Reported, change by hand</td><td>the scheme labeled Pure Monochrome (option value none)</td></tr>
-<tr><td><code>css/theme/max-min-width-992-601.css</code></td><td><code>(split into component files)</code></td><td>split</td><td>Reported, change by hand</td><td>as above</td></tr>
-<tr><td><code>css/theme/max-width-600.css</code></td><td><code>(split into component files)</code></td><td>split</td><td>Reported, change by hand</td><td>as above</td></tr>
-<tr><td><code>css/theme/max-width-767.css</code></td><td><code>(split into component files)</code></td><td>split</td><td>Reported, change by hand</td><td>as above</td></tr>
-<tr><td><code>css/theme/max-width-992.css</code></td><td><code>(split into component files)</code></td><td>split</td><td>Reported, change by hand</td><td>as above</td></tr>
-<tr><td><code>css/theme/min-width-993.css</code></td><td><code>(split into component files)</code></td><td>split</td><td>Reported, change by hand</td><td>breakpoint file: its rules belong to the components they style, each inside an @media block; owner decision O3</td></tr>
+<tr class="keep"><td><code>css/theme/max-min-width-992-601.css</code></td><td><code>css/theme/max-min-width-992-601.css</code></td><td>keep</td><td>Nothing to do</td><td>Still in 3.0 under the same name. Keep your override as it is, and check its selectors against the class list.</td></tr>
+<tr class="keep"><td><code>css/theme/max-width-600.css</code></td><td><code>css/theme/max-width-600.css</code></td><td>keep</td><td>Nothing to do</td><td>Still in 3.0 under the same name. Keep your override as it is, and check its selectors against the class list.</td></tr>
+<tr class="keep"><td><code>css/theme/max-width-767.css</code></td><td><code>css/theme/max-width-767.css</code></td><td>keep</td><td>Nothing to do</td><td>Still in 3.0 under the same name. Keep your override as it is, and check its selectors against the class list.</td></tr>
+<tr class="keep"><td><code>css/theme/max-width-992.css</code></td><td><code>css/theme/max-width-992.css</code></td><td>keep</td><td>Nothing to do</td><td>Still in 3.0 under the same name. Keep your override as it is, and check its selectors against the class list.</td></tr>
+<tr class="keep"><td><code>css/theme/min-width-993.css</code></td><td><code>css/theme/min-width-993.css</code></td><td>keep</td><td>Nothing to do</td><td>Still in 3.0 under the same name. Keep your override as it is, and check its selectors against the class list.</td></tr>
 <tr><td><code>css/theme/sitename-animation.css</code></td><td><code>css/components/w3css-site-branding-animation.css</code></td><td>rename</td><td>Reported, change by hand</td><td>site name animation of block--system-branding-block (323 lines, 241 gradient colors become tokens)</td></tr>
 <tr><td><code>css/theme/social-media-icon-size-l.css</code></td><td><code>css/components/w3css-social-media-size-l.css</code></td><td>rename</td><td>Reported, change by hand</td><td>social media size variant</td></tr>
 <tr><td><code>css/theme/social-media-icon-size-m.css</code></td><td><code>css/components/w3css-social-media-size-m.css</code></td><td>rename</td><td>Reported, change by hand</td><td>social media size variant</td></tr>
@@ -997,7 +997,7 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 </tbody></table></details>
 <details id="js_file"><summary>JavaScript files (6)</summary>
 <table><thead><tr><th scope="col">Old</th><th scope="col">New</th><th scope="col">Action</th><th scope="col">What the script does</th><th scope="col">Note</th></tr></thead><tbody>
-<tr><td><code>js/custom.js</code></td><td><code>js/components/w3css-menu.js + js/base/w3css-page.js + js/components/w3css-search.js</code></td><td>split</td><td>Reported, change by hand</td><td>1,215 lines, 5 behaviors. Menu behaviors (w3cssMenuDepth, w3cssResponsiveMenu, w3cssMainNav, w3cssMenuState, lines 903-1100) and their helpers (lines 8-900) are one menu component; w3cssTheme (lines 1106-1215) mixes page, search, settings-page and image code: needs checking before the split, boundaries not measured</td></tr>
+<tr class="keep"><td><code>js/custom.js</code></td><td><code>js/custom.js</code></td><td>keep</td><td>Nothing to do</td><td>In 3.0 the script is still the single file js/custom.js, loaded by the library base-custom-js (drupal8_w3css_theme.libraries.yml:277). The behaviors keep their names. Keep overriding js/custom.js as before.</td></tr>
 <tr><td><code>js/full.opacity.on.scroll.js</code></td><td><code>js/utilities/w3css-fade.js</code></td><td>rename</td><td>Reported, change by hand</td><td>behavior w3cssFullOpacity, class w3css-fade</td></tr>
 <tr><td><code>js/d8w3css-settings-form.js</code></td><td><code>js/admin/w3css-settings-form.js</code></td><td>rename</td><td>Reported, change by hand</td><td>admin</td></tr>
 <tr><td><code>js/d8w3css-settings-schemes.js</code></td><td><code>js/admin/w3css-settings-schemes.js</code></td><td>rename</td><td>Reported, change by hand</td><td>admin</td></tr>
@@ -1015,13 +1015,13 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 </tbody></table></details>
 <details id="class"><summary>Classes of the 3.0 development branch (218)</summary>
 <table><thead><tr><th scope="col">Old</th><th scope="col">New</th><th scope="col">Action</th><th scope="col">What the script does</th><th scope="col">Note</th></tr></thead><tbody>
-<tr class="keep"><td><code>w3css-accordion__button</code></td><td><code>w3css-accordion__button</code></td><td>keep</td><td>Nothing to do</td><td>CSS only (css/theme/w3-css-theme-shared-custom.css:42), no template or script prints it; needs checking whether it styles a Paragraphs Bundles or W3CSS Paragraphs accordion</td></tr>
+<tr class="keep"><td><code>w3css-accordion__button</code></td><td><code>w3css-accordion__button</code></td><td>keep</td><td>Nothing to do</td><td>The theme only styles it (css/predefined/w3css-scheme-custom.css:42). W3CSS Paragraphs prints it (w3css_paragraphs_accordion templates/paragraph--w3css-accordion.html.twig:87, js/w3css-paragraphs-accordion.js:23). Keep the name; no change needed.</td></tr>
 <tr><td><code>w3css-action-links</code></td><td><code>w3css-local-actions</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-admin-context</code></td><td><code>w3css-page--admin</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-admin-list</code></td><td><code>w3css-admin-block-content__list</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr class="keep"><td><code>w3css-animate-border</code></td><td><code>w3css-animate-border</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr><td><code>w3css-bottom-box</code></td><td><code>w3css-page__bottom</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-bottom-region__inner</code></td><td><code>w3css-page__bottom-inner</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
+<tr class="keep"><td><code>w3css-bottom-region__inner</code></td><td><code>w3css-bottom-region__inner</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr class="keep"><td><code>w3css-breadcrumb</code></td><td><code>w3css-breadcrumb</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr class="keep"><td><code>w3css-breadcrumb__list</code></td><td><code>w3css-breadcrumb__list</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr class="keep"><td><code>w3css-button</code></td><td><code>w3css-button</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
@@ -1058,17 +1058,17 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>w3css-first-sidebar</code></td><td><code>w3css-page__sidebar-first</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-first-top</code></td><td><code>w3css-page__top-first</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-footer-box</code></td><td><code>w3css-page__footer</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-footer-menu__inner</code></td><td><code>w3css-page__footer-menu-inner</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-footer-region__inner</code></td><td><code>w3css-page__footer-inner</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
+<tr class="keep"><td><code>w3css-footer-menu__inner</code></td><td><code>w3css-footer-menu__inner</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
+<tr class="keep"><td><code>w3css-footer-region__inner</code></td><td><code>w3css-footer-region__inner</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr><td><code>w3css-form-checkboxes</code></td><td><code>w3css-checkboxes</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-form-item</code></td><td><code>w3css-form-element</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-form-item--error-message</code></td><td><code>w3css-form-element--error</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
+<tr class="keep"><td><code>w3css-form-item</code></td><td><code>w3css-form-item</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
+<tr class="keep"><td><code>w3css-form-item--error-message</code></td><td><code>w3css-form-item--error-message</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr><td><code>w3css-form-radios</code></td><td><code>w3css-radios</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-form-required</code></td><td><code>w3css-form-element__required</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-form-wrapper</code></td><td><code>w3css-container</code></td><td>rename</td><td>Not needed: this name never shipped</td><td>printed by container.html.twig AND fieldset.html.twig: a shared class; proposal names the container block, fieldset keeps w3css-fieldset__wrapper; needs checking in form/*.html.twig</td></tr>
+<tr><td><code>w3css-form-wrapper</code></td><td><code>w3css-container</code></td><td>rename</td><td>Not needed: this name never shipped</td><td>Never shipped. In 3.0 the container (templates/form/container.html.twig:26, when it has a parent) and the fieldset (templates/form/fieldset.html.twig:33) both print the shared class w3css-container beside core&#x27;s form-wrapper; the fieldset&#x27;s inner box is w3css-fieldset__wrapper. Select w3css-container.</td></tr>
 <tr><td><code>w3css-forth-bottom</code></td><td><code>w3css-page__bottom-fourth</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-header__inner</code></td><td><code>w3css-page__header-inner</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-highlighted-inner</code></td><td><code>(id dropped)</code></td><td>drop</td><td>Not needed: this name never shipped</td><td>an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id.</td></tr>
+<tr class="keep"><td><code>w3css-header__inner</code></td><td><code>w3css-header__inner</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
+<tr class="keep"><td><code>w3css-highlighted-inner</code></td><td><code>w3css-highlighted-inner</code></td><td>keep</td><td>Not needed: this name never shipped</td><td>Only on the 3.0 development branch. The element still has this id (templates/layout/page.html.twig:144) and carries the class w3css-highlighted__inner; no 3.0 CSS or script selects the id. Select the class in your sub-theme.</td></tr>
 <tr class="keep"><td><code>w3css-highlighted__inner</code></td><td><code>w3css-highlighted__inner</code></td><td>keep</td><td>Not needed: this name never shipped</td><td>region inner wrappers keep the w3css-&lt;region&gt;__inner pattern (owner 2026-11-10)</td></tr>
 <tr><td><code>w3css-icon</code></td><td><code>w3css-settings-nav__icon</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-image-link</code></td><td><code>w3css-image__link</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
@@ -1095,15 +1095,15 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr class="keep"><td><code>w3css-local-tasks--secondary</code></td><td><code>w3css-local-tasks--secondary</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; one template</td></tr>
 <tr><td><code>w3css-main-box</code></td><td><code>w3css-page__main</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-main-box--breadcrumb-found</code></td><td><code>w3css-page__main--breadcrumb-found</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-main-nav</code></td><td><code>w3css-page__nav</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-main-nav--horizontal</code></td><td><code>w3css-page__nav--horizontal</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-main-nav--vertical</code></td><td><code>w3css-page__nav--vertical</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-main-nav-inner-horizontal</code></td><td><code>(id dropped)</code></td><td>drop</td><td>Not needed: this name never shipped</td><td>an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id.</td></tr>
-<tr><td><code>w3css-main-nav-inner-vertical</code></td><td><code>(id dropped)</code></td><td>drop</td><td>Not needed: this name never shipped</td><td>an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id.</td></tr>
-<tr><td><code>w3css-main-nav__close</code></td><td><code>w3css-page__nav-close</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-main-nav__inner--horizontal</code></td><td><code>w3css-page__nav-inner--horizontal</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-main-nav__inner--vertical</code></td><td><code>w3css-page__nav-inner--vertical</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-main-nav__open</code></td><td><code>w3css-page__nav-open</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
+<tr class="keep"><td><code>w3css-main-nav</code></td><td><code>w3css-main-nav</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
+<tr class="keep"><td><code>w3css-main-nav--horizontal</code></td><td><code>w3css-main-nav--horizontal</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
+<tr class="keep"><td><code>w3css-main-nav--vertical</code></td><td><code>w3css-main-nav--vertical</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
+<tr class="keep"><td><code>w3css-main-nav-inner-horizontal</code></td><td><code>w3css-main-nav-inner-horizontal</code></td><td>keep</td><td>Not needed: this name never shipped</td><td>Only on the 3.0 development branch. The element still has this id (templates/layout/page.html.twig:116) and carries the class w3css-main-nav__inner--horizontal; no 3.0 CSS or script selects the id. Select the class in your sub-theme.</td></tr>
+<tr class="keep"><td><code>w3css-main-nav-inner-vertical</code></td><td><code>w3css-main-nav-inner-vertical</code></td><td>keep</td><td>Not needed: this name never shipped</td><td>Only on the 3.0 development branch. The element still has this id (templates/layout/page.html.twig:79) and carries the class w3css-main-nav__inner--vertical; no 3.0 CSS or script selects the id. Select the class in your sub-theme.</td></tr>
+<tr class="keep"><td><code>w3css-main-nav__close</code></td><td><code>w3css-main-nav__close</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
+<tr class="keep"><td><code>w3css-main-nav__inner--horizontal</code></td><td><code>w3css-main-nav__inner--horizontal</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
+<tr class="keep"><td><code>w3css-main-nav__inner--vertical</code></td><td><code>w3css-main-nav__inner--vertical</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
+<tr class="keep"><td><code>w3css-main-nav__open</code></td><td><code>w3css-main-nav__open</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr class="keep"><td><code>w3css-main-region__inner</code></td><td><code>w3css-main-region__inner</code></td><td>keep</td><td>Not needed: this name never shipped</td><td>region inner wrappers keep the w3css-&lt;region&gt;__inner pattern (owner 2026-11-10)</td></tr>
 <tr class="keep"><td><code>w3css-maintenance-page</code></td><td><code>w3css-maintenance-page</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr><td><code>w3css-marker</code></td><td><code>w3css-mark</code></td><td>rename</td><td>Not needed: this name never shipped</td><td>Drupal mark.html.twig prints a marker; &quot;mark&quot; is the template name</td></tr>
@@ -1123,7 +1123,7 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr class="keep"><td><code>w3css-menu__list--menu</code></td><td><code>w3css-menu__list--menu</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; shared by navigation/menu--responsive-h.html.twig, navigation/menu--responsive-v.html.twig, navigation/menu.html.twig; dynamic suffix = cleaned menu name</td></tr>
 <tr class="keep"><td><code>w3css-menu__list--menu-account</code></td><td><code>w3css-menu__list--menu-account</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; one template; dynamic suffix = cleaned menu name</td></tr>
 <tr class="keep"><td><code>w3css-menu__list--menu-footer</code></td><td><code>w3css-menu__list--menu-footer</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; one template; dynamic suffix = cleaned menu name</td></tr>
-<tr class="keep"><td><code>w3css-menu__right-arrow</code></td><td><code>w3css-menu__right-arrow</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; one template</td></tr>
+<tr class="keep"><td><code>w3css-menu__right-arrow</code></td><td><code>w3css-menu__right-arrow</code></td><td>keep</td><td>Nothing to do</td><td>A 3.0 name used only in CSS (css/components/w3css-menu.css:73, css/components/w3css-menu-responsive-v.css:43); no template or script prints it. No 2.0.18 name maps to it.</td></tr>
 <tr class="keep"><td><code>w3css-menu__submenu</code></td><td><code>w3css-menu__submenu</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; shared by navigation/menu--responsive-h.html.twig, navigation/menu--responsive-v.html.twig, navigation/menu.html.twig</td></tr>
 <tr class="keep"><td><code>w3css-menu__submenu--menu</code></td><td><code>w3css-menu__submenu--menu</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; shared by navigation/menu--responsive-h.html.twig, navigation/menu--responsive-v.html.twig, navigation/menu.html.twig; dynamic suffix = cleaned menu name</td></tr>
 <tr class="keep"><td><code>w3css-menu__toggle-child</code></td><td><code>w3css-menu__toggle-child</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; shared by navigation/menu--responsive-h.html.twig, navigation/menu--responsive-v.html.twig, navigation/menu.html.twig</td></tr>
@@ -1131,7 +1131,7 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>w3css-messages</code></td><td><code>w3css-status-messages</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-messages__item</code></td><td><code>w3css-status-messages__item</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-messages__list</code></td><td><code>w3css-status-messages__list</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-mobile-nav__toggle</code></td><td><code>w3css-page__nav-toggle</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
+<tr class="keep"><td><code>w3css-mobile-nav__toggle</code></td><td><code>w3css-mobile-nav__toggle</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr><td><code>w3css-nav</code></td><td><code>w3css-settings-nav</code></td><td>rename</td><td>Not needed: this name never shipped</td><td>admin settings left navigation; the name collides in meaning with page navigation</td></tr>
 <tr><td><code>w3css-nav__count</code></td><td><code>w3css-settings-nav__count</code></td><td>rename</td><td>Not needed: this name never shipped</td><td>admin settings left navigation; the name collides in meaning with page navigation</td></tr>
 <tr><td><code>w3css-nav__current</code></td><td><code>w3css-settings-nav__current</code></td><td>rename</td><td>Not needed: this name never shipped</td><td>admin settings left navigation; the name collides in meaning with page navigation</td></tr>
@@ -1158,11 +1158,11 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr class="keep"><td><code>w3css-node__header</code></td><td><code>w3css-node__header</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; one template</td></tr>
 <tr class="keep"><td><code>w3css-node__meta</code></td><td><code>w3css-node__meta</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; one template</td></tr>
 <tr class="keep"><td><code>w3css-node__title</code></td><td><code>w3css-node__title</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; one template</td></tr>
-<tr><td><code>w3css-page-footer</code></td><td><code>w3css-page__footer-block</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
+<tr class="keep"><td><code>w3css-page-footer</code></td><td><code>w3css-page-footer</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr class="keep"><td><code>w3css-page-title</code></td><td><code>w3css-page-title</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; shared by content/page-title.html.twig, layout/page.html.twig</td></tr>
-<tr><td><code>w3css-page-title-inner</code></td><td><code>(id dropped)</code></td><td>drop</td><td>Not needed: this name never shipped</td><td>an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id.</td></tr>
+<tr class="keep"><td><code>w3css-page-title-inner</code></td><td><code>w3css-page-title-inner</code></td><td>keep</td><td>Not needed: this name never shipped</td><td>Only on the 3.0 development branch. The element still has this id (templates/layout/page.html.twig:196) and carries the class w3css-page-title__inner; no 3.0 CSS or script selects the id. Select the class in your sub-theme.</td></tr>
 <tr class="keep"><td><code>w3css-page-title__inner</code></td><td><code>w3css-page-title__inner</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; one template</td></tr>
-<tr><td><code>w3css-page-wrapper</code></td><td><code>w3css-page</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
+<tr class="keep"><td><code>w3css-page-wrapper</code></td><td><code>w3css-page-wrapper</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr class="keep"><td><code>w3css-pager__item</code></td><td><code>w3css-pager__item</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; shared by navigation/pager.html.twig, views/views-mini-pager.html.twig</td></tr>
 <tr class="keep"><td><code>w3css-pager__items</code></td><td><code>w3css-pager__items</code></td><td>keep</td><td>Nothing to do</td><td>already template-named block; shared by navigation/pager.html.twig, views/views-mini-pager.html.twig</td></tr>
 <tr><td><code>w3css-requirements</code></td><td><code>w3css-status-report__requirements</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
@@ -1188,10 +1188,10 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>w3css-section-title</code></td><td><code>w3css-settings__section-title</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-sections</code></td><td><code>w3css-settings__sections</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-site-logo</code></td><td><code>w3css-site-branding__logo</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-site-name</code></td><td><code>w3css-site-branding__name</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-site-name-slogan</code></td><td><code>w3css-site-branding__name-slogan</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-site-name__link</code></td><td><code>w3css-site-branding__name-link</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-site-slogan</code></td><td><code>w3css-site-branding__slogan</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
+<tr class="keep"><td><code>w3css-site-name</code></td><td><code>w3css-site-name</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
+<tr class="keep"><td><code>w3css-site-name-slogan</code></td><td><code>w3css-site-name-slogan</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
+<tr class="keep"><td><code>w3css-site-name__link</code></td><td><code>w3css-site-name__link</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
+<tr class="keep"><td><code>w3css-site-slogan</code></td><td><code>w3css-site-slogan</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr class="keep"><td><code>w3css-slide-in-left</code></td><td><code>w3css-slide-in-left</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr class="keep"><td><code>w3css-social-media</code></td><td><code>w3css-social-media</code></td><td>keep</td><td>Nothing to do</td><td>component block printed from page.html.twig; owner decision O5 whether to move the markup to its own partial</td></tr>
 <tr class="keep"><td><code>w3css-social-media__icon</code></td><td><code>w3css-social-media__icon</code></td><td>keep</td><td>Nothing to do</td><td>component block printed from page.html.twig; owner decision O5 whether to move the markup to its own partial</td></tr>
@@ -1211,14 +1211,14 @@ a{color:#0b4f9c}a:focus,summary:focus{outline:3px solid #0b4f9c;outline-offset:2
 <tr><td><code>w3css-third-footer</code></td><td><code>w3css-page__footer-third</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-third-top</code></td><td><code>w3css-page__top-third</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-top-box</code></td><td><code>w3css-page__top</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-top-region__inner</code></td><td><code>w3css-page__top-inner</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
+<tr class="keep"><td><code>w3css-top-region__inner</code></td><td><code>w3css-top-region__inner</code></td><td>keep</td><td>Nothing to do</td><td></td></tr>
 <tr><td><code>w3css-unpublished</code></td><td><code>w3css-node--unpublished</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-vertical-nav</code></td><td><code>w3css-menu--responsive-v</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-view</code></td><td><code>w3css-views-view</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-view-filters</code></td><td><code>w3css-views-view__filters</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-view-header</code></td><td><code>w3css-views-view__header</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
 <tr><td><code>w3css-views-ui-view-displays</code></td><td><code>w3css-views-ui-views-listing-table__displays</code></td><td>rename</td><td>Not needed: this name never shipped</td><td></td></tr>
-<tr><td><code>w3css-welcome-text-inner</code></td><td><code>(id dropped)</code></td><td>drop</td><td>Not needed: this name never shipped</td><td>an id duplicating a class; CSS and JS move to the class. Needs checking whether a sub-theme or scheme file selects the id.</td></tr>
+<tr class="keep"><td><code>w3css-welcome-text-inner</code></td><td><code>w3css-welcome-text-inner</code></td><td>keep</td><td>Not needed: this name never shipped</td><td>Only on the 3.0 development branch. The element still has this id (templates/layout/page.html.twig:132) and carries the class w3css-welcome-text__inner; no 3.0 CSS or script selects the id. Select the class in your sub-theme.</td></tr>
 <tr class="keep"><td><code>w3css-welcome-text__inner</code></td><td><code>w3css-welcome-text__inner</code></td><td>keep</td><td>Not needed: this name never shipped</td><td>region inner wrappers keep the w3css-&lt;region&gt;__inner pattern (owner 2026-11-10)</td></tr>
 <tr class="keep"><td><code>w3css-settings__blueprint</code></td><td><code>w3css-settings__blueprint</code></td><td>keep</td><td>Nothing to do</td><td>settings form block</td></tr>
 <tr class="keep"><td><code>w3css-settings__bp</code></td><td><code>w3css-settings__bp</code></td><td>keep</td><td>Nothing to do</td><td>settings form block</td></tr>

@@ -199,7 +199,6 @@
     color: var(--w3css-custom-footer-menu-header-text);
   }
 
-  .close-nav,
   .w3css-main-nav,
   .w3css-main-nav__close,
   .w3css-mobile-nav__toggle {
@@ -208,7 +207,6 @@
 
   #w3css-copyright,
   #w3css-footer-menu,
-  .close-nav,
   .w3css-main-nav,
   .w3css-main-nav__close,
   .w3css-mobile-nav__toggle {

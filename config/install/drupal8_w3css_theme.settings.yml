@@ -36,3 +36,6 @@ region_groups:
 effects:
   reveal_on_scroll: true
   animated_borders: true
+libraries:
+  font_awesome: 0
+  font_awesome_v4: false

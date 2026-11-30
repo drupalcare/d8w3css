@@ -175,7 +175,6 @@
     color: var(--w3css-custom-header-heading-text);
   }
 
-  .close-nav,
   .w3css-main-nav,
   .w3css-main-nav__close,
   .w3css-mobile-nav__toggle {
@@ -304,7 +303,7 @@
     color: var(--w3css-custom-field-type-entity-reference-a-and-2-more-text);
   }
 
-  .close-nav,
+  .w3css-main-nav__close,
   .w3css-mobile-nav__toggle {
     color: var(--w3css-custom-close-nav-mobile-nav-toggle-text);
   }

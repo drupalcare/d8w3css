@@ -10,8 +10,9 @@ Usage:
   python3 scripts/class-list.py --check    exit 1 when a document differs from what the sources give,
                                            or when the data file differs from the rename map JSON
   --root DIR          theme folder (default: the folder above scripts/)
-  --rename-map FILE   rename map JSON to compare with (default: the newest planning/rename-map-w3css-*.json
-                      next to the theme folder; skipped when none exists, as in the theme repository)
+  --rename-map FILE   also compare the data file with this design snapshot (rename map JSON). Without it
+                      no snapshot is read: the theme's own data (ClassMap.php and w3css-rename-map.json)
+                      is the one source of truth
 
 Exit: 0 in step, 1 drift, 2 the sources are not valid.
 """
@@ -24,7 +25,7 @@ import pathlib
 import re
 import sys
 
-SCRIPT = 'drush php:script themes/contrib/drupal8_w3css_theme/scripts/migrate-classes.php --'
+SCRIPT = 'drush php:script web/themes/contrib/d8w3css/scripts/migrate-classes.php --'
 HANDLING = {
     'rewrite': 'Rewritten',
     'rewrite-yml': 'Rewritten with --yml',
@@ -345,10 +346,7 @@ def main():
             problems.append(f'{path.relative_to(root)} differs from the map: run python3 scripts/class-list.py')
     candidate = pathlib.Path(args.rename_map) if args.rename_map else None
     if candidate is None:
-        found = sorted(glob.glob(str(root.parent / 'planning' / 'rename-map-w3css-*.json')))
-        candidate = pathlib.Path(found[-1]) if found else None
-    if candidate is None:
-        compared = 'rename map JSON not found (theme repository): skipped'
+        compared = 'no snapshot given (--rename-map FILE): not compared'
     else:
         missing, extra = compare_rename_map(data, candidate)
         if missing or extra:
