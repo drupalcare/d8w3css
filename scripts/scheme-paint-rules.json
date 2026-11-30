@@ -459,7 +459,6 @@
             "#w3css-page-title",
             "#w3css-top-region",
             "#w3css-top-region .w3css-page__top > div",
-            ".close-nav",
             ".search-slide-wrapper",
             ".w3css-main-nav",
             ".w3css-main-nav__close",
@@ -486,7 +485,6 @@
             "#w3css-page-title",
             "#w3css-top-region",
             "#w3css-top-region .w3css-page__top > div",
-            ".close-nav",
             ".search-slide-wrapper",
             ".w3css-main-nav",
             ".w3css-main-nav__close",
@@ -562,7 +560,6 @@
         {
           "layer": "w3css.schemes",
           "selectors": [
-            ".close-nav",
             ".w3css-main-nav",
             ".w3css-main-nav__close",
             ".w3css-mobile-nav__toggle"
@@ -579,7 +576,6 @@
           "selectors": [
             "#w3css-copyright",
             "#w3css-footer-menu",
-            ".close-nav",
             ".w3css-main-nav",
             ".w3css-main-nav__close",
             ".w3css-mobile-nav__toggle"
@@ -717,7 +713,6 @@
         {
           "layer": "w3css.schemes",
           "selectors": [
-            ".close-nav",
             ".w3css-main-nav",
             ".w3css-main-nav__close",
             ".w3css-mobile-nav__toggle"
@@ -1057,7 +1052,6 @@
             "#w3css-footer-menu h3",
             "#w3css-footer-menu h4",
             "#w3css-footer-menu h5",
-            ".close-nav",
             ".w3css-main-nav",
             ".w3css-main-nav__close",
             ".w3css-mobile-nav__toggle"
@@ -1207,7 +1201,6 @@
             "#w3css-footer-menu h3",
             "#w3css-footer-menu h4",
             "#w3css-footer-menu h5",
-            ".close-nav",
             ".w3css-main-nav",
             ".w3css-main-nav__close",
             ".w3css-mobile-nav__toggle"
@@ -1342,7 +1335,7 @@
         {
           "layer": "w3css.schemes",
           "selectors": [
-            ".close-nav",
+            ".w3css-main-nav__close",
             ".w3css-mobile-nav__toggle"
           ],
           "decls": [
@@ -1450,7 +1443,6 @@
             "#w3css-top-region",
             "#w3css-top-region .w3css-page__top > div",
             "#w3css-welcome-text",
-            ".close-nav",
             ".search-slide-wrapper",
             ".w3css-main-nav",
             ".w3css-main-nav__close",
@@ -1475,7 +1467,6 @@
             "#w3css-main-region-inner .w3css-page__main > div",
             "#w3css-page-title",
             "#w3css-top-region .w3css-page__top > div",
-            ".close-nav",
             ".search-slide-wrapper",
             ".w3css-main-nav",
             ".w3css-main-nav__close",

@@ -789,6 +789,57 @@
     "font-awesome-6-ex"
    ]
   },
+ {
+  "id": "font-awesome-7-v4-shims-local",
+  "pre": [
+   "# Font Awesome 4 class names on Font Awesome 7, loaded after it. The CDN",
+   "# integrity is pinned to the bundled file by FontAwesomeShimDriftTest."
+  ],
+  "meta": {
+   "version": "7.0.1"
+  },
+  "css": {
+   "base": [
+    {
+     "path": "fonts/w3css-font-awesome-7-v4-shims.css",
+     "options": {}
+    }
+   ]
+  },
+  "dependencies": [
+   "drupal8_w3css_theme/font-awesome-7-local"
+  ]
+ },
+ {
+  "id": "font-awesome-7-v4-shims-cdn",
+  "meta": {
+   "remote": "https://github.com/FortAwesome/Font-Awesome",
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "https://fontawesome.com/license/free",
+    "gpl-compatible": true
+   },
+   "version": "7.0.1"
+  },
+  "css": {
+   "base": [
+    {
+     "path": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/v4-shims.min.css",
+     "options": {
+      "type": "external",
+      "minified": true,
+      "attributes": {
+       "integrity": "sha384-cCODJHSivNBsaHei/8LC0HUD58kToSbDU+xT7Rs51BO1v/IvgT/uM0W6xMoUqKfn",
+       "crossorigin": "anonymous"
+      }
+     }
+    }
+   ]
+  },
+  "dependencies": [
+   "drupal8_w3css_theme/font-awesome-7-cdn"
+  ]
+ },
   {
    "id": "font-alegreya-sans-google",
    "pre": [

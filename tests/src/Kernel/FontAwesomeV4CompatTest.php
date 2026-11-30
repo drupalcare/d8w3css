@@ -32,6 +32,18 @@ class FontAwesomeV4CompatTest extends KernelTestBase {
   protected static $modules = ['system'];
 
   /**
+   * Strict schema checking is off on purpose.
+   *
+   * The starter sub-theme stands for a site's own sub-theme, and a sub-theme
+   * ships no config schema for its settings; the post-update still has to
+   * store the shim key there. The base theme's schema is checked strictly by
+   * ThemeSettingsSchemaTest.
+   *
+   * @var bool
+   */
+  protected $strictConfigSchema = FALSE;
+
+  /**
    * The base theme and the starter sub-theme shipped in this repository.
    */
   private const THEMES = ['drupal8_w3css_theme', 'drupal8_w3css_subtheme'];
