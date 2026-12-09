@@ -7,6 +7,32 @@
 
 (function (Drupal, once) {
   /**
+   * The boxes already on screen when the page opened.
+   *
+   * They stay fully visible: a box low on the first screen would otherwise
+   * stay partly transparent until the visitor scrolls.
+   *
+   * @type {WeakSet<Element>}
+   */
+  const onFirstScreen = new WeakSet();
+
+  /**
+   * Whether an element is on screen or above it.
+   *
+   * @param {Element} element
+   *   A fading element.
+   *
+   * @return {boolean}
+   *   TRUE when its top edge is above the bottom of the window.
+   */
+  const isOnScreen = function (element) {
+    return (
+      element.getBoundingClientRect().top <
+      document.documentElement.clientHeight
+    );
+  };
+
+  /**
    * Whether an element holds focus or the target of the URL #fragment.
    *
    * @param {Element} element
@@ -61,7 +87,11 @@
         : 0;
 
       if (objectTop < windowBottom) {
-        if (atPageEnd || objectTop < windowBottom - animationHeight) {
+        if (
+          atPageEnd ||
+          onFirstScreen.has(element) ||
+          objectTop < windowBottom - animationHeight
+        ) {
           element.style.transition = 'opacity 1s linear';
           element.style.opacity = 1;
         } else {
@@ -95,6 +125,9 @@
       // Disable show on scroll if layout builder is active.
       if (!document.getElementById('layout-builder')) {
         once('w3css-fade', '.w3css-fade', context).forEach(function (element) {
+          if (isOnScreen(element)) {
+            onFirstScreen.add(element);
+          }
           if (!isInUse(element)) {
             element.style.opacity = 0;
           }
