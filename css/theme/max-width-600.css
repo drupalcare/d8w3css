@@ -79,8 +79,6 @@
 
     .path-search form.search-form > .form-wrapper > .form-submit,
     .path-search form.search-form > .w3css-container > .form-submit {
-      position: inherit;
-      bottom: 0;
       width: 100%;
     }
 

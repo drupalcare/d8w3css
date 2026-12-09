@@ -1,3 +1,4 @@
+/* cspell:ignore animateimg imce unlayered webform */
 /**
  * @file
  * W3CSS declarations that must stay unlayered. Each one beats an unlayered
@@ -1452,9 +1453,12 @@ h1.w3css-page-title {
 
 /* From css/components/w3css-search-result.css. */
 
+.path-search form.search-form > .form-wrapper > .form-type-search,
+.path-search form.search-form > .w3css-container > .form-type-search,
 .path-search form.search-form > .form-wrapper > .form-submit,
 .path-search form.search-form > .w3css-container > .form-submit {
-  margin: 0 !important;
+  /* The same bottom margin on both, so their edges meet; beats .w3-section and .w3-margin-*. */
+  margin: 0 0 10px !important;
 }
 
 .path-search .w3-row.item-list > h3,
@@ -1689,10 +1693,15 @@ h1.w3css-page-title {
   color: transparent !important;
 }
 
+@keyframes w3css-button-lift {
+  to {
+    transform: translateY(-1px);
+  }
+}
+
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) form input.button.form-submit:hover,
 form input.w3css-button.form-submit:hover {
-  /* stylelint-disable-next-line no-unknown-animations -- keyframes are defined in another stylesheet (shared keyframes, palette or W3.CSS), so this file cannot see them */
-  animation: wiggle 0.3s;
+  animation: w3css-button-lift 0.2s ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

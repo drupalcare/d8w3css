@@ -1,21 +1,25 @@
 @layer w3css.theme {
-  .path-search form.search-form > .form-wrapper,
-  .path-search form.search-form > .w3css-container {
-    position: relative;
+  /* The field and the button end on the same line; their bottom margins are in w3css-host-overrides.css. */
+  .path-search form.search-form > :is(.form-wrapper, .w3css-container):has(> .form-type-search) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  /* The w3-row clearfix would count as two more flex items. */
+  .path-search form.search-form > :is(.form-wrapper, .w3css-container):has(> .form-type-search)::before,
+  .path-search form.search-form > :is(.form-wrapper, .w3css-container):has(> .form-type-search)::after {
+    content: none;
   }
 
   .path-search form.search-form > .form-wrapper > .form-type-search,
   .path-search form.search-form > .w3css-container > .form-type-search {
-    float: left;
     width: 74%;
-    margin: 0 0 10px 0;
   }
 
   .path-search form.search-form > .form-wrapper > .form-submit,
   .path-search form.search-form > .w3css-container > .form-submit {
-    position: absolute;
-    right: 0;
-    bottom: 10px;
     width: 25%;
   }
 
