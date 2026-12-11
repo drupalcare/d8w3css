@@ -15,8 +15,7 @@
  *
  * Rival groups: core (system, node, filter, views, off-canvas dialog), contrib
  * (webform, jquery_ui, imce, admin_toolbar and others), Paragraphs Bundles, VVJ.
- * Census: planning/w3css-layer-losers-2026-11-10.md, made by
- * scripts/check-winners.py --layers. Do not add rules here; write them in their
+ * Census made with scripts/check-winners.py --layers (2026-11-10). Do not add rules here; write them in their
  * layer, and use this file only for a rule that provably loses there.
  * A declaration that keeps !important here still needs it against a rival
  * that would otherwise beat it.

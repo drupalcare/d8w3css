@@ -7,10 +7,10 @@ namespace Drupal\drupal8_w3css_theme\Upgrade;
 /**
  * The classes and ids of this theme, released name to 3.0 name.
  *
- * Generated once on 2026-11-02 from planning/d8w3css-bem-map.md, the
- * LEGACY_HOOKS table in js/custom.js and the class scan of the lane
- * repository; from here on this constant is the only copy. The old side is
- * the name a site on 2.x or 8.x-1.x has. A key in braces is a pattern:
+ * Generated once on 2026-11-02 from the class map of the 3.0 rename, the
+ * LEGACY_HOOKS table in js/custom.js and a class scan of the theme; from
+ * here on this constant is the only copy. The old side is the name a site
+ * on 2.x or 8.x-1.x has. A key in braces is a pattern:
  * {n} is a number, {menu} a cleaned menu name, {size} small, medium or large.
  *
  * Sections:

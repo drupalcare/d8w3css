@@ -7,8 +7,8 @@ namespace Drupal\drupal8_w3css_theme\Upgrade;
 /**
  * The settings keys of this theme, old name to new name.
  *
- * Generated once from planning/d8w3css-config-map.yml in the lane repository,
- * which retires with this class: from here on, this constant is the only copy.
+ * Generated once from the 3.0 settings map: from here on, this constant is the
+ * only copy.
  * Change a key here and in the schema together.
  */
 final class SettingsMap {

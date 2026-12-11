@@ -1,5 +1,5 @@
 {
-  "_about": "Manifest for scripts/css-layers-check.py. Rules: docs/css-layers.md. Entries marked 'unlayered: migrating in batch N' are the W3CSS layers build in progress (planning: themes-layers-plan-w3css-2026-11-10.md); each batch replaces its entries with the layers its files use.",
+  "_about": "Manifest for scripts/css-layers-check.py. Rules: docs/css-layers.md. Entries marked 'unlayered: migrating in batch N' are the W3CSS layers build in progress; each batch replaces its entries with the layers its files use.",
   "ladder": [
     "w3css.locked",
     "w3css.reset",

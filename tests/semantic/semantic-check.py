@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the semantic HTML fixes in planning/semantic-html-audit.md, section 2.
+"""Checks the semantic HTML fixes made for the 3.0 release.
 
 Static rules read the templates, JS and CSS. With --url, the rendered pages are
 read as well: one h1, one main, the skip link target, no nested nav, unique ids.

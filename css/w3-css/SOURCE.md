@@ -1,4 +1,5 @@
 # W3.CSS in this theme
+<!-- cspell:ignore grey please -->
 
 ## Files
 
@@ -89,8 +90,7 @@ in Chrome. It asserts the last two differences below, so a change to either goes
 Target: Baseline widely available, plus the current and previous major of Chrome
 (155, 156), Edge (155, 156), Firefox (158, 159), Safari and iOS Safari (27.1, 27.2),
 releases on or before 2026-11-10. Source: web-features 3.45.0 `data.json` (built from
-MDN browser-compat-data), fetched 2026-11-10 from unpkg.com; lookup script
-`planning/spike-tools/w3css-baseline.py` in the lane repository. Every feature used is
+MDN browser-compat-data), fetched 2026-11-10 from unpkg.com. Every feature used is
 supported by all of those versions.
 
 Removed from the reset because only Internet Explorer, old Edge or old Firefox needed
