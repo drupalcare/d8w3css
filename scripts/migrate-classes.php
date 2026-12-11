@@ -323,7 +323,7 @@ $say(sprintf('%s %d line(s) in %d file(s) %s; %d item(s) need manual review; %d 
   count($scan['symlinks']) + count($scan['hardlinks']) + count($scan['readonly']) + count($scan['owner']),
 ));
 
-if ($reportHandle !== NULL && $reportFile !== NULL) {
+if ($reportHandle !== NULL) {
   $body = implode("\n", $report) . "\n";
   $written = fwrite($reportHandle, $body);
   fclose($reportHandle);

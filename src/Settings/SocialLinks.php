@@ -100,7 +100,7 @@ final class SocialLinks extends SettingsSection {
     // can never be stored. Stored values are also cleaned on output, in
     // DocumentHooks::preprocessPage(), for config that skipped this form.
     foreach ($form['drupal8_w3css_theme_settings']['social_icon'] as $key => &$element) {
-      if (is_string($key) && str_starts_with($key, 'social_icons_links_') && is_array($element)) {
+      if (str_starts_with($key, 'social_icons_links_') && is_array($element)) {
         $element['#element_validate'][] = [self::class, 'validateLink'];
         $element['#description'] = $this->t('A full web address that starts with https:// or http://, or a path on this site such as /rss.xml. Leave empty to hide the icon.');
       }
@@ -115,6 +115,8 @@ final class SocialLinks extends SettingsSection {
    *   The form element.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The form state.
+   *
+   * @param-out array<string, mixed> $element
    */
   public static function validateLink(array &$element, FormStateInterface $form_state): void {
     $value = trim((string) ($element['#value'] ?? ''));
