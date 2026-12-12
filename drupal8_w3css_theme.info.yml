@@ -1,6 +1,6 @@
 name: W3CSS Theme
 core_version_requirement: ^11.3 || ^12
-description: 'Provides a base theme built on W3.CSS, with 22 regions, horizontal or vertical menus, width presets, color themes and fonts, all set from the theme settings.'
+description: 'Provides a base theme built on W3.CSS, with 22 regions, horizontal or vertical menus, width presets, color themes and fonts, all set from the theme settings. <a href="https://docs.flashwebcenter.com/w3css-theme">Documentation</a>, <a href="https://w3css.flashwebcenter.com/w3css-theme">Live demo</a>'
 package: W3CSS
 type: theme
 base theme: false
