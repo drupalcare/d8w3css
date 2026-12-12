@@ -11,12 +11,13 @@
  * - site_logo: Logo for site as defined in Appearance or theme settings.
  * - site_name: Name for site as defined in Site information settings.
  * - site_slogan: Slogan for site as defined in Site information settings.
+ * - logo_width, logo_height: The logo file's size in pixels, when readable.
  */
 #}
 {% block content %}
   {% if site_logo %}
     <a href="{{ path('<front>') }}" title="{{ 'Home'|t }}" rel="home" class="w3-left w3-padding-16 site-logo w3css-site-branding__logo">
-      <img src="{{ site_logo }}" alt="{{ 'Home'|t }}" fetchpriority="high" />
+      <img src="{{ site_logo }}" alt="{{ 'Home'|t }}"{% if logo_width and logo_height %} width="{{ logo_width }}" height="{{ logo_height }}"{% endif %} fetchpriority="high" />
     </a>
   {% endif %}
 <div class="w3css-site-name-slogan">

@@ -9,8 +9,8 @@
   /**
    * The boxes already on screen when the page opened.
    *
-   * They stay fully visible: a box low on the first screen would otherwise
-   * stay partly transparent until the visitor scrolls.
+   * They are never hidden and stay fully visible: a box low on the first
+   * screen would otherwise stay partly transparent until the visitor scrolls.
    *
    * @type {WeakSet<Element>}
    */
@@ -125,10 +125,11 @@
       // Disable show on scroll if layout builder is active.
       if (!document.getElementById('layout-builder')) {
         once('w3css-fade', '.w3css-fade', context).forEach(function (element) {
+          // A box already on screen is never hidden: hiding it and fading it
+          // back in delays the first paint of the page's main content.
           if (isOnScreen(element)) {
             onFirstScreen.add(element);
-          }
-          if (!isInUse(element)) {
+          } else if (!isInUse(element)) {
             element.style.opacity = 0;
           }
         });
