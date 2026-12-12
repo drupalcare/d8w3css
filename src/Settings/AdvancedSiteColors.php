@@ -474,6 +474,8 @@ final class AdvancedSiteColors extends SettingsSection {
    *   The region field.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The form state.
+   *
+   * @param-out array<string, mixed> $element
    */
   public static function validateClassList(array &$element, FormStateInterface $form_state): void {
     $value = trim((string) ($element['#value'] ?? ''));

@@ -8,9 +8,7 @@
     "base": [
      {
       "path": "css/base/w3css-layers.css",
-      "options": {
-       "weight": -1000
-      }
+      "options": {}
      }
     ]
    }
@@ -21,9 +19,7 @@
     "base": [
      {
       "path": "css/base/w3css-drupal.css",
-      "options": {
-       "weight": -11
-      }
+      "options": {}
      }
     ]
    },
@@ -35,7 +31,10 @@
      "url": "https://www.w3schools.com/w3css/w3css_downloads.asp",
      "gpl-compatible": true
     }
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "utility-extended-classes",
@@ -43,12 +42,13 @@
     "base": [
      {
       "path": "css/utilities/w3css-extended-classes.css",
-      "options": {
-       "weight": -10
-      }
+      "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-drupal"
+   ]
   },
   {
    "id": "utility-color-camouflage",
@@ -59,7 +59,11 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/utility-extended-classes"
+   ]
   },
   {
    "id": "utility-color-european-signal",
@@ -70,7 +74,11 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/utility-extended-classes"
+   ]
   },
   {
    "id": "utility-color-fashion",
@@ -81,7 +89,11 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/utility-extended-classes"
+   ]
   },
   {
    "id": "utility-color-flat-ui",
@@ -92,7 +104,11 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/utility-extended-classes"
+   ]
   },
   {
    "id": "utility-color-food",
@@ -103,7 +119,11 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/utility-extended-classes"
+   ]
   },
   {
    "id": "utility-color-ios",
@@ -114,7 +134,11 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/utility-extended-classes"
+   ]
   },
   {
    "id": "utility-color-metro-ui",
@@ -125,7 +149,11 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/utility-extended-classes"
+   ]
   },
   {
    "id": "utility-color-us-highway",
@@ -136,7 +164,11 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/utility-extended-classes"
+   ]
   },
   {
    "id": "utility-color-us-safety",
@@ -147,7 +179,11 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/utility-extended-classes"
+   ]
   },
   {
    "id": "utility-color-vivid",
@@ -158,7 +194,11 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/utility-extended-classes"
+   ]
   },
   {
    "id": "utility-color-win8",
@@ -169,7 +209,11 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/utility-extended-classes"
+   ]
   },
   {
    "id": "base-w3css-base",
@@ -177,15 +221,16 @@
     "base": [
      {
       "path": "css/base/w3css-base.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "pre": [
     "# Theme CSS.",
     ""
+   ],
+   "dependencies": [
+    "drupal8_w3css_theme/utility-extended-classes"
    ]
   },
   {
@@ -194,12 +239,13 @@
     "layout": [
      {
       "path": "css/layout/w3css-page.css",
-      "options": {
-       "weight": -8
-      }
+      "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "layout-page-width",
@@ -207,18 +253,18 @@
     "layout": [
      {
       "path": "css/layout/w3css-page-width.css",
-      "options": {
-       "weight": -7
-      }
+      "options": {}
      },
      {
       "path": "css/base/w3css-host-overrides.css",
-      "options": {
-       "weight": -6
-      }
+      "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/layout-page"
+   ]
   },
   {
    "id": "component-status-messages",
@@ -229,7 +275,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-form-element",
@@ -240,7 +289,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-media",
@@ -251,7 +303,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-breadcrumb",
@@ -266,7 +321,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-local-tasks",
@@ -277,7 +335,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-maintenance-page",
@@ -288,7 +349,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-system-admin",
@@ -299,7 +363,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-table",
@@ -310,7 +377,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-menu",
@@ -321,7 +391,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-menu-responsive-v",
@@ -332,7 +405,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-site-branding",
@@ -343,7 +419,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-user-login",
@@ -357,6 +436,9 @@
    },
    "pre": [
     "# Pending split: css/components/user-login.css is cut into component files in a later step."
+   ],
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
    ]
   },
   {
@@ -368,7 +450,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-node",
@@ -379,7 +464,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-page-title",
@@ -390,7 +478,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-search-result",
@@ -401,7 +492,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-search-block-form",
@@ -412,7 +506,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-pager",
@@ -423,7 +520,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-comment",
@@ -434,7 +534,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-views-view",
@@ -445,7 +548,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-layout-builder",
@@ -456,7 +562,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-webform",
@@ -467,7 +576,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-node-form",
@@ -481,6 +593,9 @@
    },
    "pre": [
     "# Pending split: css/components/node-form.css is cut into component files in a later step."
+   ],
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
    ]
   },
   {
@@ -492,7 +607,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-contact-form",
@@ -503,7 +621,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-ckeditor",
@@ -514,7 +635,10 @@
       "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-image",
@@ -522,12 +646,13 @@
     "theme": [
      {
       "path": "css/components/w3css-image.css",
-      "options": {
-       "weight": -10
-      }
+      "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "theme-min-width-993",
@@ -535,14 +660,15 @@
     "theme": [
      {
       "path": "css/theme/min-width-993.css",
-      "options": {
-       "weight": -10
-      }
+      "options": {}
      }
     ]
    },
    "pre": [
     "# Pending split: css/theme/min-width-993.css is cut into component files in a later step."
+   ],
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
    ]
   },
   {
@@ -551,14 +677,15 @@
     "theme": [
      {
       "path": "css/theme/max-width-992.css",
-      "options": {
-       "weight": -10
-      }
+      "options": {}
      }
     ]
    },
    "pre": [
     "# Pending split: css/theme/max-width-992.css is cut into component files in a later step."
+   ],
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
    ]
   },
   {
@@ -567,9 +694,7 @@
     "theme": [
      {
       "path": "css/theme/max-min-width-992-601.css",
-      "options": {
-       "weight": -10
-      }
+      "options": {}
      }
     ]
    },
@@ -583,14 +708,15 @@
     "theme": [
      {
       "path": "css/theme/max-width-767.css",
-      "options": {
-       "weight": -10
-      }
+      "options": {}
      }
     ]
    },
    "pre": [
     "# Pending split: css/theme/max-width-767.css is cut into component files in a later step."
+   ],
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
    ]
   },
   {
@@ -599,14 +725,15 @@
     "theme": [
      {
       "path": "css/theme/max-width-600.css",
-      "options": {
-       "weight": -10
-      }
+      "options": {}
      }
     ]
    },
    "pre": [
     "# Pending split: css/theme/max-width-600.css is cut into component files in a later step."
+   ],
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
    ]
   },
   {
@@ -615,12 +742,13 @@
     "theme": [
      {
       "path": "css/utilities/w3css-animate-border.css",
-      "options": {
-       "weight": -10
-      }
+      "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "component-site-branding-animation",
@@ -628,12 +756,19 @@
     "theme": [
      {
       "path": "css/components/w3css-site-branding-animation.css",
-      "options": {
-       "weight": 10
-      }
+      "options": {}
      }
     ]
-   }
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/component-image",
+    "drupal8_w3css_theme/theme-max-width-600",
+    "drupal8_w3css_theme/theme-max-width-767",
+    "drupal8_w3css_theme/theme-max-width-992",
+    "drupal8_w3css_theme/theme-min-width-993",
+    "drupal8_w3css_theme/utility-animate-border"
+   ]
   },
   {
    "id": "base-custom-js",
@@ -686,7 +821,11 @@
      }
     ]
    },
-   "was": "d8w3css-user-login-custom"
+   "was": "d8w3css-user-login-custom",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/layout-page-width"
+   ]
   },
   {
    "id": "layout-node-edit-form",
@@ -702,7 +841,11 @@
      }
     ]
    },
-   "was": "d8w3css-node-edit-form"
+   "was": "d8w3css-node-edit-form",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/layout-page-width"
+   ]
   },
   {
    "id": "component-social-media-size-m",
@@ -718,7 +861,15 @@
      }
     ]
    },
-   "was": "social-media-icon-size-m"
+   "was": "social-media-icon-size-m",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/component-image",
+    "drupal8_w3css_theme/theme-max-width-600",
+    "drupal8_w3css_theme/theme-max-width-767",
+    "drupal8_w3css_theme/theme-max-width-992",
+    "drupal8_w3css_theme/theme-min-width-993"
+   ]
   },
   {
    "id": "component-social-media-size-l",
@@ -730,7 +881,15 @@
      }
     ]
    },
-   "was": "social-media-icon-size-l"
+   "was": "social-media-icon-size-l",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/component-image",
+    "drupal8_w3css_theme/theme-max-width-600",
+    "drupal8_w3css_theme/theme-max-width-767",
+    "drupal8_w3css_theme/theme-max-width-992",
+    "drupal8_w3css_theme/theme-min-width-993"
+   ]
   },
   {
    "id": "font-awesome-7-local",
@@ -789,57 +948,57 @@
     "font-awesome-6-ex"
    ]
   },
- {
-  "id": "font-awesome-7-v4-shims-local",
-  "pre": [
-   "# Font Awesome 4 class names on Font Awesome 7, loaded after it. The CDN",
-   "# integrity is pinned to the bundled file by FontAwesomeShimDriftTest."
-  ],
-  "meta": {
-   "version": "7.0.1"
-  },
-  "css": {
-   "base": [
-    {
-     "path": "fonts/w3css-font-awesome-7-v4-shims.css",
-     "options": {}
-    }
+  {
+   "id": "font-awesome-7-v4-shims-local",
+   "pre": [
+    "# Font Awesome 4 class names on Font Awesome 7, loaded after it. The CDN",
+    "# integrity is pinned to the bundled file by FontAwesomeShimDriftTest."
+   ],
+   "meta": {
+    "version": "7.0.1"
+   },
+   "css": {
+    "base": [
+     {
+      "path": "fonts/w3css-font-awesome-7-v4-shims.css",
+      "options": {}
+     }
+    ]
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/font-awesome-7-local"
    ]
   },
-  "dependencies": [
-   "drupal8_w3css_theme/font-awesome-7-local"
-  ]
- },
- {
-  "id": "font-awesome-7-v4-shims-cdn",
-  "meta": {
-   "remote": "https://github.com/FortAwesome/Font-Awesome",
-   "license": {
-    "name": "CC BY 4.0",
-    "url": "https://fontawesome.com/license/free",
-    "gpl-compatible": true
+  {
+   "id": "font-awesome-7-v4-shims-cdn",
+   "meta": {
+    "remote": "https://github.com/FortAwesome/Font-Awesome",
+    "license": {
+     "name": "CC BY 4.0",
+     "url": "https://fontawesome.com/license/free",
+     "gpl-compatible": true
+    },
+    "version": "7.0.1"
    },
-   "version": "7.0.1"
-  },
-  "css": {
-   "base": [
-    {
-     "path": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/v4-shims.min.css",
-     "options": {
-      "type": "external",
-      "minified": true,
-      "attributes": {
-       "integrity": "sha384-cCODJHSivNBsaHei/8LC0HUD58kToSbDU+xT7Rs51BO1v/IvgT/uM0W6xMoUqKfn",
-       "crossorigin": "anonymous"
+   "css": {
+    "base": [
+     {
+      "path": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/v4-shims.min.css",
+      "options": {
+       "type": "external",
+       "minified": true,
+       "attributes": {
+        "integrity": "sha384-cCODJHSivNBsaHei/8LC0HUD58kToSbDU+xT7Rs51BO1v/IvgT/uM0W6xMoUqKfn",
+        "crossorigin": "anonymous"
+       }
       }
      }
-    }
+    ]
+   },
+   "dependencies": [
+    "drupal8_w3css_theme/font-awesome-7-cdn"
    ]
   },
-  "dependencies": [
-   "drupal8_w3css_theme/font-awesome-7-cdn"
-  ]
- },
   {
    "id": "font-alegreya-sans-google",
    "pre": [
@@ -861,7 +1020,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-alegreya-sans"
+   "was": "d8w3css-gfex-alegreya-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-alegreya-sans-local",
@@ -878,7 +1041,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-alegreya-sans"
+   "was": "d8w3css-gfin-alegreya-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-alegreya-sans-sc-google",
@@ -897,7 +1064,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-alegreya-sans-sc"
+   "was": "d8w3css-gfex-alegreya-sans-sc",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-alegreya-sans-sc-local",
@@ -914,7 +1085,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-alegreya-sans-sc"
+   "was": "d8w3css-gfin-alegreya-sans-sc",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-lato-google",
@@ -933,7 +1108,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-lato"
+   "was": "d8w3css-gfex-lato",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-lato-local",
@@ -950,7 +1129,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-lato"
+   "was": "d8w3css-gfin-lato",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-montserrat-google",
@@ -969,7 +1152,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-montserrat"
+   "was": "d8w3css-gfex-montserrat",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-montserrat-local",
@@ -986,7 +1173,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-montserrat"
+   "was": "d8w3css-gfin-montserrat",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-nunito-google",
@@ -1005,7 +1196,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-nunito"
+   "was": "d8w3css-gfex-nunito",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-nunito-local",
@@ -1022,7 +1217,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-nunito"
+   "was": "d8w3css-gfin-nunito",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-kavivanar-google",
@@ -1041,7 +1240,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-kavivanar"
+   "was": "d8w3css-gfex-kavivanar",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-kavivanar-local",
@@ -1058,7 +1261,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-kavivanar"
+   "was": "d8w3css-gfin-kavivanar",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-open-sans-google",
@@ -1077,7 +1284,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-open-sans"
+   "was": "d8w3css-gfex-open-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-open-sans-local",
@@ -1094,7 +1305,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-open-sans"
+   "was": "d8w3css-gfin-open-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-oswald-google",
@@ -1113,7 +1328,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-oswald"
+   "was": "d8w3css-gfex-oswald",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-oswald-local",
@@ -1130,7 +1349,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-oswald"
+   "was": "d8w3css-gfin-oswald",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-playfair-display-google",
@@ -1149,7 +1372,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-playfair-display"
+   "was": "d8w3css-gfex-playfair-display",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-playfair-display-local",
@@ -1166,7 +1393,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-playfair-display"
+   "was": "d8w3css-gfin-playfair-display",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-roboto-google",
@@ -1185,7 +1416,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-roboto"
+   "was": "d8w3css-gfex-roboto",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-roboto-local",
@@ -1202,7 +1437,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-roboto"
+   "was": "d8w3css-gfin-roboto",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-roboto-condensed-google",
@@ -1221,7 +1460,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-roboto-condensed"
+   "was": "d8w3css-gfex-roboto-condensed",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-roboto-condensed-local",
@@ -1238,7 +1481,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-roboto-condensed"
+   "was": "d8w3css-gfin-roboto-condensed",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-roboto-mono-google",
@@ -1257,7 +1504,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-roboto-mono"
+   "was": "d8w3css-gfex-roboto-mono",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-roboto-mono-local",
@@ -1274,7 +1525,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-roboto-mono"
+   "was": "d8w3css-gfin-roboto-mono",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-source-sans-3-google",
@@ -1294,7 +1549,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-source-sans-3"
+   "was": "d8w3css-gfex-source-sans-3",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-source-sans-3-local",
@@ -1311,7 +1570,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-source-sans-3"
+   "was": "d8w3css-gfin-source-sans-3",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-domine-google",
@@ -1330,7 +1593,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-domine"
+   "was": "d8w3css-gfex-domine",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-domine-local",
@@ -1347,7 +1614,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-domine"
+   "was": "d8w3css-gfin-domine",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-glegoo-google",
@@ -1366,7 +1637,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-glegoo"
+   "was": "d8w3css-gfex-glegoo",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-glegoo-local",
@@ -1383,7 +1658,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-glegoo"
+   "was": "d8w3css-gfin-glegoo",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-amita-google",
@@ -1402,7 +1681,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-amita"
+   "was": "d8w3css-gfex-amita",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-amita-local",
@@ -1419,7 +1702,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-amita"
+   "was": "d8w3css-gfin-amita",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-oranienbaum-google",
@@ -1438,7 +1725,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-oranienbaum"
+   "was": "d8w3css-gfex-oranienbaum",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-oranienbaum-local",
@@ -1455,7 +1746,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-oranienbaum"
+   "was": "d8w3css-gfin-oranienbaum",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-abel-google",
@@ -1474,7 +1769,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-abel"
+   "was": "d8w3css-gfex-abel",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-abel-local",
@@ -1491,7 +1790,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-abel"
+   "was": "d8w3css-gfin-abel",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-archivo-narrow-google",
@@ -1510,7 +1813,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-archivo-narrow"
+   "was": "d8w3css-gfex-archivo-narrow",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-archivo-narrow-local",
@@ -1527,7 +1834,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-archivo-narrow"
+   "was": "d8w3css-gfin-archivo-narrow",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-arimo-google",
@@ -1546,7 +1857,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-arimo"
+   "was": "d8w3css-gfex-arimo",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-arimo-local",
@@ -1563,7 +1878,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-arimo"
+   "was": "d8w3css-gfin-arimo",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-arvo-google",
@@ -1582,7 +1901,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-arvo"
+   "was": "d8w3css-gfex-arvo",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-arvo-local",
@@ -1599,7 +1922,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-arvo"
+   "was": "d8w3css-gfin-arvo",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-barlow-google",
@@ -1618,7 +1945,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-barlow"
+   "was": "d8w3css-gfex-barlow",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-barlow-local",
@@ -1635,7 +1966,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-barlow"
+   "was": "d8w3css-gfin-barlow",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-barlow-semi-condensed-google",
@@ -1654,7 +1989,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-barlow-semi-condensed"
+   "was": "d8w3css-gfex-barlow-semi-condensed",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-barlow-semi-condensed-local",
@@ -1671,7 +2010,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-barlow-semi-condensed"
+   "was": "d8w3css-gfin-barlow-semi-condensed",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-bitter-google",
@@ -1690,7 +2033,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-bitter"
+   "was": "d8w3css-gfex-bitter",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-bitter-local",
@@ -1707,7 +2054,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-bitter"
+   "was": "d8w3css-gfin-bitter",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-cairo-google",
@@ -1726,7 +2077,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-cairo"
+   "was": "d8w3css-gfex-cairo",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-cairo-local",
@@ -1743,7 +2098,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-cairo"
+   "was": "d8w3css-gfin-cairo",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-comfortaa-google",
@@ -1762,7 +2121,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-comfortaa"
+   "was": "d8w3css-gfex-comfortaa",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-comfortaa-local",
@@ -1779,7 +2142,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-comfortaa"
+   "was": "d8w3css-gfin-comfortaa",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-courgette-google",
@@ -1798,7 +2165,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-courgette"
+   "was": "d8w3css-gfex-courgette",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-courgette-local",
@@ -1815,7 +2186,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-courgette"
+   "was": "d8w3css-gfin-courgette",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-dosis-google",
@@ -1834,7 +2209,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-dosis"
+   "was": "d8w3css-gfex-dosis",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-dosis-local",
@@ -1851,7 +2230,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-dosis"
+   "was": "d8w3css-gfin-dosis",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-exo-2-google",
@@ -1870,7 +2253,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-exo-2"
+   "was": "d8w3css-gfex-exo-2",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-exo-2-local",
@@ -1887,7 +2274,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-exo-2"
+   "was": "d8w3css-gfin-exo-2",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-fira-sans-google",
@@ -1906,7 +2297,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-fira-sans"
+   "was": "d8w3css-gfex-fira-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-fira-sans-local",
@@ -1923,7 +2318,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-fira-sans"
+   "was": "d8w3css-gfin-fira-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-hind-siliguri-google",
@@ -1942,7 +2341,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-hind-siliguri"
+   "was": "d8w3css-gfex-hind-siliguri",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-hind-siliguri-local",
@@ -1959,7 +2362,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-hind-siliguri"
+   "was": "d8w3css-gfin-hind-siliguri",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-ibm-plex-sans-google",
@@ -1978,7 +2385,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-ibm-plex-sans"
+   "was": "d8w3css-gfex-ibm-plex-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-ibm-plex-sans-local",
@@ -1995,7 +2406,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-ibm-plex-sans"
+   "was": "d8w3css-gfin-ibm-plex-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-inconsolata-google",
@@ -2014,7 +2429,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-inconsolata"
+   "was": "d8w3css-gfex-inconsolata",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-inconsolata-local",
@@ -2031,7 +2450,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-inconsolata"
+   "was": "d8w3css-gfin-inconsolata",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-josefin-sans-google",
@@ -2050,7 +2473,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-josefin-sans"
+   "was": "d8w3css-gfex-josefin-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-josefin-sans-local",
@@ -2067,7 +2494,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-josefin-sans"
+   "was": "d8w3css-gfin-josefin-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-kanit-google",
@@ -2086,7 +2517,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-kanit"
+   "was": "d8w3css-gfex-kanit",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-kanit-local",
@@ -2103,7 +2538,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-kanit"
+   "was": "d8w3css-gfin-kanit",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-libre-baskerville-google",
@@ -2122,7 +2561,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-libre-baskerville"
+   "was": "d8w3css-gfex-libre-baskerville",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-libre-baskerville-local",
@@ -2139,7 +2582,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-libre-baskerville"
+   "was": "d8w3css-gfin-libre-baskerville",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-lora-google",
@@ -2158,7 +2605,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-lora"
+   "was": "d8w3css-gfex-lora",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-lora-local",
@@ -2175,7 +2626,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-lora"
+   "was": "d8w3css-gfin-lora",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-merienda-google",
@@ -2194,7 +2649,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-merienda"
+   "was": "d8w3css-gfex-merienda",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-merienda-local",
@@ -2211,7 +2670,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-merienda"
+   "was": "d8w3css-gfin-merienda",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-merriweather-google",
@@ -2230,7 +2693,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-merriweather"
+   "was": "d8w3css-gfex-merriweather",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-merriweather-local",
@@ -2247,7 +2714,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-merriweather"
+   "was": "d8w3css-gfin-merriweather",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-mukta-google",
@@ -2266,7 +2737,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-mukta"
+   "was": "d8w3css-gfex-mukta",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-mukta-local",
@@ -2283,7 +2758,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-mukta"
+   "was": "d8w3css-gfin-mukta",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-oxygen-google",
@@ -2302,7 +2781,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-oxygen"
+   "was": "d8w3css-gfex-oxygen",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-oxygen-local",
@@ -2319,7 +2802,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-oxygen"
+   "was": "d8w3css-gfin-oxygen",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-poppins-google",
@@ -2338,7 +2825,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-poppins"
+   "was": "d8w3css-gfex-poppins",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-poppins-local",
@@ -2355,7 +2846,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-poppins"
+   "was": "d8w3css-gfin-poppins",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-prompt-google",
@@ -2374,7 +2869,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-prompt"
+   "was": "d8w3css-gfex-prompt",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-prompt-local",
@@ -2391,7 +2890,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-prompt"
+   "was": "d8w3css-gfin-prompt",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-pt-serif-google",
@@ -2410,7 +2913,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-pt-serif"
+   "was": "d8w3css-gfex-pt-serif",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-pt-serif-local",
@@ -2427,7 +2934,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-pt-serif"
+   "was": "d8w3css-gfin-pt-serif",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-quicksand-google",
@@ -2446,7 +2957,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-quicksand"
+   "was": "d8w3css-gfex-quicksand",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-quicksand-local",
@@ -2463,7 +2978,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-quicksand"
+   "was": "d8w3css-gfin-quicksand",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-raleway-google",
@@ -2482,7 +3001,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-raleway"
+   "was": "d8w3css-gfex-raleway",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-raleway-local",
@@ -2499,7 +3022,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-raleway"
+   "was": "d8w3css-gfin-raleway",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-spline-sans-google",
@@ -2518,7 +3045,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-spline-sans"
+   "was": "d8w3css-gfex-spline-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-spline-sans-local",
@@ -2535,7 +3066,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-spline-sans"
+   "was": "d8w3css-gfin-spline-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-titillium-web-google",
@@ -2554,7 +3089,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-titillium-web"
+   "was": "d8w3css-gfex-titillium-web",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-titillium-web-local",
@@ -2571,7 +3110,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-titillium-web"
+   "was": "d8w3css-gfin-titillium-web",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-ubuntu-google",
@@ -2590,7 +3133,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-ubuntu"
+   "was": "d8w3css-gfex-ubuntu",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-ubuntu-local",
@@ -2607,7 +3154,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-ubuntu"
+   "was": "d8w3css-gfin-ubuntu",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-work-sans-google",
@@ -2626,7 +3177,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-work-sans"
+   "was": "d8w3css-gfex-work-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-work-sans-local",
@@ -2643,7 +3198,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-work-sans"
+   "was": "d8w3css-gfin-work-sans",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-abril-fatface-google",
@@ -2666,7 +3225,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-abril-fatface"
+   "was": "d8w3css-gfex-abril-fatface",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-abril-fatface-local",
@@ -2683,7 +3246,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-abril-fatface"
+   "was": "d8w3css-gfin-abril-fatface",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-aladin-google",
@@ -2702,7 +3269,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-aladin"
+   "was": "d8w3css-gfex-aladin",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-aladin-local",
@@ -2719,7 +3290,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-aladin"
+   "was": "d8w3css-gfin-aladin",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-anton-google",
@@ -2738,7 +3313,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-anton"
+   "was": "d8w3css-gfex-anton",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-anton-local",
@@ -2755,7 +3334,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-anton"
+   "was": "d8w3css-gfin-anton",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-archivo-black-google",
@@ -2774,7 +3357,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-archivo-black"
+   "was": "d8w3css-gfex-archivo-black",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-archivo-black-local",
@@ -2791,7 +3378,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-archivo-black"
+   "was": "d8w3css-gfin-archivo-black",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-bebas-neue-google",
@@ -2810,7 +3401,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-bebas-neue"
+   "was": "d8w3css-gfex-bebas-neue",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-bebas-neue-local",
@@ -2827,7 +3422,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-bebas-neue"
+   "was": "d8w3css-gfin-bebas-neue",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-big-shoulders-stencil-display-google",
@@ -2846,7 +3445,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-big-shoulders-stencil-display"
+   "was": "d8w3css-gfex-big-shoulders-stencil-display",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-big-shoulders-stencil-display-local",
@@ -2863,7 +3466,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-big-shoulders-stencil-display"
+   "was": "d8w3css-gfin-big-shoulders-stencil-display",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-big-shoulders-stencil-text-google",
@@ -2882,7 +3489,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-big-shoulders-stencil-text"
+   "was": "d8w3css-gfex-big-shoulders-stencil-text",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-big-shoulders-stencil-text-local",
@@ -2899,7 +3510,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-big-shoulders-stencil-text"
+   "was": "d8w3css-gfin-big-shoulders-stencil-text",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-black-ops-one-google",
@@ -2918,7 +3533,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-black-ops-one"
+   "was": "d8w3css-gfex-black-ops-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-black-ops-one-local",
@@ -2935,7 +3554,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-black-ops-one"
+   "was": "d8w3css-gfin-black-ops-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-bree-serif-google",
@@ -2954,7 +3577,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-bree-serif"
+   "was": "d8w3css-gfex-bree-serif",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-bree-serif-local",
@@ -2971,7 +3598,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-bree-serif"
+   "was": "d8w3css-gfin-bree-serif",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-cinzel-google",
@@ -2990,7 +3621,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-cinzel"
+   "was": "d8w3css-gfex-cinzel",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-cinzel-local",
@@ -3007,7 +3642,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-cinzel"
+   "was": "d8w3css-gfin-cinzel",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-dancing-script-google",
@@ -3026,7 +3665,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-dancing-script"
+   "was": "d8w3css-gfex-dancing-script",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-dancing-script-local",
@@ -3043,7 +3686,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-dancing-script"
+   "was": "d8w3css-gfin-dancing-script",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-dm-serif-display-google",
@@ -3062,7 +3709,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-dm-serif-display"
+   "was": "d8w3css-gfex-dm-serif-display",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-dm-serif-display-local",
@@ -3079,7 +3730,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-dm-serif-display"
+   "was": "d8w3css-gfin-dm-serif-display",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-doppio-one-google",
@@ -3098,7 +3753,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-doppio-one"
+   "was": "d8w3css-gfex-doppio-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-doppio-one-local",
@@ -3115,7 +3774,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-doppio-one"
+   "was": "d8w3css-gfin-doppio-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-fjalla-one-google",
@@ -3134,7 +3797,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-fjalla-one"
+   "was": "d8w3css-gfex-fjalla-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-fjalla-one-local",
@@ -3151,7 +3818,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-fjalla-one"
+   "was": "d8w3css-gfin-fjalla-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-francois-one-google",
@@ -3170,7 +3841,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-francois-one"
+   "was": "d8w3css-gfex-francois-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-francois-one-local",
@@ -3187,7 +3862,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-francois-one"
+   "was": "d8w3css-gfin-francois-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-fredericka-the-great-google",
@@ -3206,7 +3885,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-fredericka-the-great"
+   "was": "d8w3css-gfex-fredericka-the-great",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-fredericka-the-great-local",
@@ -3223,7 +3906,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-fredericka-the-great"
+   "was": "d8w3css-gfin-fredericka-the-great",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-fredoka-google",
@@ -3242,7 +3929,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-fredoka"
+   "was": "d8w3css-gfex-fredoka",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-fredoka-local",
@@ -3259,7 +3950,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-fredoka"
+   "was": "d8w3css-gfin-fredoka",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-hammersmith-one-google",
@@ -3278,7 +3973,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-hammersmith-one"
+   "was": "d8w3css-gfex-hammersmith-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-hammersmith-one-local",
@@ -3295,7 +3994,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-hammersmith-one"
+   "was": "d8w3css-gfin-hammersmith-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-indie-flower-google",
@@ -3314,7 +4017,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-indie-flower"
+   "was": "d8w3css-gfex-indie-flower",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-indie-flower-local",
@@ -3331,7 +4038,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-indie-flower"
+   "was": "d8w3css-gfin-indie-flower",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-kalam-google",
@@ -3350,7 +4061,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-kalam"
+   "was": "d8w3css-gfex-kalam",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-kalam-local",
@@ -3367,7 +4082,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-kalam"
+   "was": "d8w3css-gfin-kalam",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-lobster-two-google",
@@ -3386,7 +4105,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-lobster-two"
+   "was": "d8w3css-gfex-lobster-two",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-lobster-two-local",
@@ -3403,7 +4126,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-lobster-two"
+   "was": "d8w3css-gfin-lobster-two",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-patrick-hand-google",
@@ -3422,7 +4149,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-patrick-hand"
+   "was": "d8w3css-gfex-patrick-hand",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-patrick-hand-local",
@@ -3439,7 +4170,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-patrick-hand"
+   "was": "d8w3css-gfin-patrick-hand",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-prosto-one-google",
@@ -3458,7 +4193,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-prosto-one"
+   "was": "d8w3css-gfex-prosto-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-prosto-one-local",
@@ -3475,7 +4214,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-prosto-one"
+   "was": "d8w3css-gfin-prosto-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-righteous-google",
@@ -3494,7 +4237,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-righteous"
+   "was": "d8w3css-gfex-righteous",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-righteous-local",
@@ -3511,7 +4258,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-righteous"
+   "was": "d8w3css-gfin-righteous",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-staatliches-google",
@@ -3530,7 +4281,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-staatliches"
+   "was": "d8w3css-gfex-staatliches",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-staatliches-local",
@@ -3547,7 +4302,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-staatliches"
+   "was": "d8w3css-gfin-staatliches",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-yanone-kaffeesatz-google",
@@ -3566,7 +4325,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-yanone-kaffeesatz"
+   "was": "d8w3css-gfex-yanone-kaffeesatz",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-yanone-kaffeesatz-local",
@@ -3583,7 +4346,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfin-yanone-kaffeesatz"
+   "was": "d8w3css-gfin-yanone-kaffeesatz",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-metal-mania-google",
@@ -3606,7 +4373,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-metal-mania"
+   "was": "d8w3css-gfex-metal-mania",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-train-one-google",
@@ -3625,7 +4396,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-train-one"
+   "was": "d8w3css-gfex-train-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-barriecito-google",
@@ -3644,7 +4419,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-barriecito"
+   "was": "d8w3css-gfex-barriecito",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-sancreek-google",
@@ -3663,7 +4442,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-sancreek"
+   "was": "d8w3css-gfex-sancreek",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-new-rocker-google",
@@ -3682,7 +4465,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-new-rocker"
+   "was": "d8w3css-gfex-new-rocker",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-nosifer-google",
@@ -3701,7 +4488,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-nosifer"
+   "was": "d8w3css-gfex-nosifer",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-kumar-one-google",
@@ -3720,7 +4511,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-kumar-one"
+   "was": "d8w3css-gfex-kumar-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-londrina-outline-google",
@@ -3739,7 +4534,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-londrina-outline"
+   "was": "d8w3css-gfex-londrina-outline",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-trade-winds-google",
@@ -3758,7 +4557,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-trade-winds"
+   "was": "d8w3css-gfex-trade-winds",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-slackey-google",
@@ -3777,7 +4580,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-slackey"
+   "was": "d8w3css-gfex-slackey",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-frijole-google",
@@ -3796,7 +4603,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-frijole"
+   "was": "d8w3css-gfex-frijole",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-ruslan-display-google",
@@ -3815,7 +4626,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-ruslan-display"
+   "was": "d8w3css-gfex-ruslan-display",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-faster-one-google",
@@ -3834,7 +4649,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-faster-one"
+   "was": "d8w3css-gfex-faster-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-akronim-google",
@@ -3853,7 +4672,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-akronim"
+   "was": "d8w3css-gfex-akronim",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-finger-paint-google",
@@ -3872,7 +4695,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-finger-paint"
+   "was": "d8w3css-gfex-finger-paint",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-ceviche-one-google",
@@ -3891,7 +4718,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-ceviche-one"
+   "was": "d8w3css-gfex-ceviche-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-unifrakturmaguntia-google",
@@ -3910,7 +4741,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-unifrakturmaguntia"
+   "was": "d8w3css-gfex-unifrakturmaguntia",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-megrim-google",
@@ -3929,7 +4764,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-megrim"
+   "was": "d8w3css-gfex-megrim",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-bungee-shade-google",
@@ -3948,7 +4787,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-bungee-shade"
+   "was": "d8w3css-gfex-bungee-shade",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-irish-grover-google",
@@ -3967,7 +4810,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-irish-grover"
+   "was": "d8w3css-gfex-irish-grover",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-pirata-one-google",
@@ -3986,7 +4833,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-pirata-one"
+   "was": "d8w3css-gfex-pirata-one",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-rye-google",
@@ -4005,7 +4856,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-rye"
+   "was": "d8w3css-gfex-rye",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-creepster-google",
@@ -4024,7 +4879,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-creepster"
+   "was": "d8w3css-gfex-creepster",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-moo-lah-lah-google",
@@ -4043,7 +4902,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-moo-lah-lah"
+   "was": "d8w3css-gfex-moo-lah-lah",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "font-monoton-google",
@@ -4062,7 +4925,11 @@
      }
     ]
    },
-   "was": "d8w3css-gfex-monoton"
+   "was": "d8w3css-gfex-monoton",
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/base-w3css-base"
+   ]
   },
   {
    "id": "scheme-pure-monochrome",
@@ -4074,13 +4941,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-pure-monochrome.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes"
    ],
    "was": "w3css-default-theme"
@@ -4091,13 +4957,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-golden-amber.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4110,13 +4975,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-royal-blue.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4132,9 +4996,7 @@
     "theme": [
      {
       "path": "css/predefined/w3css-misty-blue-gray.css",
-      "options": {
-       "weight": -9
-      },
+      "options": {},
       "pre": [
        "# cspell:disable-next-line"
       ]
@@ -4142,6 +5004,7 @@
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4154,13 +5017,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-walnut-brown.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4173,13 +5035,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-bright-cyan.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4192,13 +5053,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-burnt-orange.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4211,13 +5071,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-plum-purple.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4230,13 +5089,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-meadow-green.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4249,13 +5107,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-ink-indigo.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4268,13 +5125,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-desert-khaki.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4287,13 +5143,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-sky-blue.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4306,13 +5161,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-spring-green.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4325,13 +5179,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-fresh-lime.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4344,13 +5197,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-tangerine-orange.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4363,13 +5215,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-rose-pink.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4382,13 +5233,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-grape-purple.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4401,13 +5251,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-cherry-red.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4420,13 +5269,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-lagoon-teal.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4439,13 +5287,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-sun-yellow.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4458,13 +5305,12 @@
     "theme": [
      {
       "path": "css/predefined/w3css-jet-black.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4480,9 +5326,7 @@
     "theme": [
      {
       "path": "css/predefined/w3css-charcoal-gray.css",
-      "options": {
-       "weight": -9
-      },
+      "options": {},
       "pre": [
        "# cspell:disable-next-line"
       ]
@@ -4490,6 +5334,7 @@
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4505,9 +5350,7 @@
     "theme": [
      {
       "path": "css/predefined/w3css-silver-gray.css",
-      "options": {
-       "weight": -9
-      },
+      "options": {},
       "pre": [
        "# cspell:disable-next-line"
       ]
@@ -4515,6 +5358,7 @@
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-palette"
    ],
@@ -4531,14 +5375,14 @@
     "theme": [
      {
       "path": "css/predefined/w3css-custom.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/base-layers",
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-custom",
    "stored": "w3-theme-custom"
@@ -4549,15 +5393,15 @@
     "theme": [
      {
       "path": "css/predefined/w3css-quiet-slate.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-custom-paint",
-    "drupal8_w3css_theme/scheme-keyframes"
+    "drupal8_w3css_theme/scheme-keyframes",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00000",
    "stored": "w3-theme-00000"
@@ -4568,16 +5412,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-harbor-steel.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-custom-shared",
     "drupal8_w3css_theme/scheme-custom-paint",
-    "drupal8_w3css_theme/scheme-keyframes"
+    "drupal8_w3css_theme/scheme-keyframes",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00001",
    "stored": "w3-theme-00001"
@@ -4588,16 +5432,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-ocean-blue.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00002",
    "stored": "w3-theme-00002"
@@ -4608,16 +5452,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-forest-green.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00003",
    "stored": "w3-theme-00003"
@@ -4628,16 +5472,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-orchid-purple.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00004",
    "stored": "w3-theme-00004"
@@ -4648,16 +5492,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-copper-brown.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00005",
    "stored": "w3-theme-00005"
@@ -4668,16 +5512,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-crimson-red.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00006",
    "stored": "w3-theme-00006"
@@ -4688,16 +5532,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-indigo-ink.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00007",
    "stored": "w3-theme-00007"
@@ -4708,16 +5552,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-indigo-lagoon.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00008",
    "stored": "w3-theme-00008"
@@ -4728,16 +5572,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-deep-cyan.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00009",
    "stored": "w3-theme-00009"
@@ -4748,16 +5592,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-lime-grass.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00010",
    "stored": "w3-theme-00010"
@@ -4768,16 +5612,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-espresso-brown.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00011",
    "stored": "w3-theme-00011"
@@ -4788,16 +5632,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-navy-ruby.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00012",
    "stored": "w3-theme-00012"
@@ -4808,16 +5652,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-cadet-blue.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00013",
    "stored": "w3-theme-00013"
@@ -4828,16 +5672,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-harbor-blue.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00014",
    "stored": "w3-theme-00014"
@@ -4848,16 +5692,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-cadet-steel.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00015",
    "stored": "w3-theme-00015"
@@ -4868,16 +5712,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-slate-amber.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00016",
    "stored": "w3-theme-00016"
@@ -4888,16 +5732,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-midnight-ember.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00017",
    "stored": "w3-theme-00017"
@@ -4908,16 +5752,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-dark-graphite.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00018",
    "stored": "w3-theme-00018"
@@ -4928,16 +5772,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-dark-moss.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00019",
    "stored": "w3-theme-00019"
@@ -4948,16 +5792,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-dark-ocean.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00020",
    "stored": "w3-theme-00020"
@@ -4968,16 +5812,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-dark-violet.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00021",
    "stored": "w3-theme-00021"
@@ -4988,16 +5832,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-dark-ruby.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00022",
    "stored": "w3-theme-00022"
@@ -5008,16 +5852,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-dark-rose.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00023",
    "stored": "w3-theme-00023"
@@ -5028,16 +5872,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-dark-emerald.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00024",
    "stored": "w3-theme-00024"
@@ -5048,16 +5892,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-dark-lavender.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00025",
    "stored": "w3-theme-00025"
@@ -5068,16 +5912,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-dark-gold.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00026",
    "stored": "w3-theme-00026"
@@ -5088,16 +5932,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-dark-sky.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00027",
    "stored": "w3-theme-00027"
@@ -5108,16 +5952,16 @@
     "theme": [
      {
       "path": "css/predefined/w3css-teal-coral.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
     "drupal8_w3css_theme/scheme-custom-shared",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00028",
    "stored": "w3-theme-00028"
@@ -5128,15 +5972,15 @@
     "theme": [
      {
       "path": "css/predefined/w3css-photo-backdrop.css",
-      "options": {
-       "weight": -9
-      }
+      "options": {}
      }
     ]
    },
    "dependencies": [
+    "drupal8_w3css_theme/base-layers",
     "drupal8_w3css_theme/scheme-keyframes",
-    "drupal8_w3css_theme/scheme-custom-paint"
+    "drupal8_w3css_theme/scheme-custom-paint",
+    "drupal8_w3css_theme/utility-animate-border"
    ],
    "was": "w3-css-theme-00029",
    "stored": "w3-theme-00029"
@@ -5147,27 +5991,19 @@
     "theme": [
      {
       "path": "css/admin/w3css-settings-form.css",
-      "options": {
-       "weight": 200
-      }
+      "options": {}
      },
      {
       "path": "css/admin/w3css-settings-swatches.css",
-      "options": {
-       "weight": 201
-      }
+      "options": {}
      },
      {
       "path": "css/admin/w3css-settings-schemes.css",
-      "options": {
-       "weight": 202
-      }
+      "options": {}
      },
      {
       "path": "css/admin/w3css-settings-search.css",
-      "options": {
-       "weight": 203
-      }
+      "options": {}
      }
     ]
    },
@@ -5202,14 +6038,15 @@
     "theme": [
      {
       "path": "css/predefined/w3css-scheme-keyframes.css",
-      "options": {
-       "weight": -10
-      }
+      "options": {}
      }
     ]
    },
    "was": "w3-css-theme-shared-keyframes",
-   "alias": false
+   "alias": false,
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "scheme-palette",
@@ -5217,14 +6054,15 @@
     "theme": [
      {
       "path": "css/predefined/w3css-scheme-palette.css",
-      "options": {
-       "weight": -10
-      }
+      "options": {}
      }
     ]
    },
    "was": "w3-css-theme-shared-palette",
-   "alias": false
+   "alias": false,
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "scheme-custom-shared",
@@ -5232,14 +6070,15 @@
     "theme": [
      {
       "path": "css/predefined/w3css-scheme-custom.css",
-      "options": {
-       "weight": -10
-      }
+      "options": {}
      }
     ]
    },
    "was": "w3-css-theme-shared-custom",
-   "alias": false
+   "alias": false,
+   "dependencies": [
+    "drupal8_w3css_theme/base-layers"
+   ]
   },
   {
    "id": "scheme-custom-paint",
@@ -5247,9 +6086,7 @@
     "theme": [
      {
       "path": "css/predefined/w3css-scheme-custom-paint.css",
-      "options": {
-       "weight": -10
-      }
+      "options": {}
      }
     ]
    },

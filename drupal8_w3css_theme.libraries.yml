@@ -4,7 +4,7 @@
 base-layers:
   css:
     base:
-      css/base/w3css-layers.css: { weight: -1000 }
+      css/base/w3css-layers.css: { }
 
 base-drupal:
   remote: https://www.w3schools.com/w3css/
@@ -15,263 +15,379 @@ base-drupal:
     gpl-compatible: true
   css:
     base:
-      css/base/w3css-drupal.css: { weight: -11 }
+      css/base/w3css-drupal.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 utility-extended-classes:
   css:
     base:
-      css/utilities/w3css-extended-classes.css: { weight: -10 }
+      css/utilities/w3css-extended-classes.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-drupal
 
 utility-color-camouflage:
   css:
     base:
       css/utilities/w3css-color-camouflage.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/utility-extended-classes
 
 utility-color-european-signal:
   css:
     base:
       css/utilities/w3css-color-european-signal.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/utility-extended-classes
 
 utility-color-fashion:
   css:
     base:
       css/utilities/w3css-color-fashion.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/utility-extended-classes
 
 utility-color-flat-ui:
   css:
     base:
       css/utilities/w3css-color-flat-ui.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/utility-extended-classes
 
 utility-color-food:
   css:
     base:
       css/utilities/w3css-color-food.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/utility-extended-classes
 
 utility-color-ios:
   css:
     base:
       css/utilities/w3css-color-ios.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/utility-extended-classes
 
 utility-color-metro-ui:
   css:
     base:
       css/utilities/w3css-color-metro-ui.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/utility-extended-classes
 
 utility-color-us-highway:
   css:
     base:
       css/utilities/w3css-color-us-highway.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/utility-extended-classes
 
 utility-color-us-safety:
   css:
     base:
       css/utilities/w3css-color-us-safety.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/utility-extended-classes
 
 utility-color-vivid:
   css:
     base:
       css/utilities/w3css-color-vivid.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/utility-extended-classes
 
 utility-color-win8:
   css:
     base:
       css/utilities/w3css-color-win8.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/utility-extended-classes
 
 # Theme CSS.
 
 base-w3css-base:
   css:
     base:
-      css/base/w3css-base.css: { weight: -9 }
+      css/base/w3css-base.css: { }
+  dependencies:
+    - drupal8_w3css_theme/utility-extended-classes
 
 layout-page:
   css:
     layout:
-      css/layout/w3css-page.css: { weight: -8 }
+      css/layout/w3css-page.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 layout-page-width:
   css:
     layout:
-      css/layout/w3css-page-width.css: { weight: -7 }
-      css/base/w3css-host-overrides.css: { weight: -6 }
+      css/layout/w3css-page-width.css: { }
+      css/base/w3css-host-overrides.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/layout-page
 
 component-status-messages:
   css:
     component:
       css/components/w3css-status-messages.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-form-element:
   css:
     component:
       css/components/w3css-form-element.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-media:
   css:
     component:
       css/components/w3css-media.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-breadcrumb:
   css:
     component:
       css/components/w3css-breadcrumb.css: { }
       css/components/w3css-skip-link.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-local-tasks:
   css:
     component:
       css/components/w3css-local-tasks.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-maintenance-page:
   css:
     component:
       css/components/w3css-maintenance-page.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-system-admin:
   css:
     component:
       css/components/w3css-system-admin.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-table:
   css:
     component:
       css/components/w3css-table.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-menu:
   css:
     component:
       css/components/w3css-menu.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-menu-responsive-v:
   css:
     component:
       css/components/w3css-menu-responsive-v.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-site-branding:
   css:
     component:
       css/components/w3css-site-branding.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 # Pending split: css/components/user-login.css is cut into component files in a later step.
 component-user-login:
   css:
     component:
       css/components/user-login.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-footer-menu:
   css:
     component:
       css/components/w3css-footer-menu.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-node:
   css:
     component:
       css/components/w3css-node.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-page-title:
   css:
     component:
       css/components/w3css-page-title.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-search-result:
   css:
     component:
       css/components/w3css-search-result.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-search-block-form:
   css:
     component:
       css/components/w3css-search-block-form.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-pager:
   css:
     component:
       css/components/w3css-pager.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-comment:
   css:
     component:
       css/components/w3css-comment.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-views-view:
   css:
     component:
       css/components/w3css-views-view.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-layout-builder:
   css:
     component:
       css/components/w3css-layout-builder.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-webform:
   css:
     component:
       css/components/w3css-webform.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 # Pending split: css/components/node-form.css is cut into component files in a later step.
 component-node-form:
   css:
     component:
       css/components/node-form.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-menu-sitemap:
   css:
     component:
       css/components/w3css-menu-sitemap.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-contact-form:
   css:
     component:
       css/components/w3css-contact-form.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-ckeditor:
   css:
     component:
       css/components/w3css-ckeditor.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-image:
   css:
     theme:
-      css/components/w3css-image.css: { weight: -10 }
+      css/components/w3css-image.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 # Pending split: css/theme/min-width-993.css is cut into component files in a later step.
 theme-min-width-993:
   css:
     theme:
-      css/theme/min-width-993.css: { weight: -10 }
+      css/theme/min-width-993.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 # Pending split: css/theme/max-width-992.css is cut into component files in a later step.
 theme-max-width-992:
   css:
     theme:
-      css/theme/max-width-992.css: { weight: -10 }
+      css/theme/max-width-992.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 # Pending split: css/theme/max-min-width-992-601.css is cut into component files in a later step.
 theme-max-min-width-992-601:
   css:
     theme:
-      css/theme/max-min-width-992-601.css: { weight: -10 }
+      css/theme/max-min-width-992-601.css: { }
 
 # Pending split: css/theme/max-width-767.css is cut into component files in a later step.
 theme-max-width-767:
   css:
     theme:
-      css/theme/max-width-767.css: { weight: -10 }
+      css/theme/max-width-767.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 # Pending split: css/theme/max-width-600.css is cut into component files in a later step.
 theme-max-width-600:
   css:
     theme:
-      css/theme/max-width-600.css: { weight: -10 }
+      css/theme/max-width-600.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 utility-animate-border:
   css:
     theme:
-      css/utilities/w3css-animate-border.css: { weight: -10 }
+      css/utilities/w3css-animate-border.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 component-site-branding-animation:
   css:
     theme:
-      css/components/w3css-site-branding-animation.css: { weight: 10 }
+      css/components/w3css-site-branding-animation.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/component-image
+    - drupal8_w3css_theme/theme-max-width-600
+    - drupal8_w3css_theme/theme-max-width-767
+    - drupal8_w3css_theme/theme-max-width-992
+    - drupal8_w3css_theme/theme-min-width-993
+    - drupal8_w3css_theme/utility-animate-border
 
 # Pending split: js/custom.js is cut into component files in a later step.
 base-custom-js:
@@ -297,6 +413,9 @@ layout-user-login:
   css:
     layout:
       css/layout/w3css-user-login.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/layout-page-width
 
 # use when node edit.
 
@@ -304,6 +423,9 @@ layout-node-edit-form:
   css:
     layout:
       css/layout/w3css-node-edit-form.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/layout-page-width
 
 # change the icon media size.
 
@@ -311,11 +433,25 @@ component-social-media-size-m:
   css:
     theme:
       css/components/w3css-social-media-size-m.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/component-image
+    - drupal8_w3css_theme/theme-max-width-600
+    - drupal8_w3css_theme/theme-max-width-767
+    - drupal8_w3css_theme/theme-max-width-992
+    - drupal8_w3css_theme/theme-min-width-993
 
 component-social-media-size-l:
   css:
     theme:
       css/components/w3css-social-media-size-l.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/component-image
+    - drupal8_w3css_theme/theme-max-width-600
+    - drupal8_w3css_theme/theme-max-width-767
+    - drupal8_w3css_theme/theme-max-width-992
+    - drupal8_w3css_theme/theme-min-width-993
 
 # Font Awesome.
 
@@ -366,549 +502,849 @@ font-alegreya-sans-google:
     base:
       'https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;0,800;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-alegreya-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-alegreya-sans-local:
   css:
     base:
       fonts/w3css-font-alegreya-sans-local.css: { }
       fonts/w3css-font-alegreya-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-alegreya-sans-sc-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Alegreya+Sans+SC:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-alegreya-sans-sc-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-alegreya-sans-sc-local:
   css:
     base:
       fonts/w3css-font-alegreya-sans-sc-local.css: { }
       fonts/w3css-font-alegreya-sans-sc-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-lato-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-lato-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-lato-local:
   css:
     base:
       fonts/w3css-font-lato-local.css: { }
       fonts/w3css-font-lato-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-montserrat-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-montserrat-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-montserrat-local:
   css:
     base:
       fonts/w3css-font-montserrat-local.css: { }
       fonts/w3css-font-montserrat-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-nunito-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-nunito-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-nunito-local:
   css:
     base:
       fonts/w3css-font-nunito-local.css: { }
       fonts/w3css-font-nunito-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-kavivanar-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Kavivanar&display=swap': { type: external, minified: true }
       fonts/w3css-font-kavivanar-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-kavivanar-local:
   css:
     base:
       fonts/w3css-font-kavivanar-local.css: { }
       fonts/w3css-font-kavivanar-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-open-sans-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;0,800;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-open-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-open-sans-local:
   css:
     base:
       fonts/w3css-font-open-sans-local.css: { }
       fonts/w3css-font-open-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-oswald-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap': { type: external, minified: true }
       fonts/w3css-font-oswald-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-oswald-local:
   css:
     base:
       fonts/w3css-font-oswald-local.css: { }
       fonts/w3css-font-oswald-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-playfair-display-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-playfair-display-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-playfair-display-local:
   css:
     base:
       fonts/w3css-font-playfair-display-local.css: { }
       fonts/w3css-font-playfair-display-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-roboto-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-roboto-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-roboto-local:
   css:
     base:
       fonts/w3css-font-roboto-local.css: { }
       fonts/w3css-font-roboto-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-roboto-condensed-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-roboto-condensed-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-roboto-condensed-local:
   css:
     base:
       fonts/w3css-font-roboto-condensed-local.css: { }
       fonts/w3css-font-roboto-condensed-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-roboto-mono-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-roboto-mono-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-roboto-mono-local:
   css:
     base:
       fonts/w3css-font-roboto-mono-local.css: { }
       fonts/w3css-font-roboto-mono-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-source-sans-3-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Source+Sans+Pro&display=swap': { type: external, minified: true }
       fonts/w3css-font-source-sans-3-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-source-sans-3-local:
   css:
     base:
       fonts/w3css-font-source-sans-3-local.css: { }
       fonts/w3css-font-source-sans-3-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-domine-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Domine:wght@400;700&display=swap': { type: external, minified: true }
       fonts/w3css-font-domine-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-domine-local:
   css:
     base:
       fonts/w3css-font-domine-local.css: { }
       fonts/w3css-font-domine-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-glegoo-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Glegoo:wght@400;700&display=swap': { type: external, minified: true }
       fonts/w3css-font-glegoo-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-glegoo-local:
   css:
     base:
       fonts/w3css-font-glegoo-local.css: { }
       fonts/w3css-font-glegoo-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-amita-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Amita&display=swap': { type: external, minified: true }
       fonts/w3css-font-amita-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-amita-local:
   css:
     base:
       fonts/w3css-font-amita-local.css: { }
       fonts/w3css-font-amita-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-oranienbaum-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Oranienbaum&display=swap': { type: external, minified: true }
       fonts/w3css-font-oranienbaum-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-oranienbaum-local:
   css:
     base:
       fonts/w3css-font-oranienbaum-local.css: { }
       fonts/w3css-font-oranienbaum-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-abel-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Abel&display=swap': { type: external, minified: true }
       fonts/w3css-font-abel-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-abel-local:
   css:
     base:
       fonts/w3css-font-abel-local.css: { }
       fonts/w3css-font-abel-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-archivo-narrow-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-archivo-narrow-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-archivo-narrow-local:
   css:
     base:
       fonts/w3css-font-archivo-narrow-local.css: { }
       fonts/w3css-font-archivo-narrow-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-arimo-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-arimo-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-arimo-local:
   css:
     base:
       fonts/w3css-font-arimo-local.css: { }
       fonts/w3css-font-arimo-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-arvo-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-arvo-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-arvo-local:
   css:
     base:
       fonts/w3css-font-arvo-local.css: { }
       fonts/w3css-font-arvo-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-barlow-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-barlow-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-barlow-local:
   css:
     base:
       fonts/w3css-font-barlow-local.css: { }
       fonts/w3css-font-barlow-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-barlow-semi-condensed-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-barlow-semi-condensed-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-barlow-semi-condensed-local:
   css:
     base:
       fonts/w3css-font-barlow-semi-condensed-local.css: { }
       fonts/w3css-font-barlow-semi-condensed-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-bitter-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-bitter-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-bitter-local:
   css:
     base:
       fonts/w3css-font-bitter-local.css: { }
       fonts/w3css-font-bitter-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-cairo-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap': { type: external, minified: true }
       fonts/w3css-font-cairo-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-cairo-local:
   css:
     base:
       fonts/w3css-font-cairo-local.css: { }
       fonts/w3css-font-cairo-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-comfortaa-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap': { type: external, minified: true }
       fonts/w3css-font-comfortaa-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-comfortaa-local:
   css:
     base:
       fonts/w3css-font-comfortaa-local.css: { }
       fonts/w3css-font-comfortaa-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-courgette-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Courgette&display=swap': { type: external, minified: true }
       fonts/w3css-font-courgette-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-courgette-local:
   css:
     base:
       fonts/w3css-font-courgette-local.css: { }
       fonts/w3css-font-courgette-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-dosis-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Dosis:wght@400;700&display=swap': { type: external, minified: true }
       fonts/w3css-font-dosis-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-dosis-local:
   css:
     base:
       fonts/w3css-font-dosis-local.css: { }
       fonts/w3css-font-dosis-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-exo-2-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-exo-2-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-exo-2-local:
   css:
     base:
       fonts/w3css-font-exo-2-local.css: { }
       fonts/w3css-font-exo-2-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-fira-sans-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-fira-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-fira-sans-local:
   css:
     base:
       fonts/w3css-font-fira-sans-local.css: { }
       fonts/w3css-font-fira-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-hind-siliguri-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap': { type: external, minified: true }
       fonts/w3css-font-hind-siliguri-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-hind-siliguri-local:
   css:
     base:
       fonts/w3css-font-hind-siliguri-local.css: { }
       fonts/w3css-font-hind-siliguri-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-ibm-plex-sans-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-ibm-plex-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-ibm-plex-sans-local:
   css:
     base:
       fonts/w3css-font-ibm-plex-sans-local.css: { }
       fonts/w3css-font-ibm-plex-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-inconsolata-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&display=swap': { type: external, minified: true }
       fonts/w3css-font-inconsolata-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-inconsolata-local:
   css:
     base:
       fonts/w3css-font-inconsolata-local.css: { }
       fonts/w3css-font-inconsolata-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-josefin-sans-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-josefin-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-josefin-sans-local:
   css:
     base:
       fonts/w3css-font-josefin-sans-local.css: { }
       fonts/w3css-font-josefin-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-kanit-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-kanit-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-kanit-local:
   css:
     base:
       fonts/w3css-font-kanit-local.css: { }
       fonts/w3css-font-kanit-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-libre-baskerville-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-libre-baskerville-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-libre-baskerville-local:
   css:
     base:
       fonts/w3css-font-libre-baskerville-local.css: { }
       fonts/w3css-font-libre-baskerville-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-lora-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-lora-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-lora-local:
   css:
     base:
       fonts/w3css-font-lora-local.css: { }
       fonts/w3css-font-lora-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-merienda-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Merienda:wght@400;700&display=swap': { type: external, minified: true }
       fonts/w3css-font-merienda-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-merienda-local:
   css:
     base:
       fonts/w3css-font-merienda-local.css: { }
       fonts/w3css-font-merienda-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-merriweather-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-merriweather-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-merriweather-local:
   css:
     base:
       fonts/w3css-font-merriweather-local.css: { }
       fonts/w3css-font-merriweather-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-mukta-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Mukta:wght@400;700&display=swap': { type: external, minified: true }
       fonts/w3css-font-mukta-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-mukta-local:
   css:
     base:
       fonts/w3css-font-mukta-local.css: { }
       fonts/w3css-font-mukta-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-oxygen-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Oxygen:wght@400;700&display=swap': { type: external, minified: true }
       fonts/w3css-font-oxygen-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-oxygen-local:
   css:
     base:
       fonts/w3css-font-oxygen-local.css: { }
       fonts/w3css-font-oxygen-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-poppins-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-poppins-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-poppins-local:
   css:
     base:
       fonts/w3css-font-poppins-local.css: { }
       fonts/w3css-font-poppins-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-prompt-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-prompt-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-prompt-local:
   css:
     base:
       fonts/w3css-font-prompt-local.css: { }
       fonts/w3css-font-prompt-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-pt-serif-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-pt-serif-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-pt-serif-local:
   css:
     base:
       fonts/w3css-font-pt-serif-local.css: { }
       fonts/w3css-font-pt-serif-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-quicksand-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap': { type: external, minified: true }
       fonts/w3css-font-quicksand-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-quicksand-local:
   css:
     base:
       fonts/w3css-font-quicksand-local.css: { }
       fonts/w3css-font-quicksand-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-raleway-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-raleway-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-raleway-local:
   css:
     base:
       fonts/w3css-font-raleway-local.css: { }
       fonts/w3css-font-raleway-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-spline-sans-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;700&display=swap': { type: external, minified: true }
       fonts/w3css-font-spline-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-spline-sans-local:
   css:
     base:
       fonts/w3css-font-spline-sans-local.css: { }
       fonts/w3css-font-spline-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-titillium-web-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-titillium-web-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-titillium-web-local:
   css:
     base:
       fonts/w3css-font-titillium-web-local.css: { }
       fonts/w3css-font-titillium-web-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-ubuntu-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,700;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-ubuntu-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-ubuntu-local:
   css:
     base:
       fonts/w3css-font-ubuntu-local.css: { }
       fonts/w3css-font-ubuntu-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-work-sans-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,700;0,800;0,900;1,400&display=swap': { type: external, minified: true }
       fonts/w3css-font-work-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-work-sans-local:
   css:
     base:
       fonts/w3css-font-work-sans-local.css: { }
       fonts/w3css-font-work-sans-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 # Google fonts - Heading.
 
@@ -917,286 +1353,442 @@ font-abril-fatface-google:
     base:
       'https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap': { type: external, minified: true }
       fonts/w3css-font-abril-fatface-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-abril-fatface-local:
   css:
     base:
       fonts/w3css-font-abril-fatface-local.css: { }
       fonts/w3css-font-abril-fatface-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-aladin-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Aladin&display=swap': { type: external, minified: true }
       fonts/w3css-font-aladin-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-aladin-local:
   css:
     base:
       fonts/w3css-font-aladin-local.css: { }
       fonts/w3css-font-aladin-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-anton-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Anton&display=swap': { type: external, minified: true }
       fonts/w3css-font-anton-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-anton-local:
   css:
     base:
       fonts/w3css-font-anton-local.css: { }
       fonts/w3css-font-anton-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-archivo-black-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap': { type: external, minified: true }
       fonts/w3css-font-archivo-black-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-archivo-black-local:
   css:
     base:
       fonts/w3css-font-archivo-black-local.css: { }
       fonts/w3css-font-archivo-black-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-bebas-neue-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap': { type: external, minified: true }
       fonts/w3css-font-bebas-neue-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-bebas-neue-local:
   css:
     base:
       fonts/w3css-font-bebas-neue-local.css: { }
       fonts/w3css-font-bebas-neue-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-big-shoulders-stencil-display-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700&display=swap': { type: external, minified: true }
       fonts/w3css-font-big-shoulders-stencil-display-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-big-shoulders-stencil-display-local:
   css:
     base:
       fonts/w3css-font-big-shoulders-stencil-display-local.css: { }
       fonts/w3css-font-big-shoulders-stencil-display-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-big-shoulders-stencil-text-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Text:wght@700&display=swap': { type: external, minified: true }
       fonts/w3css-font-big-shoulders-stencil-text-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-big-shoulders-stencil-text-local:
   css:
     base:
       fonts/w3css-font-big-shoulders-stencil-text-local.css: { }
       fonts/w3css-font-big-shoulders-stencil-text-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-black-ops-one-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap': { type: external, minified: true }
       fonts/w3css-font-black-ops-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-black-ops-one-local:
   css:
     base:
       fonts/w3css-font-black-ops-one-local.css: { }
       fonts/w3css-font-black-ops-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-bree-serif-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap': { type: external, minified: true }
       fonts/w3css-font-bree-serif-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-bree-serif-local:
   css:
     base:
       fonts/w3css-font-bree-serif-local.css: { }
       fonts/w3css-font-bree-serif-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-cinzel-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Cinzel&display=swap': { type: external, minified: true }
       fonts/w3css-font-cinzel-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-cinzel-local:
   css:
     base:
       fonts/w3css-font-cinzel-local.css: { }
       fonts/w3css-font-cinzel-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-dancing-script-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap': { type: external, minified: true }
       fonts/w3css-font-dancing-script-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-dancing-script-local:
   css:
     base:
       fonts/w3css-font-dancing-script-local.css: { }
       fonts/w3css-font-dancing-script-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-dm-serif-display-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap': { type: external, minified: true }
       fonts/w3css-font-dm-serif-display-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-dm-serif-display-local:
   css:
     base:
       fonts/w3css-font-dm-serif-display-local.css: { }
       fonts/w3css-font-dm-serif-display-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-doppio-one-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Doppio+One&display=swap': { type: external, minified: true }
       fonts/w3css-font-doppio-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-doppio-one-local:
   css:
     base:
       fonts/w3css-font-doppio-one-local.css: { }
       fonts/w3css-font-doppio-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-fjalla-one-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap': { type: external, minified: true }
       fonts/w3css-font-fjalla-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-fjalla-one-local:
   css:
     base:
       fonts/w3css-font-fjalla-one-local.css: { }
       fonts/w3css-font-fjalla-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-francois-one-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Francois+One&display=swap': { type: external, minified: true }
       fonts/w3css-font-francois-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-francois-one-local:
   css:
     base:
       fonts/w3css-font-francois-one-local.css: { }
       fonts/w3css-font-francois-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-fredericka-the-great-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Fredericka+the+Great&display=swap': { type: external, minified: true }
       fonts/w3css-font-fredericka-the-great-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-fredericka-the-great-local:
   css:
     base:
       fonts/w3css-font-fredericka-the-great-local.css: { }
       fonts/w3css-font-fredericka-the-great-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-fredoka-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap': { type: external, minified: true }
       fonts/w3css-font-fredoka-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-fredoka-local:
   css:
     base:
       fonts/w3css-font-fredoka-local.css: { }
       fonts/w3css-font-fredoka-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-hammersmith-one-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Hammersmith+One&display=swap': { type: external, minified: true }
       fonts/w3css-font-hammersmith-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-hammersmith-one-local:
   css:
     base:
       fonts/w3css-font-hammersmith-one-local.css: { }
       fonts/w3css-font-hammersmith-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-indie-flower-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap': { type: external, minified: true }
       fonts/w3css-font-indie-flower-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-indie-flower-local:
   css:
     base:
       fonts/w3css-font-indie-flower-local.css: { }
       fonts/w3css-font-indie-flower-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-kalam-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Kalam:wght@700&display=swap': { type: external, minified: true }
       fonts/w3css-font-kalam-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-kalam-local:
   css:
     base:
       fonts/w3css-font-kalam-local.css: { }
       fonts/w3css-font-kalam-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-lobster-two-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&display=swap': { type: external, minified: true }
       fonts/w3css-font-lobster-two-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-lobster-two-local:
   css:
     base:
       fonts/w3css-font-lobster-two-local.css: { }
       fonts/w3css-font-lobster-two-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-patrick-hand-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap': { type: external, minified: true }
       fonts/w3css-font-patrick-hand-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-patrick-hand-local:
   css:
     base:
       fonts/w3css-font-patrick-hand-local.css: { }
       fonts/w3css-font-patrick-hand-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-prosto-one-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Prosto+One&display=swap': { type: external, minified: true }
       fonts/w3css-font-prosto-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-prosto-one-local:
   css:
     base:
       fonts/w3css-font-prosto-one-local.css: { }
       fonts/w3css-font-prosto-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-righteous-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Righteous&display=swap': { type: external, minified: true }
       fonts/w3css-font-righteous-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-righteous-local:
   css:
     base:
       fonts/w3css-font-righteous-local.css: { }
       fonts/w3css-font-righteous-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-staatliches-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Staatliches&display=swap': { type: external, minified: true }
       fonts/w3css-font-staatliches-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-staatliches-local:
   css:
     base:
       fonts/w3css-font-staatliches-local.css: { }
       fonts/w3css-font-staatliches-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-yanone-kaffeesatz-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Yanone+Kaffeesatz:wght@700&display=swap': { type: external, minified: true }
       fonts/w3css-font-yanone-kaffeesatz-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 font-yanone-kaffeesatz-local:
   css:
     base:
       fonts/w3css-font-yanone-kaffeesatz-local.css: { }
       fonts/w3css-font-yanone-kaffeesatz-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 # Google fonts - Special Fonts.
 
@@ -1205,173 +1797,251 @@ font-metal-mania-google:
     base:
       'https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap': { type: external, minified: true }
       fonts/w3css-font-metal-mania-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-train-one-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Train+One&display=swap': { type: external, minified: true }
       fonts/w3css-font-train-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-barriecito-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Barriecito&display=swap': { type: external, minified: true }
       fonts/w3css-font-barriecito-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-sancreek-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Sancreek&display=swap': { type: external, minified: true }
       fonts/w3css-font-sancreek-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-new-rocker-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=New+Rocker&display=swap': { type: external, minified: true }
       fonts/w3css-font-new-rocker-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-nosifer-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Nosifer&display=swap': { type: external, minified: true }
       fonts/w3css-font-nosifer-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-kumar-one-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Kumar+One&display=swap': { type: external, minified: true }
       fonts/w3css-font-kumar-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-londrina-outline-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Londrina+Outline&display=swap': { type: external, minified: true }
       fonts/w3css-font-londrina-outline-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-trade-winds-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Trade+Winds&display=swap': { type: external, minified: true }
       fonts/w3css-font-trade-winds-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-slackey-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Slackey&display=swap': { type: external, minified: true }
       fonts/w3css-font-slackey-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-frijole-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Frijole&display=swap': { type: external, minified: true }
       fonts/w3css-font-frijole-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-ruslan-display-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Ruslan+Display&display=swap': { type: external, minified: true }
       fonts/w3css-font-ruslan-display-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-faster-one-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Faster+One&display=swap': { type: external, minified: true }
       fonts/w3css-font-faster-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-akronim-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Akronim&display=swap': { type: external, minified: true }
       fonts/w3css-font-akronim-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-finger-paint-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Finger+Paint&display=swap': { type: external, minified: true }
       fonts/w3css-font-finger-paint-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-ceviche-one-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Ceviche+One&display=swap': { type: external, minified: true }
       fonts/w3css-font-ceviche-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-unifrakturmaguntia-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap': { type: external, minified: true }
       fonts/w3css-font-unifrakturmaguntia-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-megrim-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Megrim&display=swap': { type: external, minified: true }
       fonts/w3css-font-megrim-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-bungee-shade-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Bungee+Shade&display=swap': { type: external, minified: true }
       fonts/w3css-font-bungee-shade-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-irish-grover-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Irish+Grover&display=swap': { type: external, minified: true }
       fonts/w3css-font-irish-grover-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-pirata-one-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Pirata+One&display=swap': { type: external, minified: true }
       fonts/w3css-font-pirata-one-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-rye-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Rye&display=swap': { type: external, minified: true }
       fonts/w3css-font-rye-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-creepster-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Creepster&display=swap': { type: external, minified: true }
       fonts/w3css-font-creepster-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-moo-lah-lah-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Moo+Lah+Lah&display=swap': { type: external, minified: true }
       fonts/w3css-font-moo-lah-lah-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 font-monoton-google:
   css:
     base:
       'https://fonts.googleapis.com/css2?family=Monoton&display=swap': { type: external, minified: true }
       fonts/w3css-font-monoton-google.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
+    - drupal8_w3css_theme/base-w3css-base
 
 # Predefined themes.
 
 scheme-pure-monochrome:
   css:
     theme:
-      css/predefined/w3css-pure-monochrome.css: { weight: -9 }
+      css/predefined/w3css-pure-monochrome.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
 
 scheme-golden-amber:
   css:
     theme:
-      css/predefined/w3css-golden-amber.css: { weight: -9 }
+      css/predefined/w3css-golden-amber.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-royal-blue:
   css:
     theme:
-      css/predefined/w3css-royal-blue.css: { weight: -9 }
+      css/predefined/w3css-royal-blue.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
@@ -1380,144 +2050,162 @@ scheme-misty-blue-gray:
   css:
     theme:
       # cspell:disable-next-line
-      css/predefined/w3css-misty-blue-gray.css: { weight: -9 }
+      css/predefined/w3css-misty-blue-gray.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-walnut-brown:
   css:
     theme:
-      css/predefined/w3css-walnut-brown.css: { weight: -9 }
+      css/predefined/w3css-walnut-brown.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-bright-cyan:
   css:
     theme:
-      css/predefined/w3css-bright-cyan.css: { weight: -9 }
+      css/predefined/w3css-bright-cyan.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-burnt-orange:
   css:
     theme:
-      css/predefined/w3css-burnt-orange.css: { weight: -9 }
+      css/predefined/w3css-burnt-orange.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-plum-purple:
   css:
     theme:
-      css/predefined/w3css-plum-purple.css: { weight: -9 }
+      css/predefined/w3css-plum-purple.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-meadow-green:
   css:
     theme:
-      css/predefined/w3css-meadow-green.css: { weight: -9 }
+      css/predefined/w3css-meadow-green.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-ink-indigo:
   css:
     theme:
-      css/predefined/w3css-ink-indigo.css: { weight: -9 }
+      css/predefined/w3css-ink-indigo.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-desert-khaki:
   css:
     theme:
-      css/predefined/w3css-desert-khaki.css: { weight: -9 }
+      css/predefined/w3css-desert-khaki.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-sky-blue:
   css:
     theme:
-      css/predefined/w3css-sky-blue.css: { weight: -9 }
+      css/predefined/w3css-sky-blue.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-spring-green:
   css:
     theme:
-      css/predefined/w3css-spring-green.css: { weight: -9 }
+      css/predefined/w3css-spring-green.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-fresh-lime:
   css:
     theme:
-      css/predefined/w3css-fresh-lime.css: { weight: -9 }
+      css/predefined/w3css-fresh-lime.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-tangerine-orange:
   css:
     theme:
-      css/predefined/w3css-tangerine-orange.css: { weight: -9 }
+      css/predefined/w3css-tangerine-orange.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-rose-pink:
   css:
     theme:
-      css/predefined/w3css-rose-pink.css: { weight: -9 }
+      css/predefined/w3css-rose-pink.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-grape-purple:
   css:
     theme:
-      css/predefined/w3css-grape-purple.css: { weight: -9 }
+      css/predefined/w3css-grape-purple.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-cherry-red:
   css:
     theme:
-      css/predefined/w3css-cherry-red.css: { weight: -9 }
+      css/predefined/w3css-cherry-red.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-lagoon-teal:
   css:
     theme:
-      css/predefined/w3css-lagoon-teal.css: { weight: -9 }
+      css/predefined/w3css-lagoon-teal.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-sun-yellow:
   css:
     theme:
-      css/predefined/w3css-sun-yellow.css: { weight: -9 }
+      css/predefined/w3css-sun-yellow.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
 scheme-jet-black:
   css:
     theme:
-      css/predefined/w3css-jet-black.css: { weight: -9 }
+      css/predefined/w3css-jet-black.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
@@ -1526,8 +2214,9 @@ scheme-charcoal-gray:
   css:
     theme:
       # cspell:disable-next-line
-      css/predefined/w3css-charcoal-gray.css: { weight: -9 }
+      css/predefined/w3css-charcoal-gray.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
@@ -1536,8 +2225,9 @@ scheme-silver-gray:
   css:
     theme:
       # cspell:disable-next-line
-      css/predefined/w3css-silver-gray.css: { weight: -9 }
+      css/predefined/w3css-silver-gray.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-palette
 
@@ -1546,285 +2236,347 @@ scheme-silver-gray:
 scheme-custom:
   css:
     theme:
-      css/predefined/w3css-custom.css: { weight: -9 }
+      css/predefined/w3css-custom.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-quiet-slate:
   css:
     theme:
-      css/predefined/w3css-quiet-slate.css: { weight: -9 }
+      css/predefined/w3css-quiet-slate.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-custom-paint
     - drupal8_w3css_theme/scheme-keyframes
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-harbor-steel:
   css:
     theme:
-      css/predefined/w3css-harbor-steel.css: { weight: -9 }
+      css/predefined/w3css-harbor-steel.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
     - drupal8_w3css_theme/scheme-keyframes
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-ocean-blue:
   css:
     theme:
-      css/predefined/w3css-ocean-blue.css: { weight: -9 }
+      css/predefined/w3css-ocean-blue.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-forest-green:
   css:
     theme:
-      css/predefined/w3css-forest-green.css: { weight: -9 }
+      css/predefined/w3css-forest-green.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-orchid-purple:
   css:
     theme:
-      css/predefined/w3css-orchid-purple.css: { weight: -9 }
+      css/predefined/w3css-orchid-purple.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-copper-brown:
   css:
     theme:
-      css/predefined/w3css-copper-brown.css: { weight: -9 }
+      css/predefined/w3css-copper-brown.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-crimson-red:
   css:
     theme:
-      css/predefined/w3css-crimson-red.css: { weight: -9 }
+      css/predefined/w3css-crimson-red.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-indigo-ink:
   css:
     theme:
-      css/predefined/w3css-indigo-ink.css: { weight: -9 }
+      css/predefined/w3css-indigo-ink.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-indigo-lagoon:
   css:
     theme:
-      css/predefined/w3css-indigo-lagoon.css: { weight: -9 }
+      css/predefined/w3css-indigo-lagoon.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-deep-cyan:
   css:
     theme:
-      css/predefined/w3css-deep-cyan.css: { weight: -9 }
+      css/predefined/w3css-deep-cyan.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-lime-grass:
   css:
     theme:
-      css/predefined/w3css-lime-grass.css: { weight: -9 }
+      css/predefined/w3css-lime-grass.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-espresso-brown:
   css:
     theme:
-      css/predefined/w3css-espresso-brown.css: { weight: -9 }
+      css/predefined/w3css-espresso-brown.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-navy-ruby:
   css:
     theme:
-      css/predefined/w3css-navy-ruby.css: { weight: -9 }
+      css/predefined/w3css-navy-ruby.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-cadet-blue:
   css:
     theme:
-      css/predefined/w3css-cadet-blue.css: { weight: -9 }
+      css/predefined/w3css-cadet-blue.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-harbor-blue:
   css:
     theme:
-      css/predefined/w3css-harbor-blue.css: { weight: -9 }
+      css/predefined/w3css-harbor-blue.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-cadet-steel:
   css:
     theme:
-      css/predefined/w3css-cadet-steel.css: { weight: -9 }
+      css/predefined/w3css-cadet-steel.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-slate-amber:
   css:
     theme:
-      css/predefined/w3css-slate-amber.css: { weight: -9 }
+      css/predefined/w3css-slate-amber.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-midnight-ember:
   css:
     theme:
-      css/predefined/w3css-midnight-ember.css: { weight: -9 }
+      css/predefined/w3css-midnight-ember.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-dark-graphite:
   css:
     theme:
-      css/predefined/w3css-dark-graphite.css: { weight: -9 }
+      css/predefined/w3css-dark-graphite.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-dark-moss:
   css:
     theme:
-      css/predefined/w3css-dark-moss.css: { weight: -9 }
+      css/predefined/w3css-dark-moss.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-dark-ocean:
   css:
     theme:
-      css/predefined/w3css-dark-ocean.css: { weight: -9 }
+      css/predefined/w3css-dark-ocean.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-dark-violet:
   css:
     theme:
-      css/predefined/w3css-dark-violet.css: { weight: -9 }
+      css/predefined/w3css-dark-violet.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-dark-ruby:
   css:
     theme:
-      css/predefined/w3css-dark-ruby.css: { weight: -9 }
+      css/predefined/w3css-dark-ruby.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-dark-rose:
   css:
     theme:
-      css/predefined/w3css-dark-rose.css: { weight: -9 }
+      css/predefined/w3css-dark-rose.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-dark-emerald:
   css:
     theme:
-      css/predefined/w3css-dark-emerald.css: { weight: -9 }
+      css/predefined/w3css-dark-emerald.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-dark-lavender:
   css:
     theme:
-      css/predefined/w3css-dark-lavender.css: { weight: -9 }
+      css/predefined/w3css-dark-lavender.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-dark-gold:
   css:
     theme:
-      css/predefined/w3css-dark-gold.css: { weight: -9 }
+      css/predefined/w3css-dark-gold.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-dark-sky:
   css:
     theme:
-      css/predefined/w3css-dark-sky.css: { weight: -9 }
+      css/predefined/w3css-dark-sky.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-teal-coral:
   css:
     theme:
-      css/predefined/w3css-teal-coral.css: { weight: -9 }
+      css/predefined/w3css-teal-coral.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-shared
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 scheme-photo-backdrop:
   css:
     theme:
-      css/predefined/w3css-photo-backdrop.css: { weight: -9 }
+      css/predefined/w3css-photo-backdrop.css: { }
   dependencies:
+    - drupal8_w3css_theme/base-layers
     - drupal8_w3css_theme/scheme-keyframes
     - drupal8_w3css_theme/scheme-custom-paint
+    - drupal8_w3css_theme/utility-animate-border
 
 admin-settings-form:
   css:
     theme:
-      css/admin/w3css-settings-form.css: { weight: 200 }
-      css/admin/w3css-settings-swatches.css: { weight: 201 }
-      css/admin/w3css-settings-schemes.css: { weight: 202 }
-      css/admin/w3css-settings-search.css: { weight: 203 }
+      css/admin/w3css-settings-form.css: { }
+      css/admin/w3css-settings-swatches.css: { }
+      css/admin/w3css-settings-schemes.css: { }
+      css/admin/w3css-settings-search.css: { }
   js:
     js/admin/w3css-settings-form.js: { }
     js/admin/w3css-settings-schemes.js: { }
@@ -1838,22 +2590,28 @@ admin-settings-form:
 scheme-keyframes:
   css:
     theme:
-      css/predefined/w3css-scheme-keyframes.css: { weight: -10 }
+      css/predefined/w3css-scheme-keyframes.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 scheme-palette:
   css:
     theme:
-      css/predefined/w3css-scheme-palette.css: { weight: -10 }
+      css/predefined/w3css-scheme-palette.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 scheme-custom-shared:
   css:
     theme:
-      css/predefined/w3css-scheme-custom.css: { weight: -10 }
+      css/predefined/w3css-scheme-custom.css: { }
+  dependencies:
+    - drupal8_w3css_theme/base-layers
 
 scheme-custom-paint:
   css:
     theme:
-      css/predefined/w3css-scheme-custom-paint.css: { weight: -10 }
+      css/predefined/w3css-scheme-custom-paint.css: { }
 
 # Deprecated aliases: the library ids before the 3.0.0 renames. They hold no files, so
 # a libraries-override of an old id has nothing to override: use the new id.
@@ -2783,6 +3541,7 @@ w3-css-theme-blue:
   dependencies:
     - drupal8_w3css_theme/scheme-royal-blue
 
+# cspell:disable-next-line
 w3-css-theme-blue-grey:
   deprecated: "The %library_id% asset library is deprecated in w3css 3.0.0 and is removed from w3css 4.0.0. Use drupal8_w3css_theme/scheme-misty-blue-gray instead."
   dependencies:
@@ -2873,11 +3632,13 @@ w3-css-theme-black:
   dependencies:
     - drupal8_w3css_theme/scheme-jet-black
 
+# cspell:disable-next-line
 w3-css-theme-dark-grey:
   deprecated: "The %library_id% asset library is deprecated in w3css 3.0.0 and is removed from w3css 4.0.0. Use drupal8_w3css_theme/scheme-charcoal-gray instead."
   dependencies:
     - drupal8_w3css_theme/scheme-charcoal-gray
 
+# cspell:disable-next-line
 w3-css-theme-grey:
   deprecated: "The %library_id% asset library is deprecated in w3css 3.0.0 and is removed from w3css 4.0.0. Use drupal8_w3css_theme/scheme-silver-gray instead."
   dependencies:

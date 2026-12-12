@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\drupal8_w3css_theme\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
-use Drupal\Core\Serialization\Yaml;
+use Drupal\Component\Serialization\Yaml;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 

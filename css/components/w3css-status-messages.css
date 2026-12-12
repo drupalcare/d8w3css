@@ -20,6 +20,8 @@
 
   .messages,
   .w3css-status-messages {
+    min-width: 0;
+    max-width: 100%;
     padding: 15px 20px;
     /* LTR */
     word-wrap: break-word;
@@ -32,8 +34,6 @@
     /* "anywhere" (not "break-word") also lets a long class name or file path
        in an error wrap inside a flex or grid parent, so the page never widens. */
     overflow-wrap: anywhere;
-    min-width: 0;
-    max-width: 100%;
   }
 
   [dir="rtl"] .messages {

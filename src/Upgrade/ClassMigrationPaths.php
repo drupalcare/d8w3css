@@ -155,7 +155,7 @@ final class ClassMigrationPaths {
         break;
       }
     }
-    if ($candidate === NULL || $real === FALSE) {
+    if ($candidate === NULL) {
       throw new \InvalidArgumentException(sprintf(
         '%s is not a theme or an existing directory. Looked in: %s',
         $target,

@@ -3,8 +3,9 @@
  * W3CSS cascade layer order: the one place it is declared.
  *
  * Weakest first. This file holds nothing else and loads before any other
- * W3CSS file (library w3-css, css base, weight -1000), so the order below is
- * fixed before any layer is named elsewhere. To change the order, change this
+ * W3CSS file (library base-layers, css base; every base library with layered CSS
+ * depends on it, because Drupal 11.5 ignores negative CSS weights), so the order
+ * below is fixed before any layer is named elsewhere. To change the order, change this
  * line only. Rules: docs/css-layers.md. Check: scripts/css-layers-check.py.
  *
  * w3css.locked is first on purpose: inside layers !important runs backwards,

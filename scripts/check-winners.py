@@ -23,8 +23,15 @@ w3css.base) so in-theme pairs are reported apart as category "theme" and are nev
 Order key: importance, layer, specificity, load order.
 Limits: no markup and no media exclusivity, so it over-reports (a pair may never meet on one page); a
 selector with no class, id or type subject (`*`, `:root`) is not judged; inline styles and site custom CSS
-are not modeled; the file load order is approximated (category weight + weight, library id). A pass is
-evidence, not a browser check.
+are not modeled. File load order is core's (drupal_css_order.py: dependencies first, then SMACSS category,
+then library attach order); --layers uses the order with every library attached. A pass is evidence, not a browser
+check.
+  check-winners.py --before DIR [--root DIR]
+      Theme-internal winner comparison: for every pair of declarations in two different theme files that share a
+      selector token, property family and at-rule context (layer aside) with different values, the winner (importance,
+      layer, specificity, core load order on the smallest page that loads both files) in DIR (a snapshot, e.g. HEAD)
+      against --root (default: this tree). Prints every CHANGED WINNER by file pair; exit 1 when any changed or a pair
+      exists on one side only, 0 when none.
 """
 import argparse
 import collections
@@ -35,8 +42,11 @@ import re
 import sys
 
 sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import drupal_css_order  # noqa: E402  core's load order (copy of Solo's model)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXT = 'drupal8_w3css_theme'
 DOCROOT = '/Users/alaahaddad/Sites/workbench/d11/web'
 EXT_DIRS = ('core/modules', 'core/misc', 'modules/contrib', 'modules/custom')
 CAT = {'base': -200, 'layout': -100, 'component': 0, 'state': 100, 'theme': 200}
@@ -193,20 +203,25 @@ def conflict(a, b):
 
 
 # ---- the theme's files -------------------------------------------------------------------------
-def library_files(root):
-    """(file, order key, library) for every css file of the library set, in approximate load order."""
+def css_order(root):
+    """CssOrder (core's load order, drupal_css_order.py) of the tree's library set, with the theme's info.yml page set."""
     data = json.load(open(os.path.join(root, 'libraries', 'w3css-libraries.json'), encoding='utf-8'))
-    out = []; idx = 0
-    for lib in sorted(data['libraries'], key=lambda l: l['id']):
-        for cat, items in (lib.get('css') or {}).items():
-            for it in items:
-                w = (it.get('options') or {}).get('weight', 0)
-                out.append((it['path'], (CAT[cat] + w, idx), lib['id'])); idx += 1
-    seen = set(); uniq = []
-    for f, o, lib in out:
-        if f not in seen:
-            seen.add(f); uniq.append((f, o, lib))
-    return uniq
+    libs = {}
+    for lib in data['libraries']:
+        css = {cat: {it['path']: (it.get('options') or {}) for it in items} for cat, items in (lib.get('css') or {}).items()}
+        libs[lib['id']] = {'css': css, 'dependencies': list(lib.get('dependencies') or [])}
+    info = os.path.join(root, EXT + '.info.yml')
+    page = drupal_css_order.info_libraries(info) if os.path.exists(info) else []
+    return drupal_css_order.CssOrder(libs, EXT, page)
+
+
+def library_files(root, ordr=None):
+    """(file, order key, library) for every css file of the library set, in core's order with every library attached.
+    A pair that never shares a page is ordered by --before on the smallest page holding both (pair_positions)."""
+    ordr = ordr or css_order(root)
+    allpos = ordr.all_order()
+    return [(f, (drupal_css_order.THEME_GROUP, allpos[f]), lib.split('/', 1)[1]) for f, lib, _ in
+            ordr.css_files(ordr.page + ['%s/%s' % (EXT, n) for n in ordr.libs])]
 
 
 def plan_layer(f):
@@ -417,6 +432,61 @@ def run_layers(root, docroot, out, control_on, patterns, important_mode):
     return 0 if ok and not unlisted else 2
 
 
+# ---- --before: theme-internal winners, old tree vs new tree -------------------------------------
+def winners_from(ordr, texts, ladder):
+    """{pair key: winning file} for every cross-file pair of theme declarations that can meet (see --before)."""
+    decls = []
+    for f, lib in texts['files']:
+        for ln, ctx, sel, p, v, imp in parse(texts['read'](f)):
+            decls.append(dict(f=f, lib=lib, ln=ln, sel=sel, p=p, v=v, imp=imp, lay=layer_of(ctx), sp=specificity(sel),
+                              ctx=tuple(c for c in ctx if not c.startswith('@layer ')), tk=tokens(sel)))
+    idx = collections.defaultdict(list)
+    for d in decls:
+        for t in d['tk']: idx[(t, rootp(d['p']), d['ctx'])].append(d)
+    out = {}
+    for bucket in idx.values():
+        for i, first in enumerate(bucket):
+            for second in bucket[i + 1:]:
+                # Order the pair in local names: rebinding the loop variable made the pairs depend on file order.
+                a, b = (first, second) if (first['f'], first['sel'], first['p']) <= (second['f'], second['sel'], second['p']) else (second, first)
+                if a['f'] == b['f'] or a['v'] == b['v'] or not conflict(a['p'], b['p']): continue
+                k = (a['f'], a['sel'], a['p'], b['f'], b['sel'], b['p'], a['ctx'])
+                if k in out: continue
+                pa, pb = ordr.pair_positions(a['f'], a['lib'], b['f'], b['lib'])
+                if pa is None or pb is None: continue
+                ra = (a['imp'], layer_rank(a['lay'], ladder, a['imp']), a['sp'], pa)
+                rb = (b['imp'], layer_rank(b['lay'], ladder, b['imp']), b['sp'], pb)
+                out[k] = a['f'] if ra > rb else b['f']
+    return out
+
+
+def tree_winners(root):
+    ordr = css_order(root)
+    ladder = json.load(open(os.path.join(root, 'css-layers.json'), encoding='utf-8'))['ladder']
+    files = [(f, lib) for f, _, lib in library_files(root, ordr) if os.path.exists(os.path.join(root, f))]
+    return winners_from(ordr, {'files': files, 'read': lambda f: open(os.path.join(root, f), encoding='utf-8').read()}, ladder)
+
+
+def diff_winners(before, after):
+    changed = sorted(k for k in before.keys() & after.keys() if before[k] != after[k])
+    return changed, sorted(before.keys() - after.keys()), sorted(after.keys() - before.keys())
+
+
+def run_before(before_root, after_root):
+    b = tree_winners(before_root); a = tree_winners(after_root)
+    changed, gone, new = diff_winners(b, a)
+    by = collections.defaultdict(list)
+    for k in changed: by[(k[0], k[3])].append(k)
+    print('pairs before %d, after %d, paired %d' % (len(b), len(a), len(b.keys() & a.keys())))
+    for (fa, fb), ks in sorted(by.items()):
+        print('CHANGED %s vs %s: %d' % (fa, fb, len(ks)))
+        for k in ks[:5]: print('  %s {%s} / %s {%s} [%s] winner %s -> %s' % (k[1], k[2], k[4], k[5], ' '.join(k[6]), b[k], a[k]))
+    for label, ks in (('ONLY BEFORE', gone), ('ONLY AFTER', new)):
+        for k in ks[:20]: print('%s %s {%s} / %s {%s}' % (label, k[0] + ' ' + k[1], k[2], k[3] + ' ' + k[4], k[5]))
+    print('CHANGED WINNERS %d in %d file pairs; only before %d; only after %d' % (len(changed), len(by), len(gone), len(new)))
+    return 1 if changed or gone or new else 0
+
+
 # ---- self test ---------------------------------------------------------------------------------
 def self_test():
     fails = 0
@@ -428,6 +498,23 @@ def self_test():
     ladder = ['w3css.locked', 'w3css.reset', 'w3css.tokens', 'w3css.base', 'w3css.layout', 'w3css.library', 'w3css.theme',
               'w3css.schemes', 'w3css.utilities', 'w3css.subtheme', 'w3css.custom']
     check('spec class', specificity('.a .b'), (0, 2, 0))
+    # --before on core's order: green = same tree; red = dependency removed (aaa no longer loads after zzz)
+    css = {'a.css': '.box { color: blue }', 'z.css': '.box { color: red }'}
+    fx = {'files': [('a.css', 'aaa'), ('z.css', 'zzz')], 'read': css.get}
+    dep = {'aaa': {'css': {'theme': {'a.css': {}}}, 'dependencies': [EXT + '/zzz']}, 'zzz': {'css': {'theme': {'z.css': {}}}}}
+    nodep = dict(dep, aaa={'css': {'theme': {'a.css': {}}}})
+    w_dep = winners_from(drupal_css_order.CssOrder(dep, EXT), fx, ladder)
+    w_nodep = winners_from(drupal_css_order.CssOrder(nodep, EXT), fx, ladder)
+    check('order: dependency loads first, dependent wins', list(w_dep.values()), ['a.css'])
+    check('green: same tree, 0 changed', len(diff_winners(w_dep, w_dep)[0]), 0)
+    check('red: dependency removed, 1 changed', len(diff_winners(w_dep, w_nodep)[0]), 1)
+    # same declarations listed in another file order give the same pairs (3 files: z/a, z/c, a/c)
+    css3 = dict(css, **{'c.css': '.box { color: green }'})
+    libs3 = dict(nodep, ccc={'css': {'theme': {'c.css': {}}}})
+    o3 = drupal_css_order.CssOrder(libs3, EXT)
+    fz = winners_from(o3, {'files': [('z.css', 'zzz'), ('a.css', 'aaa'), ('c.css', 'ccc')], 'read': css3.get}, ladder)
+    fa = winners_from(o3, {'files': [('a.css', 'aaa'), ('c.css', 'ccc'), ('z.css', 'zzz')], 'read': css3.get}, ladder)
+    check('file order does not change the pairs', (len(fz), fz == fa), (3, True))
     check('spec where', specificity(':where(.a) b'), (0, 0, 1))
     check('spec not', specificity('a:not(.x)'), (0, 1, 1))
     p = parse('@layer w3css.base { a { color: red !important; margin: 0 } } @media (min-width:1px) { .x { top: 1px } }')
@@ -458,7 +545,7 @@ def self_test():
     check('no rivals: nothing', r, [])
     r = judge([dict(s, sel='.a .z', sp=specificity('.a .z'))] + [th], [], ladder)
     check('in-theme layered rival reported', [category(x) for _, rs in r for x in rs], ['theme'])
-    print('self-test: %d cases, %d failures' % (16, fails))
+    print('self-test: %d cases, %d failures' % (17, fails))
     return 1 if fails else 0
 
 
@@ -471,9 +558,13 @@ def main():
     ap.add_argument('--docroot', default=DOCROOT)
     ap.add_argument('--files', nargs='*', default=list(JUDGED), help='glob patterns of the judged files, relative to the theme root')
     ap.add_argument('--self-test', action='store_true')
+    ap.add_argument('--before', help='old tree (snapshot) for the theme-internal winner comparison')
+    ap.add_argument('--root', default=ROOT, help='new tree for --before (default: this theme)')
     a = ap.parse_args()
     if a.self_test:
         return self_test()
+    if a.before:
+        return run_before(a.before, a.root)
     if a.layers or a.important:
         return run_layers(ROOT, a.docroot, a.out, a.control, a.files, a.important)
     ap.print_help()
