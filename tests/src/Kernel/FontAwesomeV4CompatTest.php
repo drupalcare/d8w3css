@@ -32,30 +32,44 @@ class FontAwesomeV4CompatTest extends KernelTestBase {
   protected static $modules = ['system'];
 
   /**
-   * Strict schema checking is off on purpose.
-   *
-   * The starter sub-theme stands for a site's own sub-theme, and a sub-theme
-   * ships no config schema for its settings; the post-update still has to
-   * store the shim key there. The base theme's schema is checked strictly by
-   * ThemeSettingsSchemaTest.
-   *
-   * @var bool
-   */
-  protected $strictConfigSchema = FALSE;
-
-  /**
    * The base theme and the starter sub-theme shipped in this repository.
    */
   private const THEMES = ['drupal8_w3css_theme', 'drupal8_w3css_subtheme'];
 
   /**
+   * The sub-theme settings, the only config left out of the schema check.
+   *
+   * The starter sub-theme stands for a site's own sub-theme, and a sub-theme
+   * ships no config schema for its settings; the post-update still has to
+   * store the shim key there. Everything else, the base theme included, is
+   * checked strictly.
+   */
+  private const SUBTHEME_SETTINGS = 'drupal8_w3css_subtheme.settings';
+
+  /**
    * {@inheritdoc}
    */
   protected function setUp(): void {
+    // Core declares $configSchemaCheckerExclusions typed on D12 and untyped on
+    // D10/D11, so a subclass cannot redeclare it on every supported major.
+    // Extending the inherited static before the kernel boots works on all of
+    // them; it is restored in tearDown() so nothing leaks.
+    static::$configSchemaCheckerExclusions[] = self::SUBTHEME_SETTINGS;
     parent::setUp();
     $this->installConfig(['system']);
     $this->container->get('theme_installer')->install(self::THEMES);
     require_once dirname(__DIR__, 3) . '/drupal8_w3css_theme.post_update.php';
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function tearDown(): void {
+    static::$configSchemaCheckerExclusions = array_values(array_diff(
+      static::$configSchemaCheckerExclusions,
+      [self::SUBTHEME_SETTINGS],
+    ));
+    parent::tearDown();
   }
 
   /**

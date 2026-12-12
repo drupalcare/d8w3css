@@ -281,7 +281,8 @@ final class SettingsMigrator {
    *   The config name.
    *
    * @return array{stored: list<string>, overridden: list<string>}
-   *   The old keys in active storage, and those set by settings.php or a module.
+   *   The old keys in active storage, and those set by settings.php or a
+   *   module.
    */
   public function staleKeys(string $name): array {
     $raw = $this->storage->read($name);
@@ -302,9 +303,9 @@ final class SettingsMigrator {
   /**
    * Finds code that may read or write an old key.
    *
-   * Scans sub-themes and installed custom modules, one line at a time, so a call
-   * split across lines can be missed. This theme is skipped: only its upgrade
-   * classes and Twig list know old names.
+   * Scans sub-themes and installed custom modules, one line at a time, so a
+   * call split across lines can be missed. This theme is skipped: only its
+   * upgrade classes and Twig list know old names.
    *
    * @return list<string>
    *   One "path:line key" entry per match.

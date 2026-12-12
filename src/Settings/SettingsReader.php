@@ -11,10 +11,10 @@ use Drupal\drupal8_w3css_theme\Upgrade\SettingsMigrator;
 /**
  * Reads this theme's settings by their new names.
  *
- * A stale config import, or a sub-theme installed later with old default config,
- * can leave a value under its old name. The new key is read first, then the old
- * one through the map. Nothing is written here, so this is not a second store;
- * the settings form heals a theme's config on its next save.
+ * A stale config import, or a sub-theme installed later with old default
+ * config, can leave a value under its old name. The new key is read first, then
+ * the old one through the map. Nothing is written here, so this is not a second
+ * store; the settings form heals a theme's config on its next save.
  *
  * This is a plain class. Core loads no services file for a theme, so each hook
  * class and settings section creates it from the injected settings provider.
@@ -57,7 +57,8 @@ final class SettingsReader {
    *   The Twig variable name.
    *
    * @return mixed
-   *   The value, or NULL if the setting is absent or the name is not in the map.
+   *   The value, or NULL if the setting is absent or the name is not in the
+   *   map.
    */
   public function forTwigVariable(string $variable): mixed {
     $row = SettingsMap::MAP['moved'][$variable] ?? NULL;

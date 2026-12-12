@@ -116,7 +116,7 @@ final class SocialLinks extends SettingsSection {
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The form state.
    *
-   * @param-out array<string, mixed> $element
+   * @param-out array<mixed> $element
    */
   public static function validateLink(array &$element, FormStateInterface $form_state): void {
     $value = trim((string) ($element['#value'] ?? ''));

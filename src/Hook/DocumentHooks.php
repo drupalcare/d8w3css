@@ -330,8 +330,9 @@ final class DocumentHooks {
     if (!$variables['db_is_active']) {
       $variables['site_name'] = '';
     }
-    // The maintenance page styles (css/components/w3css-maintenance-page.css) load
-    // with component-maintenance-page, a global library in the info.yml file.
+    // The maintenance page styles (css/components/w3css-maintenance-page.css)
+    // load with component-maintenance-page, a global library in the info.yml
+    // file.
   }
 
 }

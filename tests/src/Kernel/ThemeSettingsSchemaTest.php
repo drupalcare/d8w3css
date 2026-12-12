@@ -122,7 +122,7 @@ class ThemeSettingsSchemaTest extends KernelTestBase {
   }
 
   /**
-   * Every top-level schema group is shipped by install config or read by the form.
+   * Every top-level schema group is shipped by install config or the form.
    *
    * Stops the schema accumulating groups nothing writes or reads.
    */

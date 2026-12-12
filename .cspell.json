@@ -1,0 +1,39 @@
+{
+    "description": "CSpell configuration for the W3CSS Theme. Based on the Drupal Association default for contrib; scripts/prepare-cspell.php expands the empty arrays in CI. The two JSON data files below hold released W3.CSS class names and stored theme values spelled 'grey', which cannot be renamed and cannot carry a cspell comment.",
+    "language": "en-US",
+    "allowCompoundWords": false,
+    "globRoot": ".",
+    "minWordLength": 4,
+    "ignorePaths": [],
+    "dictionaries": [],
+    "dictionaryDefinitions": [],
+    "words": [],
+    "flagWords": [
+        "blacklist->blocklist, denylist",
+        "blacklists->blocklists, denylists",
+        "blacklist's->blocklist's, denylist's",
+        "blacklisted->blocklisted, denylisted",
+        "e-mail",
+        "grey",
+        "queuing",
+        "whitelist:allowlist",
+        "whitelists:allowlists",
+        "whitelist's:allowlist's",
+        "whitelisted:allowlisted"
+    ],
+    "overrides": [
+        {
+            "filename": "**/{*.engine,*.inc,*.install,*.module,*.profile,*.theme}",
+            "languageId": "php"
+        },
+        {
+            "filename": [
+                "libraries/w3css-libraries.json",
+                "tests/w3css/baseline-4.15.json"
+            ],
+            "ignoreWords": [
+                "grey"
+            ]
+        }
+    ]
+}

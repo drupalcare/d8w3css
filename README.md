@@ -1,3 +1,4 @@
+<!-- cspell:ignore grey -->
 # W3CSS Theme
 
 W3CSS Theme is a base theme built on the W3.CSS framework, with a focus on ease

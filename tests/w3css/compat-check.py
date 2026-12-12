@@ -69,6 +69,7 @@ REMOVED_DECLARATIONS = {
     (".w3-modal-content", "outline"): _OUTLINE,
     ("figure", "display"): _IE_RESET,
 }
+# cspell:ignore grey
 # Selector: reason. Owner, 2026-11-01: accessibility fixes approved ("yes, please fix all").
 _CONTRAST = "white text failed 4.5:1 on this background; black text passes"
 _UNDERLINE = "#ccc on white is about 1.6:1; #8a8a8a is about 3.45:1"

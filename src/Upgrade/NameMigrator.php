@@ -8,7 +8,10 @@ use Drupal\Component\Serialization\Exception\InvalidDataTypeException;
 use Drupal\Component\Serialization\Yaml;
 
 /**
- * Rewrites the renames that are not classes or ids: variables, JavaScript, data attributes and library ids.
+ * Rewrites renames other than classes and ids: variables, JS, data, libraries.
+ *
+ * The other kinds are CSS variables, JavaScript behaviors and once ids, data
+ * attributes and library ids.
  *
  * Pure logic plus one file walk for YAML; no Drush, no database, no web UI.
  * ClassMigrator keeps classes and ids; this class handles the other kinds of
@@ -20,14 +23,14 @@ use Drupal\Component\Serialization\Yaml;
  * 1. A CSS variable is rewritten whole, never inside a longer name:
  *    `--w-theme` does not touch `--w-theme-b`. Prefix rows swap the prefix.
  * 2. A JavaScript behavior is rewritten where it is named: `Drupal.behaviors.x`
- *    and `Drupal.behaviors['x']`. A once id is rewritten as the first argument of
- *    once(), once.remove(), once.find() and once.filter(), and as the value of a
- *    data-once selector.
+ *    and `Drupal.behaviors['x']`. A once id is rewritten as the first argument
+ *    of once(), once.remove(), once.find() and once.filter(), and as the value
+ *    of a data-once selector.
  * 3. A data attribute is rewritten as a whole name. The same name read through
  *    `dataset` is reported, because its spelling differs.
  * 4. A library id is rewritten only in `*.info.yml` and `*.libraries.yml` files
- *    when YAML rewriting is on. Everywhere else it is reported. The old id keeps
- *    working as a deprecated alias for one major.
+ *    when YAML rewriting is on. Everywhere else it is reported. The old id
+ *    keeps working as a deprecated alias for one major.
  * 5. A moved theme file path is reported when the line names this theme: a
  *    libraries-override or libraries-extend entry by path stops matching.
  * 6. A name with no decided 3.0 name is reported, never rewritten.
@@ -256,6 +259,7 @@ final class NameMigrator {
       if (!$item instanceof \SplFileInfo || !$item->isFile() || strtolower($item->getExtension()) !== 'yml' || str_contains($item->getFilename(), '.min.')) {
         continue;
       }
+      // cspell:ignore nlink
       $stat = @stat($item->getPathname());
       if ($stat !== FALSE && $stat['nlink'] > 1) {
         $hardlinks[] = $item->getPathname();

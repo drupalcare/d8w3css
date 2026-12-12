@@ -94,9 +94,9 @@ final class AttachmentHooks {
    * Attaches the library of one font choice.
    *
    * The choice is stored as "w3css-font-<font>" and its libraries are named
-   * "font-<font>-local" (local) and "font-<font>-google" (Google Fonts).
-   * An old "d8w3css-<font>" value, from config the post update has not rewritten
-   * yet, is mapped to the new one first. "None", empty and any other value attach
+   * "font-<font>-local" (local) and "font-<font>-google" (Google Fonts). An old
+   * "d8w3css-<font>" value, from config the post update has not rewritten yet,
+   * is mapped to the new one first. "None", empty and any other value attach
    * nothing, because no library with that name exists.
    *
    * @param array<string, mixed> $attachments

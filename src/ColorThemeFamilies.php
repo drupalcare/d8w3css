@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\drupal8_w3css_theme;
 
+// Some stored values are released names and keep their spelling.
+// cspell:ignore grey
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 
 /**

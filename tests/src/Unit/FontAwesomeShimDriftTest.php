@@ -42,7 +42,7 @@ class FontAwesomeShimDriftTest extends TestCase {
     // Drop the theme's own header block; the rest is the vendor file.
     $vendor = (string) preg_replace('#\A/\*\*.*?\*/\n#s', '', $bundled, 1);
     $this->assertNotSame($bundled, $vendor, 'Control: the theme header was found and removed.');
-    $this->assertStringStartsWith('/*!', $vendor, 'The vendor licence header is kept.');
+    $this->assertStringStartsWith('/*!', $vendor, 'The vendor license header is kept.');
 
     $this->assertSame('sha384-' . base64_encode(hash('sha384', $vendor, TRUE)), $integrity);
   }

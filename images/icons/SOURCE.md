@@ -7,5 +7,5 @@ Google Material Symbols, Outlined, weight 400, Apache-2.0. Not redrawn.
 - Changed from the original: width/height 24, `fill="currentColor"`, `viewBox` trimmed to the painted edge.
 - Files: search (search), chevron-right and chevron-disc-right (chevron_right), chevron-down (keyboard_arrow_down),
   arrow-right (arrow_forward), ex (close), hamburger (menu), plus-circle (add_circle), plus-square (add_box),
-  error (error), required (asterisk). `chevron-disc-right.svg` is filled grey because it is a CSS background image.
+  error (error), required (asterisk). `chevron-disc-right.svg` is filled gray because it is a CSS background image.
 - `settings/`: see its own SOURCE.md.

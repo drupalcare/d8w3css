@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
  * Theme code must never fetch its own classes from the service container.
  *
  * WHY THIS EXISTS
- * The 2.x theme fataled on every page on Drupal 10 and on Drupal 11.0-11.2:
+ * The 2.x theme broke on every page on Drupal 10 and on Drupal 11.0-11.2:
  * "You have requested a non-existent service
  * Drupal\drupal8_w3css_theme\Hook\Drupal8W3cssThemeHooks". Each #[LegacyHook]
  * wrapper in drupal8_w3css_theme.theme called
@@ -26,7 +26,7 @@ use PHPUnit\Framework\TestCase;
  *
  * So the wrappers worked on 11.3+ and 12, where every test ran, and broke on
  * every older core the theme declares support for. The sub-themes amun,
- * amunet and anhur inherit the base theme's hooks, so they fataled too. The
+ * amunet and anhur inherit the base theme's hooks, so they broke too. The
  * wrappers now use \Drupal::classResolver(), which returns the registered
  * service on 11.3+ and instantiates the class itself below that.
  *
@@ -128,7 +128,8 @@ class HookClassResolutionTest extends TestCase {
       implode("\n", $offenders)
     ));
     // The theme ships no .theme file, so no wrappers may remain. A scan of no
-    // files proves nothing: the hook classes and settings sections must be seen.
+    // files proves nothing: the hook classes and settings sections must be
+    // seen.
     $this->assertSame(0, $resolved, 'A procedural wrapper is back; hooks belong in src/Hook.');
     $this->assertGreaterThanOrEqual(14, count($this->proceduralFiles()));
   }

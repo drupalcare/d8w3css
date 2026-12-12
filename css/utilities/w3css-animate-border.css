@@ -14,10 +14,10 @@
 }
 
 @layer w3css.utilities {
-  /* Button hover: a calm change of colour (the scheme's own hover colours) and a
+  /* Button hover: a calm change of color (the scheme's own hover colors) and a
      soft shadow, nothing that moves. The pseudo-elements are no longer used, so
      no width, height or transform changes and the page cannot shift. The shadow
-     follows keyboard focus too. Menu items keep colour only. */
+     follows keyboard focus too. Menu items keep color only. */
   .w3-button {
     position: relative;
     box-shadow: 0 0 0 0 transparent;

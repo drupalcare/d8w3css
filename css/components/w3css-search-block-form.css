@@ -1,9 +1,9 @@
 @layer w3css.theme {
   /*
    * Header search block: one field with the submit button joined to it, both
-   * 44px high. Every selector is scoped to the search form; colours come from
+   * 44px high. Every selector is scoped to the search form; colors come from
    * the theme's own classes (w3-theme-border on the button) and currentColor, so
-   * any colour theme works without a second set of rules.
+   * any color theme works without a second set of rules.
    * The submit shows its own label (the input's value, "Search"), which is also
    * its accessible name; no image or hidden text is needed.
    */

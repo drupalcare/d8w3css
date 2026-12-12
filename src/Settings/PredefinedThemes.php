@@ -35,8 +35,8 @@ final class PredefinedThemes extends SettingsSection {
       '#description'   => $this->t('<p>Pick a color theme by its picture. <strong><a href=":demo" target="_blank" rel="noopener noreferrer">View an example of every color theme on the demo site (opens in a new tab)</a>.</strong></p>', [':demo' => 'https://w3css.flashwebcenter.com/w3css-theme/color-themes']),
     ];
     // Server-rendered radios: selection needs no script, and arrow keys, screen
-    // readers and forced colors come with the native input. The script only adds
-    // the selected name.
+    // readers and forced colors come with the native input. The script only
+    // adds the selected name.
     $picker = [
       '#parents' => ['color_scheme', 'predefined'],
       '#type' => 'radios',
@@ -120,7 +120,8 @@ final class PredefinedThemes extends SettingsSection {
    *   The translated name.
    *
    * @return \Drupal\Component\Render\MarkupInterface
-   *   The markup of the label. The image is decorative: the name labels the input.
+   *   The markup of the label. The image is decorative: the name labels the
+   *   input.
    */
   private function thumbnail(string $value, string $label): MarkupInterface {
     $src = base_path() . $this->themeList->getPath('drupal8_w3css_theme') . '/images/schemes/' . $value . '.webp';

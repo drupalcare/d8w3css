@@ -13,6 +13,9 @@ use Drupal\drupal8_w3css_theme\Upgrade\SettingsMigrator;
 
 /**
  * Renames theme settings to nested keys in this theme and its sub-themes.
+ *
+ * @param array<string, mixed> $sandbox
+ *   The batch sandbox core keeps between passes.
  */
 function drupal8_w3css_theme_post_update_rename_settings(array &$sandbox): string {
   // One theme per pass. A theme that fails stays untouched, the others finish,

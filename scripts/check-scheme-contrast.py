@@ -45,7 +45,7 @@ NAMED = {'white': (255, 255, 255), 'black': (0, 0, 0), 'transparent': None}
 # (pair label, text selectors, ground selectors, fallback ground selectors, need[, text fallback selector lists])
 # Text fallback defaults to the body color (inherited text); a surface whose text inherits from a nearer parent
 # names it, and a surface with () has no fallback: no rule means skipped, never a guess.
-# A selector list matches a rule when any selector in the rule equals one of these (whitespace-normalised).
+# A selector list matches a rule when any selector in the rule equals one of these (whitespace-normalized).
 # Text falls back to the body color when no rule paints the surface itself (inherited text).
 MAIN = ['#w3css-main-region .w3css-page__main > div']
 MAIN_BG_FALLBACK = ['#w3css-main-region', '.w3css-page-wrapper']

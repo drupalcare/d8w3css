@@ -254,8 +254,9 @@ TWIG;
    * The inline icon of a navigation part, hidden from assistive technology.
    *
    * The name comes only from this class's constants and the file only from this
-   * theme's folder, never from input or settings, which is why it may be printed
-   * unescaped. Fill follows the text around the icon, from the stylesheet.
+   * theme's folder, never from input or settings, which is why it may be
+   * printed unescaped. Fill follows the text around the icon, from the
+   * stylesheet.
    *
    * @param string $name
    *   The file name, without its extension.

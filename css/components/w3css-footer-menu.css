@@ -19,7 +19,7 @@
     float: left;
   }
 
-  /* Icons are inline SVG in the link's own colour, so they follow the link and its hover. */
+  /* Icons are inline SVG in the link's own color, so they follow the link and its hover. */
 
   .w3css-social-media__icon {
     display: inline-block;

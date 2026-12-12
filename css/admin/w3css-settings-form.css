@@ -770,7 +770,7 @@ form.w3css-settings > .form-actions {
    sticky inside the menu, so the menu scrolls under it and the logo stays.
    The negative offset and margins cancel the menu's padding (sticky is
    measured inside it), so nothing shows above the logo;
-   the accent and soft colours above are the W3CSS Theme palette. */
+   the accent and soft colors above are the W3CSS Theme palette. */
 form.w3css-settings .w3css-settings-nav::before {
   position: sticky;
   z-index: 1;
