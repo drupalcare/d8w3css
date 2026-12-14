@@ -93,3 +93,4 @@ animatetop
 animateright
 animatebottom
 animatezoom
+updatedb

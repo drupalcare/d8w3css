@@ -3,7 +3,7 @@
 
 ## Files
 
-- `w3css-drupal.css` (was `w3-modern.css`): what the theme loads (library `w3-css`). Plain CSS in
+- `w3css-drupal.css` (was `w3-modern.css`): what the theme loads (library `base-drupal`; `w3-css` is a deprecated alias that loads all parts). Plain CSS in
   cascade layers, edited by hand, no build step.
 - `w3.css`: the original, kept byte-identical and no longer loaded. Do not edit.
 

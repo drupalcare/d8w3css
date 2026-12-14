@@ -1,6 +1,8 @@
 <!-- cspell:ignore grey -->
 # Upgrading the W3CSS Theme from 2.x to 3.0
 
+Every command in this guide, in the order you run it, is also listed on one page: `docs/COMMANDS.md`.
+
 This guide covers every change between W3CSS Theme 2.0.18 (the last 2.x release) and 3.0, and every step a site owner or sub-theme author has to take. It is long on purpose: read the sections that apply to your site and skip the rest. A shorter page for site builders is on the documentation site: https://docs.flashwebcenter.com/w3css-theme/upgrading-from-w3css-theme-2. The documentation for the whole theme is at https://docs.flashwebcenter.com/w3css-theme, and the sub-themes are listed at https://docs.flashwebcenter.com/w3css-theme/sub-themes.
 
 Sub-themes of the W3CSS Theme have their own guides: Amun, Amunet and Anhur each ship a `docs/UPGRADING-TO-3.0.md` that covers only what is specific to them and sends you back here for everything that comes from the parent.
