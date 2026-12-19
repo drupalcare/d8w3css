@@ -7,7 +7,7 @@
  * Fades content in as it scrolls into view.
  */
 
-(function (Drupal, once) {
+(function initW3cssFade(Drupal, once) {
   /**
    * The boxes already on screen when the page opened.
    *
@@ -27,7 +27,7 @@
    * @return {boolean}
    *   TRUE when its top edge is above the bottom of the window.
    */
-  const isOnScreen = function (element) {
+  const isOnScreen = function checkOnScreen(element) {
     return (
       element.getBoundingClientRect().top <
       document.documentElement.clientHeight
@@ -43,7 +43,7 @@
    * @return {boolean}
    *   TRUE when it must stay fully visible.
    */
-  const isInUse = function (element) {
+  const isInUse = function checkInUse(element) {
     return (
       element.matches(':focus-within') ||
       element.matches(':target') ||
@@ -54,12 +54,12 @@
   /**
    * Fade animation on scroll.
    */
-  const fadeBox = function () {
+  const fadeBox = function updateFade() {
     const elements = document.querySelectorAll('.w3css-fade');
 
     // Reduced motion: the content is simply visible, with no fading.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      elements.forEach(function (element) {
+      elements.forEach(function showWithoutMotion(element) {
         element.style.transition = 'none';
         element.style.opacity = 1;
       });
@@ -74,7 +74,7 @@
     // low on the screen would otherwise stay partly transparent for good.
     const atPageEnd = windowBottom >= document.documentElement.scrollHeight - 1;
 
-    elements.forEach(function (element) {
+    elements.forEach(function fadeElement(element) {
       // Focused content, and the target of the page's #fragment, is always
       // fully visible: focus must never sit on faded or hidden text.
       if (isInUse(element)) {
@@ -126,17 +126,19 @@
     attach(context) {
       // Disable show on scroll if layout builder is active.
       if (!document.getElementById('layout-builder')) {
-        once('w3css-fade', '.w3css-fade', context).forEach(function (element) {
-          // A box already on screen is never hidden: hiding it and fading it
-          // back in delays the first paint of the page's main content.
-          if (isOnScreen(element)) {
-            onFirstScreen.add(element);
-          } else if (!isInUse(element)) {
-            element.style.opacity = 0;
-          }
-        });
+        once('w3css-fade', '.w3css-fade', context).forEach(
+          function prepareFadeElement(element) {
+            // A box already on screen is never hidden: hiding it and fading it
+            // back in delays the first paint of the page's main content.
+            if (isOnScreen(element)) {
+              onFirstScreen.add(element);
+            } else if (!isInUse(element)) {
+              element.style.opacity = 0;
+            }
+          },
+        );
         fadeBox();
-        once('w3css-fade-scroll', 'html').forEach(function () {
+        once('w3css-fade-scroll', 'html').forEach(function addFadeListeners() {
           window.addEventListener('scroll', fadeBox);
           // Focus or a #fragment can land in a faded region without a scroll.
           document.addEventListener('focusin', fadeBox);

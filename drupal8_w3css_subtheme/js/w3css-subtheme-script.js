@@ -8,7 +8,7 @@
  *   Core's once() helper, so each element is set up one time.
  */
 
-(function (Drupal, once) {
+(function initSubtheme(Drupal, once) {
   Drupal.behaviors.d8w3cssSubthemeBehavior = {
     // Add attach: function (context) { ... } here, using once() for anything
     // that must run only one time per element.

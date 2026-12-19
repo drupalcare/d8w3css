@@ -7,7 +7,7 @@
  * Defines JavaScript behaviors for the W3CSS Theme.
  */
 
-(function (Drupal, once) {
+(function initW3cssTheme(Drupal, once) {
   // Duration of the menu slide, in milliseconds.
   const SLIDE_DURATION = 350;
 
@@ -186,7 +186,7 @@
   function readBox(element) {
     const style = window.getComputedStyle(element);
     const box = {};
-    SLIDE_PROPERTIES.forEach(function (property) {
+    SLIDE_PROPERTIES.forEach(function copySlideProperty(property) {
       box[property] = style[property];
     });
     return box;
@@ -267,7 +267,7 @@
 
     const natural = readBox(element);
     const closed = {};
-    SLIDE_PROPERTIES.forEach(function (property) {
+    SLIDE_PROPERTIES.forEach(function zeroSlideProperty(property) {
       closed[property] = '0px';
     });
 
@@ -278,7 +278,7 @@
       { duration: SLIDE_DURATION, easing: SLIDE_EASING },
     );
     slides.set(element, { animation, overflow, show });
-    animation.onfinish = function () {
+    animation.onfinish = function finishSlide() {
       slides.delete(element);
       element.style.overflow = overflow;
       if (!show) {
@@ -291,7 +291,7 @@
    * Publishes the state of every menu in aria-expanded.
    */
   function syncExpanded() {
-    all(SUBMENU_TRIGGERS).forEach(function (trigger) {
+    all(SUBMENU_TRIGGERS).forEach(function linkSubmenuTrigger(trigger) {
       const submenu = trigger.nextElementSibling;
       if (submenu) {
         if (!submenu.id) {
@@ -308,9 +308,9 @@
         );
       }
     });
-    MENU_TOGGLES.forEach(function (pair) {
+    MENU_TOGGLES.forEach(function syncToggleExpanded(pair) {
       const open = all(pair[1]).some(isOpen);
-      all(pair[0]).forEach(function (trigger) {
+      all(pair[0]).forEach(function setToggleExpanded(trigger) {
         trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     });
@@ -335,7 +335,7 @@
     }
     element.setAttribute('role', 'button');
     element.setAttribute('tabindex', '0');
-    element.addEventListener('keydown', function (event) {
+    element.addEventListener('keydown', function activateOnKey(event) {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         element.click();
@@ -361,9 +361,11 @@
     if (link && link.tagName === 'A') {
       // Leave out visually hidden notes such as "(opens in a new tab)".
       const copy = link.cloneNode(true);
-      copy.querySelectorAll('.visually-hidden').forEach(function (note) {
-        note.remove();
-      });
+      copy
+        .querySelectorAll('.visually-hidden')
+        .forEach(function removeHiddenNote(note) {
+          note.remove();
+        });
       title = copy.textContent.replace(/\s+/g, ' ').trim();
     }
     if (!title) {
@@ -412,7 +414,7 @@
    *   The submenus.
    */
   function closeSubmenus(submenus) {
-    submenus.forEach(function (submenu) {
+    submenus.forEach(function closeOneSubmenu(submenu) {
       const item = submenu.parentElement;
       submenu.classList.remove(SUBMENU_OPEN);
       if (isFlyout(submenu) && item.matches(':hover')) {
@@ -548,7 +550,7 @@
     submenu.classList.remove(SUBMENU_DETACHED);
     submenu.style.removeProperty('inset');
 
-    const outside = function () {
+    const outside = function measureOverflow() {
       const box = submenu.getBoundingClientRect();
       return (
         Math.max(0, -box.left) +
@@ -591,12 +593,12 @@
    */
   function placeOpenSubmenus(scrolled) {
     all(`.${ITEM_HOVER} > .w3css-menu__submenu, ${OPEN_SUBMENUS}`)
-      .filter(function (submenu) {
+      .filter(function isScrolledSubmenu(submenu) {
         return (
           !scrolled || (submenu !== scrolled && scrolled.contains(submenu))
         );
       })
-      .forEach(function (submenu) {
+      .forEach(function placeEachSubmenu(submenu) {
         placeSubmenu(submenu);
       });
   }
@@ -610,11 +612,11 @@
   function toggleMenu(parents) {
     const menus = all(parents);
     if (menus.some(isHidden)) {
-      menus.forEach(function (menu) {
+      menus.forEach(function openParentMenu(menu) {
         slide(menu, true);
       });
     } else {
-      menus.forEach(function (menu) {
+      menus.forEach(function closeParentMenu(menu) {
         slide(menu, false);
       });
       closeSubmenus(all(`${parents} li .w3css-menu__submenu`));
@@ -659,16 +661,16 @@
       return;
     }
 
-    const toggled = MENU_TOGGLES.find(function (pair) {
-      const openMenus = all(pair[1]).filter(function (menu) {
+    const toggled = MENU_TOGGLES.find(function hasActiveToggle(pair) {
+      const openMenus = all(pair[1]).filter(function isMenuShown(menu) {
         return !isHidden(menu);
       });
-      return all(pair[0]).some(function (toggle) {
+      return all(pair[0]).some(function isToggleActive(toggle) {
         return (
           !isHidden(toggle) &&
           openMenus.length &&
           (toggle === active ||
-            openMenus.some(function (menu) {
+            openMenus.some(function containsActive(menu) {
               return menu.contains(active);
             }))
         );
@@ -704,7 +706,7 @@
   function updateScrollPadding() {
     let bottom = 0;
     [document.getElementById('w3css-header'), mainNavigation].forEach(
-      function (bar) {
+      function measureBarBottom(bar) {
         if (!bar) {
           return;
         }
@@ -727,7 +729,7 @@
   }
 
   // Add flex position to the main menu at scroll.
-  const scrollWindow = function () {
+  const scrollWindow = function updateStickyNav() {
     if (mainNavigation) {
       if (window.scrollY > origOffsetY) {
         mainNavigation.classList.add('w3-sticky');
@@ -745,7 +747,7 @@
    *   The selector.
    */
   function clearInlineStyles(selector) {
-    all(selector).forEach(function (element) {
+    all(selector).forEach(function clearElementStyle(element) {
       stopSlide(element);
       element.removeAttribute('style');
     });
@@ -759,7 +761,7 @@
    */
   function addFlexDisplay(container) {
     if (all(`${container} > :is(div, main, aside)`).length > 1) {
-      all(container).forEach(function (element) {
+      all(container).forEach(function addFlexClass(element) {
         element.classList.add('w3-f-display');
       });
     }
@@ -772,13 +774,13 @@
    *   One of SCREEN_SIZES.
    */
   function setScreenClass(size) {
-    SCREEN_SIZES.forEach(function (name) {
+    SCREEN_SIZES.forEach(function toggleScreenClass(name) {
       document.body.classList.toggle(`w3css-is-${name}-screen`, name === size);
     });
   }
 
   // Add and remove classes on window resize.
-  const mediaSize = function () {
+  const mediaSize = function applyMediaSize() {
     // The same media queries as the CSS, so the screen class and the CSS
     // always agree, also when the visitor changes the browser text size.
     const isLarge = window.matchMedia('(min-width: 62rem)').matches;
@@ -793,11 +795,11 @@
       // The inline display goes below, so the open state has to go with it.
       all(
         '.w3css-menu--responsive-h .w3css-menu__submenu, .w3css-main-nav--horizontal .w3css-menu__submenu',
-      ).forEach(function (element) {
+      ).forEach(function closeHorizontalSubmenu(element) {
         element.classList.remove(SUBMENU_OPEN);
       });
       all('.w3css-menu__list, .w3css-menu__submenu').forEach(
-        function (element) {
+        function removeShowClass(element) {
           element.classList.remove('w3-show');
         },
       );
@@ -806,7 +808,7 @@
       clearInlineStyles('.w3css-main-nav--horizontal .w3css-menu__list');
       clearInlineStyles('.w3css-main-nav--horizontal .w3css-menu__submenu');
       all('.w3css-main-nav--horizontal .w3css-menu__submenu').forEach(
-        function (element) {
+        function colorHorizontalSubmenu(element) {
           setStyle(element, 'background-color', mainMenuChild);
         },
       );
@@ -818,7 +820,7 @@
       // Remove the match height on medium/small screen.
       all(
         '.w3css-top-region__inner, .w3css-main-region__inner > .w3-clear, .w3css-bottom-region__inner, .w3css-footer-region__inner',
-      ).forEach(function (element) {
+      ).forEach(function removeFlexClass(element) {
         element.classList.remove('w3-f-display');
       });
     }
@@ -850,7 +852,7 @@
         closeSubmenus(
           Array.from(
             list.querySelectorAll(':scope li .w3css-menu__submenu'),
-          ).filter(function (element) {
+          ).filter(function isOtherSubmenu(element) {
             return element !== submenu;
           }),
         );
@@ -901,7 +903,7 @@
    *   The classes, separated by spaces.
    */
   function addClasses(elements, classes) {
-    elements.forEach(function (element) {
+    elements.forEach(function addElementClasses(element) {
       element.classList.add(...classes.split(' '));
     });
   }
@@ -944,16 +946,20 @@
   Drupal.behaviors.w3cssMenuDepth = {
     attach(context) {
       // Add class to any UL/LI according to the depth.
-      once('w3css-menu-depth-list', 'ul', context).forEach(function (element) {
-        element.classList.add(
-          `w3css-list-depth-${countAncestors(element, 'ul')}`,
-        );
-      });
-      once('w3css-menu-depth-item', 'li', context).forEach(function (element) {
-        element.classList.add(
-          `w3css-menu__item--depth-${countAncestors(element, 'li')}`,
-        );
-      });
+      once('w3css-menu-depth-list', 'ul', context).forEach(
+        function addListDepth(element) {
+          element.classList.add(
+            `w3css-list-depth-${countAncestors(element, 'ul')}`,
+          );
+        },
+      );
+      once('w3css-menu-depth-item', 'li', context).forEach(
+        function addItemDepth(element) {
+          element.classList.add(
+            `w3css-menu__item--depth-${countAncestors(element, 'li')}`,
+          );
+        },
+      );
     },
   };
 
@@ -966,9 +972,9 @@
         'w3css-menu-responsive-toggle',
         '.w3css-menu__responsive-toggle',
         context,
-      ).forEach(function (element) {
+      ).forEach(function setupResponsiveToggle(element) {
         makeButton(element, Drupal.t('Toggle menu'));
-        element.addEventListener('click', function () {
+        element.addEventListener('click', function toggleResponsiveMenu() {
           toggleMenu('.w3css-menu--responsive-h .w3css-menu__list');
         });
       });
@@ -977,8 +983,8 @@
         'w3css-menu-link-toggle-vertical',
         '.w3css-menu__link-toggle--vertical',
         context,
-      ).forEach(function (element) {
-        element.addEventListener('click', function (event) {
+      ).forEach(function setupVerticalLinkToggle(element) {
+        element.addEventListener('click', function onVerticalLinkClick(event) {
           event.preventDefault();
           showHide(element);
         });
@@ -988,9 +994,9 @@
         'w3css-menu-arrow-toggle',
         '.w3css-menu__arrow-toggle',
         context,
-      ).forEach(function (element) {
+      ).forEach(function setupArrowToggle(element) {
         makeButton(element, submenuToggleLabel(element));
-        element.addEventListener('click', function () {
+        element.addEventListener('click', function onArrowToggleClick() {
           showHide(element);
         });
       });
@@ -1004,12 +1010,12 @@
     attach(context) {
       // On click show/hide the vertical main menu.
       once('w3css-page-nav-close', '.w3css-main-nav__close', context).forEach(
-        function (element) {
+        function setupSideMenuClose(element) {
           // Templates copied into a sub-theme may still print a div here.
           if (element.tagName !== 'BUTTON') {
             makeButton(element, Drupal.t('Close side menu'));
           }
-          element.addEventListener('click', function () {
+          element.addEventListener('click', function closeSideMenu() {
             const opener = document.querySelector('.w3css-main-nav__open');
             document.querySelector('.w3css-main-nav--vertical').style.display =
               'none';
@@ -1028,11 +1034,11 @@
       );
 
       once('w3css-page-nav-open', '.w3css-main-nav__open', context).forEach(
-        function (element) {
+        function setupSideMenuOpen(element) {
           if (element.tagName !== 'BUTTON') {
             makeButton(element, Drupal.t('Open side menu'));
           }
-          element.addEventListener('click', function () {
+          element.addEventListener('click', function openSideMenu() {
             const closer = document.querySelector('.w3css-main-nav__close');
             document.querySelector('.w3css-main-nav--vertical').style.display =
               'block';
@@ -1049,9 +1055,9 @@
         'w3css-page-nav-toggle',
         '.w3css-mobile-nav__toggle',
         context,
-      ).forEach(function (element) {
+      ).forEach(function setupMobileToggle(element) {
         makeButton(element, Drupal.t('Toggle menu'));
-        element.addEventListener('click', function () {
+        element.addEventListener('click', function toggleMobileMenu() {
           toggleMenu('.w3css-main-nav--horizontal .w3css-menu__list');
         });
       });
@@ -1061,8 +1067,8 @@
         'w3css-menu-link-toggle',
         '.w3css-menu__link-toggle',
         context,
-      ).forEach(function (element) {
-        element.addEventListener('click', function (event) {
+      ).forEach(function setupLinkToggle(element) {
+        element.addEventListener('click', function onLinkToggleClick(event) {
           event.preventDefault();
           showHide(element);
         });
@@ -1075,36 +1081,40 @@
    */
   Drupal.behaviors.w3cssMenuState = {
     attach(context) {
-      once('w3css-menu-hover', MENU_ITEM, context).forEach(function (item) {
-        item.addEventListener('mouseenter', function () {
-          const submenu = childSubmenu(item);
-          if (submenu && isFlyout(submenu)) {
-            item.classList.add(ITEM_HOVER);
-            // A submenu left open on another item would sit under this one.
-            Array.from(item.parentElement.children).forEach(function (sibling) {
-              const other = sibling !== item && childSubmenu(sibling);
-              if (other && other.classList.contains(SUBMENU_OPEN)) {
-                closeBranch(other);
-              }
-            });
-            placeSubmenu(submenu);
+      once('w3css-menu-hover', MENU_ITEM, context).forEach(
+        function setupItemHover(item) {
+          item.addEventListener('mouseenter', function onItemEnter() {
+            const submenu = childSubmenu(item);
+            if (submenu && isFlyout(submenu)) {
+              item.classList.add(ITEM_HOVER);
+              // A submenu left open on another item would sit under this one.
+              Array.from(item.parentElement.children).forEach(
+                function closeSiblingBranch(sibling) {
+                  const other = sibling !== item && childSubmenu(sibling);
+                  if (other && other.classList.contains(SUBMENU_OPEN)) {
+                    closeBranch(other);
+                  }
+                },
+              );
+              placeSubmenu(submenu);
+              syncExpanded();
+            }
+          });
+          item.addEventListener('mouseleave', function onItemLeave() {
+            item.classList.remove(ITEM_HOVER, ITEM_DISMISSED);
             syncExpanded();
-          }
-        });
-        item.addEventListener('mouseleave', function () {
-          item.classList.remove(ITEM_HOVER, ITEM_DISMISSED);
-          syncExpanded();
-        });
-      });
+          });
+        },
+      );
 
       // Tabbing out of an open flyout closes it. In the flow, a submenu stays.
       once('w3css-menu-focusout', '.w3css-menu__list', context).forEach(
-        function (list) {
-          list.addEventListener('focusout', function (event) {
+        function setupFocusOut(list) {
+          list.addEventListener('focusout', function onListFocusOut(event) {
             if (event.relatedTarget) {
               closeSubmenus(
                 Array.from(list.querySelectorAll(OPEN_SUBMENUS)).filter(
-                  function (submenu) {
+                  function isFocusLeftFlyout(submenu) {
                     return (
                       isFlyout(submenu) &&
                       !submenu.parentElement.contains(event.relatedTarget)
@@ -1118,30 +1128,32 @@
         },
       );
 
-      once('w3css-menu-document', 'html').forEach(function () {
-        document.addEventListener('keydown', function (event) {
-          if (event.key === 'Escape') {
-            closeOnEscape();
-          }
-        });
-        document.addEventListener('click', function (event) {
-          if (!event.target.closest('.w3css-menu__list')) {
-            closeSubmenus(all(OPEN_SUBMENUS).filter(isFlyout));
-            syncExpanded();
-          }
-        });
-        // Scroll does not bubble, and a flyout can sit in a scrolling submenu.
-        document.addEventListener(
-          'scroll',
-          function (event) {
-            placeOpenSubmenus(event.target);
-          },
-          { capture: true, passive: true },
-        );
-        window.addEventListener('resize', function () {
-          placeOpenSubmenus();
-        });
-      });
+      once('w3css-menu-document', 'html').forEach(
+        function setupDocumentListeners() {
+          document.addEventListener('keydown', function onEscapeKey(event) {
+            if (event.key === 'Escape') {
+              closeOnEscape();
+            }
+          });
+          document.addEventListener('click', function onOutsideClick(event) {
+            if (!event.target.closest('.w3css-menu__list')) {
+              closeSubmenus(all(OPEN_SUBMENUS).filter(isFlyout));
+              syncExpanded();
+            }
+          });
+          // Scroll does not bubble, and a flyout can sit in a scrolling submenu.
+          document.addEventListener(
+            'scroll',
+            function onAnyScroll(event) {
+              placeOpenSubmenus(event.target);
+            },
+            { capture: true, passive: true },
+          );
+          window.addEventListener('resize', function onWindowResize() {
+            placeOpenSubmenus();
+          });
+        },
+      );
     },
   };
 
@@ -1155,7 +1167,7 @@
         'w3css-search-toolbar',
         '#admin-toolbar-search-tab > div',
         context,
-      ).forEach(function (element) {
+      ).forEach(function removeSectionClass(element) {
         element.classList.remove('w3-section');
       });
 
@@ -1173,7 +1185,7 @@
           'background-color',
         );
         const footerFormTxt = computedStyle('.w3css-footer-menu', 'color');
-        footerForms.forEach(function (element) {
+        footerForms.forEach(function colorFooterForm(element) {
           setStyle(element, 'background-color', footerFormBg);
           setStyle(element, 'color', footerFormTxt);
         });
@@ -1251,18 +1263,20 @@
       }
 
       once('w3css-image-link', 'a > .w3-image', context).forEach(
-        function (element) {
+        function markImageLink(element) {
           element.parentElement.classList.add('w3css-image__link');
         },
       );
 
       mediaSize();
-      once('w3css-page-window-listeners', 'html').forEach(function () {
-        window.addEventListener('resize', mediaSize);
-        window.addEventListener('resize', updateScrollPadding);
-        window.addEventListener('scroll', scrollWindow);
-        updateScrollPadding();
-      });
+      once('w3css-page-window-listeners', 'html').forEach(
+        function addWindowListeners() {
+          window.addEventListener('resize', mediaSize);
+          window.addEventListener('resize', updateScrollPadding);
+          window.addEventListener('scroll', scrollWindow);
+          updateScrollPadding();
+        },
+      );
     },
   };
 })(Drupal, once);
