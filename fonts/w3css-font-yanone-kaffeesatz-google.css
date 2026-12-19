@@ -6,28 +6,28 @@
 
   h2,
   h3 {
-    line-height: 1.1;
     letter-spacing: 1px;
     font-weight: 400;
+    line-height: 1.1;
   }
 
   .yanone-kaffeesatz {
-    font-family: 'Yanone Kaffeesatz', sans-serif;
-    line-height: 1.1;
     letter-spacing: 1px;
+    font-family: "Yanone Kaffeesatz", sans-serif;
     font-weight: 400;
+    line-height: 1.1;
   }
 }
 
 /* Headings that answer other unlayered CSS stay unlayered. */
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h1 {
-  font-family: 'Yanone Kaffeesatz', sans-serif;
+  font-family: "Yanone Kaffeesatz", sans-serif;
   line-height: 1.1;
 }
 
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h2,
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h3 {
-  font-family: 'Yanone Kaffeesatz', sans-serif;
+  font-family: "Yanone Kaffeesatz", sans-serif;
 }
 
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h1 {

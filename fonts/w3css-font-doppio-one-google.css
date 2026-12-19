@@ -1,6 +1,6 @@
 @layer w3css.base {
   .doppio-one {
-    font-family: 'Doppio One', sans-serif;
+    font-family: "Doppio One", sans-serif;
   }
 }
 
@@ -8,5 +8,5 @@
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h1,
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h2,
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h3 {
-  font-family: 'Doppio One', sans-serif;
+  font-family: "Doppio One", sans-serif;
 }

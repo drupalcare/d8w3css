@@ -2,14 +2,14 @@
   h1,
   h2,
   h3 {
-    line-height: 1.2;
     letter-spacing: 1px;
+    line-height: 1.2;
   }
 
   .indie-flower {
-    font-family: 'Indie Flower', cursive;
-    line-height: 1.2;
     letter-spacing: 1px;
+    font-family: "Indie Flower", cursive;
+    line-height: 1.2;
   }
 }
 
@@ -17,7 +17,7 @@
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h1,
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h2,
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h3 {
-  font-family: 'Indie Flower', cursive;
+  font-family: "Indie Flower", cursive;
 }
 
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h1 {

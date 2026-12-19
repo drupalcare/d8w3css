@@ -2,16 +2,16 @@
   h1,
   h2,
   h3 {
-    line-height: 1.2;
     letter-spacing: 1px;
     font-weight: 400;
+    line-height: 1.2;
   }
 
   .bree-serif {
-    font-family: 'Bree Serif', serif;
-    line-height: 1.2;
     letter-spacing: 1px;
+    font-family: "Bree Serif", serif;
     font-weight: 400;
+    line-height: 1.2;
   }
 }
 
@@ -19,7 +19,7 @@
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h1,
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h2,
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h3 {
-  font-family: 'Bree Serif', serif;
+  font-family: "Bree Serif", serif;
 }
 
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h1 {

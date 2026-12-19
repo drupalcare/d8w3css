@@ -2,15 +2,15 @@
   h1,
   h2,
   h3 {
-    line-height: 1.2;
     letter-spacing: 1px;
+    line-height: 1.2;
   }
 
   .big-shoulders-stencil-text {
-    font-family: 'Big Shoulders Stencil Text', cursive;
-    line-height: 1.2;
     letter-spacing: 1px;
+    font-family: "Big Shoulders Stencil Text", cursive;
     font-weight: 700;
+    line-height: 1.2;
   }
 }
 
@@ -18,7 +18,7 @@
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h1,
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h2,
 :where(.w3css-page-wrapper, #w3css-main-nav-vertical) h3 {
-  font-family: 'Big Shoulders Stencil Text', cursive;
+  font-family: "Big Shoulders Stencil Text", cursive;
   font-weight: 700;
 }
 
