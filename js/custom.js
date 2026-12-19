@@ -269,7 +269,7 @@
       closed[property] = '0px';
     });
 
-    const overflow = element.style.overflow;
+    const { overflow } = element.style;
     element.style.overflow = 'hidden';
     const animation = element.animate(
       [interruptedAt || (show ? closed : natural), show ? natural : closed],
@@ -570,7 +570,7 @@
     const height = itemsHeight(submenu);
     if (parent) {
       submenu.style.setProperty('--w3css-menu-submenu-shift', '0px');
-      const top = submenu.getBoundingClientRect().top;
+      const { top } = submenu.getBoundingClientRect();
       shift = Math.min(
         Math.max(0, top + height - window.innerHeight),
         Math.max(0, top),
@@ -706,7 +706,7 @@
         if (!bar) {
           return;
         }
-        const position = window.getComputedStyle(bar).position;
+        const { position } = window.getComputedStyle(bar);
         if (position !== 'sticky' && position !== 'fixed') {
           return;
         }
