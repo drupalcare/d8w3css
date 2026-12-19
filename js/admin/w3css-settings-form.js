@@ -1,6 +1,8 @@
 /**
- * @param Drupal
- * @param once
+ * @param {Object} Drupal
+ *   The Drupal global object.
+ * @param {Function} once
+ *   Core's once() helper, so each element is set up one time.
  * @file
  * The theme settings form: one section shows, chosen from the left column, and
  * the class names get copy buttons. Without this file every section stays open

@@ -1,6 +1,8 @@
 /**
- * @param Drupal
- * @param once
+ * @param {Object} Drupal
+ *   The Drupal global object.
+ * @param {Function} once
+ *   Core's once() helper, so each element is set up one time.
  * @file
  * The color scheme picker: top tabs, one per color family, and the selected
  * scheme's name in text. Selection itself is native radios and needs no script;
