@@ -7,8 +7,7 @@
  * of that stack as --w3css-offset-top on <html>, so the sticky main menu
  * sticks below it. It measures the bars itself: Gin publishes a fixed 54px as
  * --drupal-displace-offset-top even when its bar is taller or not fixed, so
- * that value is not read. The same measuring code runs in Solo and APEX; the
- * shared part is marked below.
+ * that value is not read.
  *
  * The theme attaches this file only when Toolbar or Navigation is enabled and
  * the user may use it (Hook\DocumentHooks). On a page with no admin bar it
@@ -25,9 +24,6 @@
    */
   const PROPERTY = '--w3css-offset-top';
 
-  // BEGIN sticky-admin-offset shared code, spec v1. Same in every theme;
-  // checked by check-sticky-offset-copies.py. Change the spec (lane
-  // planning/sticky-admin-offset) first.
   /**
    * Elements that mark an admin bar at the top of the window.
    *
@@ -124,8 +120,6 @@
     });
     return Math.max(0, Math.ceil(edge));
   };
-
-  // END sticky-admin-offset shared code.
 
   Drupal.behaviors.w3cssAdminOffset = {
     attach() {

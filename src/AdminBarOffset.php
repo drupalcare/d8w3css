@@ -15,8 +15,7 @@ use Drupal\Core\Session\AccountInterface;
  * for users who may use them. The sticky main menu must stick below that bar.
  * The script that measures the bar is attached only when one of those modules
  * is enabled and the current user has its permission, so visitors never
- * download it. Gin's toolbar is a skin of these two modules. The same gate
- * runs in Solo (Solo Utilities' AdminBarOffset).
+ * download it. Gin's toolbar is a skin of these two modules.
  *
  * A plain class, not a service: a theme has no services file.
  *
