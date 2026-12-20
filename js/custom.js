@@ -295,7 +295,7 @@
       const submenu = trigger.nextElementSibling;
       if (submenu) {
         if (!submenu.id) {
-          submenuCount++;
+          submenuCount += 1;
           submenu.id = `w3css-submenu-${submenuCount}`;
         }
         const open = submenu.classList.contains(SUBMENU_OPEN);
@@ -887,7 +887,7 @@
     let ancestor =
       element.parentElement && element.parentElement.closest(selector);
     while (ancestor) {
-      depth++;
+      depth += 1;
       ancestor =
         ancestor.parentElement && ancestor.parentElement.closest(selector);
     }
