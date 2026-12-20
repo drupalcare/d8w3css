@@ -8,11 +8,14 @@ use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Component\Utility\Html;
 use Drupal\Component\Utility\UrlHelper;
 use Drupal\Core\Cache\Cache;
+use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Path\CurrentPathStack;
 use Drupal\Core\Routing\AdminContext;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\drupal8_w3css_theme\AdminBarOffset;
 use Drupal\drupal8_w3css_theme\Settings\SettingsReader;
 
 /**
@@ -25,14 +28,22 @@ final class DocumentHooks {
    */
   private readonly SettingsReader $settings;
 
+  /**
+   * Attaches the admin bar offset script for users with a top admin bar.
+   */
+  private readonly AdminBarOffset $adminBarOffset;
+
   public function __construct(
     ThemeSettingsProvider $themeSettings,
     private readonly RouteMatchInterface $routeMatch,
     private readonly CurrentPathStack $currentPath,
     private readonly AdminContext $adminContext,
     private readonly TimeInterface $time,
+    ModuleHandlerInterface $moduleHandler,
+    AccountInterface $currentUser,
   ) {
     $this->settings = new SettingsReader($themeSettings);
+    $this->adminBarOffset = new AdminBarOffset($moduleHandler, $currentUser);
   }
 
   /**
@@ -91,6 +102,9 @@ final class DocumentHooks {
     if ($scheme !== '' && $scheme !== 'none') {
       $variables['attributes']['class'][] = Html::getClass('w3css-scheme-' . $scheme);
     }
+    // The sticky main menu sticks below a top admin bar; the script that
+    // measures the bar goes only to users who can have one.
+    $this->adminBarOffset->preprocess($variables);
   }
 
   /**

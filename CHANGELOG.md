@@ -1,5 +1,12 @@
 # D8W3CSS changelog
 
+## Unreleased
+
+### Fixed
+
+- The sticky main menu now sticks below the admin bar for logged-in users: core Toolbar, core Navigation's top bar, and Gin's versions of them. Before, it stuck at the top of the window, under the bar, and the point where it started to stick was read once, before the toolbar moved the page. A small script, `js/utilities/w3css-admin-offset.js`, measures the bar and writes its height as `--w3css-offset-top`; `.w3-sticky` and the menu script read it. The theme sends that script only to users who have Toolbar or Navigation and its permission, so visitors get nothing new. Focused links and anchor targets are kept clear of the bar and the stuck menu. The same fix as Solo [#3648184](https://www.drupal.org/project/solo/issues/3648184).
+- The sticky main menu now sticks for logged-in users. The menu script looked for the menu when the file loaded, before BigPipe printed the menu block, so for a logged-in user the menu never stuck.
+
 ## 3.0.0 - 2026-12-10
 
 Changes since 2.0.18. Upgrading from 2.x: read `docs/UPGRADING-TO-3.0.md` first. A short version is in the README, under Upgrade notes.

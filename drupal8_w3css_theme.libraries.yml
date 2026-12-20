@@ -397,6 +397,15 @@ base-custom-js:
     - core/drupal
     - core/once
 
+# Height of a top admin bar; attached by Hook\DocumentHooks only for users
+# with Toolbar or Navigation (spec: sticky-admin-offset, shared with Solo).
+utility-admin-offset:
+  js:
+    js/utilities/w3css-admin-offset.js: { }
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Full Opacity on Scroll.
 
 utility-fade:

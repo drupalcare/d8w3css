@@ -75,16 +75,28 @@
   // Numbers the ids given to submenus for aria-controls.
   let submenuCount = 0;
 
-  // Used for fixed menu.
-  let origOffsetY;
-  const mainNavigation = document.querySelector('.w3css-main-nav--horizontal');
-
-  // In case the main menu not printed. Measured here, before any behavior runs
-  // and before the toolbar can pad the page, because this offset is the
-  // scroll position at which the menu sticks.
-  if (mainNavigation && mainNavigation.querySelector('.w3css-menu__list')) {
-    origOffsetY = mainNavigation.offsetTop;
+  /**
+   * Finds the horizontal main menu that sticks, if the page has one.
+   *
+   * Looked up when measuring, not when this file loads: for logged-in users
+   * BigPipe can print the menu block after this file ran.
+   *
+   * @return {HTMLElement|null}
+   *   The menu, or null when the page has no printed horizontal menu.
+   */
+  function findStickyNavigation() {
+    const menu = document.querySelector('.w3css-main-nav--horizontal');
+    return menu && menu.querySelector('.w3css-menu__list') ? menu : null;
   }
+
+  // The sticky main menu; set by remeasureStickyNav().
+  let stickyNavigation = null;
+
+  // Where the menu's top sits in the page when it is not stuck, and the height
+  // of a top admin bar (--w3css-offset-top, written by w3css-admin-offset.js
+  // only for users who have one). Both are measured in remeasureStickyNav().
+  let origOffsetY = 0;
+  let adminOffset = 0;
 
   /**
    * Returns every element matching a selector, as an array.
@@ -694,18 +706,17 @@
     }
   }
 
-  // The scroll padding last written to the root element.
-  let scrollPadding = '';
-
   /**
    * Keeps a focused element clear of a bar pinned to the top (WCAG 2.4.11).
    *
    * Sets scroll-padding-top on the root to the bottom edge of the sticky or
-   * fixed header or main menu, so the browser scrolls focus below it.
+   * fixed header or main menu, or of the admin bar above them, so the browser
+   * scrolls focus below it. Written inline; core Toolbar writes the same
+   * property with only its own height, so it is written again after core.
    */
   function updateScrollPadding() {
-    let bottom = 0;
-    [document.getElementById('w3css-header'), mainNavigation].forEach(
+    let bottom = adminOffset;
+    [document.getElementById('w3css-header'), stickyNavigation].forEach(
       function measureBarBottom(bar) {
         if (!bar) {
           return;
@@ -715,29 +726,70 @@
           return;
         }
         const box = bar.getBoundingClientRect();
-        // Only a bar that is at the top edge covers what scrolls under it.
-        if (box.top <= 1 && box.bottom > 0) {
+        // Only a bar at the top edge, or stuck right below the admin bar,
+        // covers what scrolls under it.
+        if (box.top <= adminOffset + 1 && box.bottom > 0) {
           bottom = Math.max(bottom, Math.ceil(box.bottom));
         }
       },
     );
     const value = bottom ? `${bottom + 8}px` : '';
-    if (value !== scrollPadding) {
-      scrollPadding = value;
-      document.documentElement.style.scrollPaddingTop = value;
+    const { style } = document.documentElement;
+    if (style.scrollPaddingTop !== value) {
+      style.scrollPaddingTop = value;
     }
   }
 
-  // Add flex position to the main menu at scroll.
+  // Sticks the main menu once its top reaches the admin bar, or the top of
+  // the window when there is none.
   const scrollWindow = function updateStickyNav() {
-    if (mainNavigation) {
-      if (window.scrollY > origOffsetY) {
-        mainNavigation.classList.add('w3-sticky');
-      } else {
-        mainNavigation.classList.remove('w3-sticky');
-      }
+    if (stickyNavigation) {
+      stickyNavigation.classList.toggle(
+        'w3-sticky',
+        window.scrollY > origOffsetY - adminOffset,
+      );
     }
     updateScrollPadding();
+  };
+
+  /**
+   * Measures the admin bar and the menu's place in the page again.
+   *
+   * Runs on attach, on resize and when the admin bar changes height (core
+   * Toolbar also pads the body then). The menu is measured with the sticky
+   * class off, so a stuck menu never reports its stuck spot.
+   */
+  function remeasureStickyNav() {
+    if (!stickyNavigation || !stickyNavigation.isConnected) {
+      stickyNavigation = findStickyNavigation();
+    }
+    adminOffset =
+      parseFloat(
+        window
+          .getComputedStyle(document.documentElement)
+          .getPropertyValue('--w3css-offset-top'),
+      ) || 0;
+    if (stickyNavigation) {
+      const stuck = stickyNavigation.classList.contains('w3-sticky');
+      stickyNavigation.classList.remove('w3-sticky');
+      origOffsetY =
+        stickyNavigation.getBoundingClientRect().top + window.scrollY;
+      stickyNavigation.classList.toggle('w3-sticky', stuck);
+    }
+    scrollWindow();
+  }
+
+  // One measure per frame, however many events ask for it.
+  let remeasureFrame = 0;
+  const scheduleRemeasure = function scheduleStickyNavMeasure() {
+    if (!remeasureFrame) {
+      remeasureFrame = window.requestAnimationFrame(
+        function runStickyNavMeasure() {
+          remeasureFrame = 0;
+          remeasureStickyNav();
+        },
+      );
+    }
   };
 
   /**
@@ -1272,11 +1324,25 @@
       once('w3css-page-window-listeners', 'html').forEach(
         function addWindowListeners() {
           window.addEventListener('resize', mediaSize);
-          window.addEventListener('resize', updateScrollPadding);
+          window.addEventListener('resize', scheduleRemeasure);
           window.addEventListener('scroll', scrollWindow);
-          updateScrollPadding();
+          document.addEventListener('w3css:offset-top', scheduleRemeasure);
+          // Core announces offset changes through jQuery only (displace.js)
+          // and rewrites the root's scroll padding then; this runs a frame
+          // later. jQuery is used when the page has it; it is never added.
+          if (window.jQuery) {
+            window
+              .jQuery(document)
+              .on('drupalViewportOffsetChange', scheduleRemeasure);
+          }
+          remeasureStickyNav();
         },
       );
+      // BigPipe prints blocks later and attaches behaviors to them; the menu
+      // may be one of them.
+      if (!stickyNavigation) {
+        scheduleRemeasure();
+      }
     },
   };
 })(Drupal, once);

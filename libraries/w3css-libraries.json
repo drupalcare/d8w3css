@@ -787,6 +787,23 @@
    ]
   },
   {
+   "id": "utility-admin-offset",
+   "js": [
+    {
+     "path": "js/utilities/w3css-admin-offset.js",
+     "options": {}
+    }
+   ],
+   "dependencies": [
+    "core/drupal",
+    "core/once"
+   ],
+   "pre": [
+    "# Height of a top admin bar; attached by Hook\\DocumentHooks only for users",
+    "# with Toolbar or Navigation (spec: sticky-admin-offset, shared with Solo)."
+   ]
+  },
+  {
    "id": "utility-fade",
    "pre": [
     "# Full Opacity on Scroll.",
