@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\drupal8_w3css_theme\Unit;
 
+use Drupal\Core\Cache\Context\CacheContextsManager;
+use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Tests\UnitTestCase;
@@ -14,10 +16,9 @@ use PHPUnit\Framework\Attributes\Group;
 /**
  * The admin bar offset script is attached only when an admin bar can exist.
  *
- * The sticky main menu must stick below a top admin bar (the same fix as Solo
- * #3648184). The script that measures the bar is sent only when Toolbar or
- * Navigation is enabled and the user has its permission; visitors never get
- * it.
+ * The sticky main menu must stick below a top admin bar. The script that
+ * measures the bar is sent only when Toolbar or Navigation is enabled and the
+ * user has its permission; visitors never get it.
  *
  * @group d8w3css
  *
@@ -25,6 +26,19 @@ use PHPUnit\Framework\Attributes\Group;
  */
 #[Group('d8w3css')]
 class AdminBarOffsetTest extends UnitTestCase {
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function setUp(): void {
+    parent::setUp();
+    // Cache::mergeContexts() validates the contexts through the container.
+    $contexts = $this->createMock(CacheContextsManager::class);
+    $contexts->method('assertValidTokens')->willReturn(TRUE);
+    $container = new ContainerBuilder();
+    $container->set('cache_contexts_manager', $contexts);
+    \Drupal::setContainer($container);
+  }
 
   /**
    * Enabled modules, granted permissions, and whether the script is attached.

@@ -398,7 +398,7 @@ base-custom-js:
     - core/once
 
 # Height of a top admin bar; attached by Hook\DocumentHooks only for users
-# with Toolbar or Navigation (spec: sticky-admin-offset, shared with Solo).
+# with Toolbar or Navigation.
 utility-admin-offset:
   js:
     js/utilities/w3css-admin-offset.js: { }

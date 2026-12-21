@@ -16,8 +16,7 @@ use PHPUnit\Framework\TestCase;
  * used to stick at top: 0, under them, with a threshold read once before the
  * toolbar padded the page. w3css-admin-offset.js now writes the bar's height
  * as --w3css-offset-top; the CSS and custom.js must read only that value
- * (Gin's --drupal-displace-offset-top is a fixed 54px). Same fix as Solo
- * #3648184; spec in the lane's planning/sticky-admin-offset.
+ * (Gin's --drupal-displace-offset-top is a fixed 54px).
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  *

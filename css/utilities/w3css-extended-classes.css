@@ -194,8 +194,7 @@
     width: 100%;
   }
   /* --w3css-offset-top is the height of a fixed admin bar at the top, written
-   by w3css-admin-offset.js only for users who have one; 0 for everyone else.
-   Spec: the lane's planning/sticky-admin-offset (shared with Solo). */
+   by w3css-admin-offset.js only for users who have one; 0 for everyone else. */
   .w3-sticky {
     position: sticky;
     top: var(--w3css-offset-top, 0);
