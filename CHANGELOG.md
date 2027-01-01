@@ -1,6 +1,6 @@
 # D8W3CSS changelog
 
-## Unreleased
+## 3.0.2 - 2027-01-01
 
 ### Changed
 
