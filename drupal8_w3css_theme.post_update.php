@@ -76,7 +76,8 @@ function drupal8_w3css_theme_post_update_rename_settings(array &$sandbox): strin
   if ($code) {
     $report[] = 'Code that may use old key names, change it by hand: ' . implode('; ', $code) . '.';
   }
-  $message = implode(' ', $report);
+  // Each on its own line, so the command it ends with can be copied.
+  $message = implode("\n", [implode(' ', $report), ...$migrator->scanClassNames()]);
   // Info level, not notice: drush forwards notices to the console and also
   // prints the returned message, so notice showed the report twice.
   \Drupal::logger(SettingsMigrator::THEME)->info('@report', ['@report' => $message]);

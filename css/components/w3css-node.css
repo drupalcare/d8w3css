@@ -5,7 +5,17 @@
   .w3css-node__content > .field--name-field-image,
   .node__content > .field--name-field-media-image,
   .w3css-node__content > .field--name-field-media-image {
-    float: left;
+    float: inline-start;
+  }
+
+  /* Space between the image and the text that runs around it */
+
+  .node--view-mode-full .node__content > .field--name-field-image,
+  .w3css-node--view-mode-full .w3css-node__content > .field--name-field-image,
+  .node--view-mode-full .node__content > .field--name-field-media-image,
+  .w3css-node--view-mode-full .w3css-node__content > .field--name-field-media-image {
+    margin-block-end: 16px;
+    margin-inline-end: 16px;
   }
 
   .field--type-text::after,
@@ -142,7 +152,8 @@
   .w3css-node--view-mode-teaser .w3css-node__content .field--name-field-media-image,
   .node--view-mode-teaser .node__content .field--name-field-image,
   .w3css-node--view-mode-teaser .w3css-node__content .field--name-field-image {
-    margin: 24px 16px 0 0;
+    margin-block: 24px 0;
+    margin-inline: 0 16px;
   }
 
   .view .node__header,

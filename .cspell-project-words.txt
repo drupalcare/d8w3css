@@ -43,6 +43,7 @@ gfex
 gfin
 greyscale
 Haddad
+hardlink
 hardlinks
 hexrgb
 hoverable

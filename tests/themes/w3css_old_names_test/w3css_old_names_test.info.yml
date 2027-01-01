@@ -1,0 +1,8 @@
+name: 'W3CSS Old Names Test'
+type: theme
+base theme: drupal8_w3css_theme
+description: 'Test sub-theme for the update report.'
+package: Testing
+core_version_requirement: ^11.3 || ^12
+regions:
+  content: 'Content'

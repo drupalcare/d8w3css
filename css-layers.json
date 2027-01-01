@@ -90,6 +90,9 @@
     },
     "css/admin/w3css-settings-*.css": "admin",
     "css/admin/w3css-ckeditor*.css": "admin",
+    "css/utilities/w3css-fade.css": [
+      "w3css.locked"
+    ],
     "css/utilities/w3css-animate-border.css": [
       "w3css.tokens",
       "w3css.utilities"

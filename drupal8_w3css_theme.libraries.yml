@@ -410,11 +410,15 @@ utility-admin-offset:
 
 utility-fade:
   header: true
+  css:
+    theme:
+      css/utilities/w3css-fade.css: { }
   js:
     js/utilities/w3css-fade.js: { }
   dependencies:
     - core/drupal
     - core/once
+    - drupal8_w3css_theme/base-layers
 
 # custom user login page.
 

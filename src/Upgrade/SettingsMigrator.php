@@ -338,6 +338,22 @@ final class SettingsMigrator {
   }
 
   /**
+   * Reports the sub-themes that still use class names 3.0 no longer prints.
+   *
+   * @return list<string>
+   *   One line per sub-theme, with the command that lists the names.
+   */
+  public function scanClassNames(): array {
+    $paths = [];
+    foreach ($this->themes() as $theme) {
+      if ($theme !== self::THEME) {
+        $paths[$theme] = $this->themeList->getPath($theme);
+      }
+    }
+    return ClassNameReport::lines($paths, $this->themeList->getPath(self::THEME) . '/scripts/migrate-classes.php');
+  }
+
+  /**
    * Lists the PHP files under a directory.
    *
    * @param string $root

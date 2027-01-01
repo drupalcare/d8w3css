@@ -49,7 +49,7 @@ final class DocumentHooks {
   /**
    * Implements hook_preprocess_HOOK() for HTML document templates.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_html')]

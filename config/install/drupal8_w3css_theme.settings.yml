@@ -11,16 +11,16 @@ color_scheme:
   predefined: 'none'
 social_icons:
   links:
-    facebook: 'https://www.facebook.com/flashwebcenter'
-    twitter: 'https://x.com/flashwebcenter'
-    pinterest: 'https://www.pinterest.com/alaahaddad'
-    linkedin: 'https://www.linkedin.com/company/flash-web-center'
-    instagram: 'https://www.instagram.com/flashwebcenter'
-    youtube: 'https://www.youtube.com/user/flashwebcenter'
-    drupal: 'https://www.drupal.org/u/flashwebcenter'
+    facebook: ''
+    twitter: ''
+    pinterest: ''
+    linkedin: ''
+    instagram: ''
+    youtube: ''
+    drupal: ''
     rss: '/rss.xml'
-    mastodon: 'https://mastodon.social/deck/@flashwebcenter'
-  enabled: true
+    mastodon: ''
+  enabled: false
 footer:
   copyright_text: 'Copyright © %year% Company Name - All rights reserved'
   show_credit_link: true

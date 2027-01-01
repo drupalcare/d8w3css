@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Changed
+
+- A new install no longer links to anybody's social accounts: the social icons are off and the eight profile addresses are empty. The RSS address `/rss.xml` stays. Existing sites keep their stored values.
+
+### Fixed
+
+- When you update from 2.0.x, the settings update now says which of your own sub-themes still use class names that 3.0 no longer prints, with the number of files and the command that lists them. It only reads the files. Amun, Amunet and Anhur are not listed; update them to 3.0 with Composer.
+- Printed pages and PDFs now show every section. With the reveal on scroll setting on, sections the visitor had not scrolled to were printed blank.
+- The image on a full content page now has 16 pixels of space beside and below it, so the text no longer touches it (reported for Anhur in https://www.drupal.org/node/3496013). On Article pages narrower than 992 pixels the image does not float, as before. On right-to-left pages the article and teaser images now float to the right, where the text starts.
+
+### Tests
+
+- The settings map is tested row by row against the table in `docs/UPGRADING-TO-3.0.md`, and a failed write is tested to put the old settings back.
+
 ## 3.0.1 - 2026-12-31
 
 ### Fixed

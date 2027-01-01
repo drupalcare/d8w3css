@@ -37,6 +37,11 @@ W3.CSS:
 
 ## Installation
 
+The `drush` commands here need Drush 13. Without it, use Appearance,
+`/update.php` and Configuration > Development > Performance; the class
+migration script (`php:script`) and `cex` have no page here, so they need
+Drush 13.
+
 1. Install the theme. With Composer, from your project folder, run
    `composer require drupal/d8w3css`. Without Composer, download the theme and
    unpack it into `themes/contrib/` (or `themes/`). The folder name is
@@ -72,9 +77,10 @@ W3.CSS:
    - Site-wide > "Libraries and Fonts": site font, heading font, Font Awesome.
    - Footer and social > "Copyright and Credit": replace the sample copyright
      text ("Company Name") or the credit link if you do not want them.
-   - Footer and social > "Social media links": the links that ship in the theme
-     point to the maintainer's accounts. Replace them with yours, or turn off
-     "Show social icons".
+   - Footer and social > "Social media links": the social icons are off on a
+     new install, and the profile addresses are empty except the RSS address
+     `/rss.xml`. To use them, turn on "Show social icons" and enter your
+     addresses.
 
    Click "Save configuration" at the bottom of the page.
 
@@ -100,8 +106,8 @@ W3.CSS:
   one heading structure.
 - The theme's own classes and ids now use BEM names that start with w3css-
   (w3css-main-nav__close, for example). W3.CSS library classes (w3-*) are
-  unchanged. The old class names stay on the markup, so existing sub-theme CSS
-  keeps working for now.
+  unchanged. The old class names are no longer printed, so sub-theme CSS and
+  scripts that use them must be updated.
 - The settings page has a new layout: a navigation list, one section at a time,
   and color themes shown as pictures.
 - The settings keys were renamed. Run drush updb after updating.
@@ -128,6 +134,8 @@ other environments get the new names instead of the old ones.
 
 - Needs Drupal 11.3 or later, or Drupal 12. Drupal 9, 10 and 11.0 to 11.2 stay
   on 2.0.x.
+- The database update lists each installed sub-theme that still uses old class
+  names, with the number of files and the command that lists them.
 - The machine name and regions are unchanged, so block placement needs no
   change. The library ids are new (see Upgrade notes: library ids, below). The setting keys are renamed: a flat key such as
   color_page_wrapper is now region_colors.page_wrapper, and current_theme is

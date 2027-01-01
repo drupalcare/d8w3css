@@ -19,6 +19,7 @@
     .node--view-mode-teaser .node__content .field--name-field-image,
     .w3css-node--view-mode-teaser .w3css-node__content .field--name-field-image {
       margin-right: 0;
+      margin-inline-end: 0;
       padding-right: 0;
     }
   }

@@ -812,6 +812,14 @@
    "meta": {
     "header": true
    },
+   "css": {
+    "theme": [
+     {
+      "path": "css/utilities/w3css-fade.css",
+      "options": {}
+     }
+    ]
+   },
    "js": [
     {
      "path": "js/utilities/w3css-fade.js",
@@ -820,7 +828,8 @@
    ],
    "dependencies": [
     "core/drupal",
-    "core/once"
+    "core/once",
+    "drupal8_w3css_theme/base-layers"
    ],
    "was": "d8w3css-full-opacity"
   },

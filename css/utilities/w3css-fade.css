@@ -1,0 +1,18 @@
+/**
+ * @file
+ * W3CSS reveal on scroll: every section shows on paper.
+ *
+ * w3css-fade.js hides the sections below the first screen with an inline
+ * opacity until the visitor scrolls to them. Printing does not scroll. Only
+ * !important beats an inline style, so the rule is in w3css.locked.
+ * Layer order: w3css-layers.css. Check: scripts/css-layers-check.py.
+ */
+
+@layer w3css.locked {
+  @media print {
+    .w3css-fade {
+      transition: none !important;
+      opacity: 1 !important;
+    }
+  }
+}
